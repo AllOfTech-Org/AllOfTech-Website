@@ -115,16 +115,14 @@
         const userId = typeof UserTracking !== 'undefined' ? UserTracking.getUserId() : '';
         const sessionId = typeof UserTracking !== 'undefined' ? UserTracking.getSessionId() : '';
         
-        if (email) {
-            sendToGoogleSheets('track_chatbot_message', {
-                userId: userId,
-                email: email,
-                messageType: messageType, // 'user' or 'bot'
-                message: message,
-                sessionId: sessionId,
-                responseTime: responseTime
-            });
-        }
+        sendToGoogleSheets('track_chatbot_message', {
+            userId: userId,
+            email: email || '',
+            messageType: messageType, // 'user' or 'bot'
+            message: message,
+            sessionId: sessionId,
+            responseTime: responseTime
+        });
     }
 
     // Check if user is logged in
