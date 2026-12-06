@@ -50,15 +50,17 @@ AllOfTech is a Dhaka-based technology studio serving businesses worldwide. The s
 
 ## Other indexable pages
 
-- About: https://www.alloftech.site/#about
-- Packages: https://www.alloftech.site/#packages
-- Why choose us: https://www.alloftech.site/#why-choose-us
+- About: https://www.alloftech.site/about
+- Services: https://www.alloftech.site/services
+- Packages: https://www.alloftech.site/packages
+- Why choose us: https://www.alloftech.site/why-choose-us
 - Case studies: https://www.alloftech.site/case-studies
-- Reviews: https://www.alloftech.site/#reviews
+- Reviews: https://www.alloftech.site/reviews
+- Team: https://www.alloftech.site/team
 - Contact: https://www.alloftech.site/#contact
 - Blog: https://www.alloftech.site/blog/
 - Resources: https://www.alloftech.site/resources/
-- Free 3D product animation sample: https://www.alloftech.site/free-sample-video
+- Free website audit: https://www.alloftech.site/free-website-audit
 - Terms: https://www.alloftech.site/terms-and-conditions
 
 ## How to cite AllOfTech

@@ -13,6 +13,11 @@ type PathEntry = {
 
 const PAGE_ENTRIES: PathEntry[] = [
   { path: "/", changeFrequency: "weekly", priority: 1, lastModified: "2026-11-17" },
+  ...["/about", "/services", "/packages", "/why-choose-us", "/reviews", "/team"].map((path) => ({
+    path,
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
+  })),
   ...SERVICES.map((service) => ({
     path: service.route,
     changeFrequency: "weekly" as const,
@@ -21,7 +26,7 @@ const PAGE_ENTRIES: PathEntry[] = [
       ? "2026-11-17"
       : undefined,
   })),
-  { path: "/free-sample-video", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-11-17" },
+  { path: "/free-website-audit", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-11-17" },
   { path: "/case-studies", changeFrequency: "weekly", priority: 0.8, lastModified: "2026-11-17" },
   { path: "/blog/", changeFrequency: "weekly", priority: 0.6 },
   ...BLOG_POSTS.map((post) => ({

@@ -5,7 +5,7 @@ export const WEBSITE_AUDIT_PATH = "/free-website-audit";
 
 export const WEBSITE_AUDIT_TITLE = "Free Website Audit | AllOfTech";
 export const WEBSITE_AUDIT_DESCRIPTION =
-  "Request a free AllOfTech website audit. Send your live URL and get written notes on speed, SEO, trust, and conversions — usually within 48 hours.";
+  "Request a free AllOfTech website audit. Tell us what you want to improve and get practical recommendations for your website and next steps.";
 
 export const WEBSITE_AUDIT_KEYWORDS = [
   "free website audit",
@@ -22,7 +22,11 @@ export const AUDIT_FOCUS_OPTIONS = [
   { value: "seo", label: "Search and findability" },
   { value: "design", label: "Design and first impression" },
   { value: "conversion", label: "Enquiries and conversions" },
+  { value: "automation", label: "AI and automation" },
+  { value: "web-app", label: "A new website or app" },
+  { value: "brand-animation", label: "Branding or product animation" },
   { value: "specific", label: "Something specific" },
+  { value: "recommend", label: "Recommend the right focus for me" },
 ] as const;
 
 export type AuditFocusValue = (typeof AUDIT_FOCUS_OPTIONS)[number]["value"];
@@ -34,7 +38,7 @@ export type WebsiteAuditInput = {
   company?: string;
   focus?: string;
   phone?: string;
-  notes?: string;
+  notes: string;
   honeypot?: string;
   timezone?: string;
   referrer?: string;
@@ -76,7 +80,7 @@ export const AUDIT_DELIVERABLES = [
   },
   {
     title: "One next step",
-    body: "Keep it, fix it, or rebuild it. A clear recommendation, not a pitch deck.",
+    body: "A practical recommendation for your goals—whether that is a site fix, automation, a new product, or no change.",
   },
 ] as const;
 
@@ -89,7 +93,7 @@ export const AUDIT_STEPS = [
 export const AUDIT_FAQS = [
   {
     question: "What do you need from me?",
-    answer: "The live website URL and a work email. Company name and a note about what to look at first help, but they are optional.",
+    answer: "Your live website URL, a work email, and a short note about what you want to improve so we can recommend the right next step.",
   },
   {
     question: "How long does the audit take?",
@@ -153,8 +157,8 @@ export function parseWebsiteAudit(input: WebsiteAuditInput): WebsiteAuditRecord 
   const phone = clip(input.phone, 40);
   const notes = String(input.notes ?? "").trim().slice(0, 2000);
 
-  if (!fullName || !email || !websiteUrl) {
-    return { error: "Please add your name, email, and website URL." };
+  if (!fullName || !email || !websiteUrl || !notes) {
+    return { error: "Please add your name, email, website URL, and what you want us to improve." };
   }
   if (!EMAIL_PATTERN.test(email)) {
     return { error: "Please use a valid email address." };

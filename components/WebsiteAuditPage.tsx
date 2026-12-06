@@ -43,15 +43,15 @@ export default function WebsiteAuditPage() {
         <motion.header className="aot-audit__hero" variants={rise}>
           <p className="aot-audit__badge">
             <span className="aot-audit__badge-dot" aria-hidden="true" />
-            Free review
+            Free website and business audit
           </p>
           <h1>
-            Free website <span className="aot-audit__accent">audit</span>
+            A free <span className="aot-audit__accent">audit</span>, with a clear next step
           </h1>
           <p className="aot-audit__lede">
-            Send the live URL. We will look at speed, trust, SEO, and the pages
-            that lose people — then email you what to fix first. Usually within
-            48 hours. Nothing to buy.
+            Tell us what you want to improve and share your website. We will
+            review it, identify priorities, and recommend the right next step
+            for your business — usually within 48 hours, with no obligation.
           </p>
           <ul className="aot-audit__proof">
             {AUDIT_PROOF.map((item) => (

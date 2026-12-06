@@ -9,6 +9,7 @@ export type HomeSectionPath =
   | "/packages"
   | "/reviews"
   | "/why-choose-us"
+  | "/team"
   | "/contact";
 
 type HomeSection = {
@@ -18,14 +19,15 @@ type HomeSection = {
 };
 
 export const PRIMARY_NAV = [
-  { label: "About", href: "/#about" },
-  { label: "Services", href: "/#services" },
-  { label: "Our Packages", href: "/#packages" },
-  { label: "Why Choose Us", href: "/#why-choose-us" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Our Packages", href: "/packages" },
+  { label: "Why Choose Us", href: "/why-choose-us" },
   { label: "Case Studies", href: "/case-studies" },
-  { label: "Reviews", href: "/#reviews" },
-  { label: "Team", href: "/#team" },
-  { label: "Free Sample", href: "/free-sample-video" },
+  { label: "Reviews", href: "/reviews" },
+  { label: "Team", href: "/team" },
+  { label: "Contact", href: "/contact" },
+  { label: "Free Audit", href: "/free-website-audit" },
 ] as const;
 
 export const HOME_SECTIONS: readonly HomeSection[] = [
@@ -35,10 +37,11 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
   { path: "/packages", sectionId: "packages", label: "Our Packages" },
   { path: "/why-choose-us", sectionId: "why-choose-us", label: "Why Choose Us" },
   { path: "/reviews", sectionId: "reviews", label: "Reviews" },
+  { path: "/team", sectionId: "team", label: "Team" },
   { path: "/contact", sectionId: "contact", label: "Contact" },
 ] as const;
 
-export const HOME_SHELL_PATHS = new Set<string>(["/"]);
+export const HOME_SHELL_PATHS = new Set<string>(HOME_SECTIONS.map((section) => section.path));
 
 export const SERVICE_ROUTES = [
   "/services/ai-development",
@@ -57,6 +60,7 @@ export const HASH_TO_PATH: Record<string, HomeSectionPath> = {
   stats: "/why-choose-us",
   "why-choose-us": "/why-choose-us",
   reviews: "/reviews",
+  team: "/team",
   contact: "/contact",
 };
 
@@ -83,7 +87,7 @@ export function isPersistPath(path: string) {
   return (
     isHomeShellPath(clean) ||
     clean === "/case-studies" ||
-    clean === "/free-sample-video" ||
+    clean === "/free-website-audit" ||
     isServicesPath(clean)
   );
 }
@@ -166,6 +170,12 @@ const SECTION_SEO: Record<
       "on-time delivery agency",
       "AllOfTech experience",
     ],
+  },
+  "/team": {
+    title: "Meet the AllOfTech Team | Technology Studio in Dhaka",
+    description:
+      "Meet the leadership and studio team behind AllOfTech's AI, web, mobile, design, branding, and animation projects.",
+    keywords: ["AllOfTech team", "technology studio team", "AllOfTech leadership"],
   },
   "/contact": {
     title: "Contact AllOfTech | Book a Call | Dhaka, Bangladesh",

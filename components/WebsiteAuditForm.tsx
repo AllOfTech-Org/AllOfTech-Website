@@ -167,8 +167,8 @@ export default function WebsiteAuditForm() {
     >
       <div className="aot-audit__form-head">
         <p className="aot-audit__form-kicker">Request</p>
-        <h2>Send the URL</h2>
-        <p>About a minute. We write back within 48 hours.</p>
+        <h2>Tell us what you need</h2>
+        <p>Share your website and goals. We will recommend what to improve first.</p>
       </div>
 
       <div
@@ -274,7 +274,7 @@ export default function WebsiteAuditForm() {
       </div>
 
       <div className="aot-audit__field">
-        <Label htmlFor="audit-focus">Where should we look first?</Label>
+        <Label htmlFor="audit-focus">What kind of help are you looking for?</Label>
         <Select
           value={form.focus || "whole-site"}
           onValueChange={(value) => handleChange("focus", value)}
@@ -301,15 +301,17 @@ export default function WebsiteAuditForm() {
 
       <div className="aot-audit__field">
         <Label htmlFor="audit-notes">
-          Anything we should know? <span className="aot-audit__optional">optional</span>
+          What would you like to improve?
         </Label>
         <Textarea
           id="audit-notes"
           name="notes"
-          placeholder="A launch date, a page that worries you, a market you sell to."
+          placeholder="Tell us what you want to achieve, what feels stuck, or what you need help deciding."
           rows={4}
           value={form.notes}
           onChange={(event) => handleChange("notes", event.target.value)}
+          required
+          aria-required="true"
           className={cn(fieldClass, "h-auto min-h-28 resize-none py-3")}
         />
       </div>

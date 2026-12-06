@@ -60,48 +60,18 @@ const nextConfig: NextConfig = {
     // list limited to path-level redirects so OpenNext cannot create a loop.
     return [
       {
-        source: "/about",
-        destination: "/#about",
-        permanent: true,
-      },
-      {
-        source: "/services",
-        destination: "/#services",
-        permanent: true,
-      },
-      {
-        source: "/packages",
-        destination: "/#packages",
-        permanent: true,
-      },
-      {
-        source: "/reviews",
-        destination: "/#reviews",
-        permanent: true,
-      },
-      {
-        source: "/why-choose-us",
-        destination: "/#why-choose-us",
-        permanent: true,
-      },
-      {
-        source: "/contact",
-        destination: "/#contact",
+        source: "/free-sample-video",
+        destination: "/free-website-audit",
         permanent: true,
       },
       {
         source: "/free-guide",
-        destination: "/free-sample-video",
+        destination: "/free-website-audit",
         permanent: true,
       },
       {
         source: "/free-pdf",
-        destination: "/free-sample-video",
-        permanent: true,
-      },
-      {
-        source: "/free-website-audit",
-        destination: "/free-sample-video",
+        destination: "/free-website-audit",
         permanent: true,
       },
       {
@@ -111,12 +81,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/audit",
-        destination: "/free-sample-video",
+        destination: "/free-website-audit",
         permanent: true,
       },
       {
         source: "/website-audit",
-        destination: "/free-sample-video",
+        destination: "/free-website-audit",
         permanent: true,
       },
       {

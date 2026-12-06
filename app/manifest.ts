@@ -29,8 +29,8 @@ export default function manifest(): MetadataRoute.Manifest {
       },
     ],
     shortcuts: [
-      { name: "Services", short_name: "Services", url: "/#services", description: SITE_TAGLINE },
-      { name: "Free sample video", short_name: "Free sample", url: "/free-sample-video" },
+      { name: "Services", short_name: "Services", url: "/services", description: SITE_TAGLINE },
+      { name: "Free website audit", short_name: "Free audit", url: "/free-website-audit" },
     ],
   };
 }

@@ -3,6 +3,7 @@
 import { useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import TeamSection from "@/components/TeamSection";
+import { normalizePath } from "@/lib/home-sections";
 
 export default function TeamMount() {
   const [target, setTarget] = useState<HTMLElement | null>(null);
@@ -20,7 +21,11 @@ export default function TeamMount() {
     } catch {
       // Hash navigation still works when session storage is unavailable.
     }
-    if (pendingTeam || window.location.hash === "#team") {
+    if (
+      pendingTeam ||
+      window.location.hash === "#team" ||
+      normalizePath(window.location.pathname) === "/team"
+    ) {
       target.querySelector("#team")?.scrollIntoView({ block: "start", behavior: "instant" });
     }
     window.dispatchEvent(new Event("aot:content-mounted"));

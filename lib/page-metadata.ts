@@ -226,6 +226,22 @@ export function whyChooseUsSchemas() {
   ];
 }
 
+export function teamSchemas() {
+  return [
+    webPageNode({
+      path: "/team",
+      name: "AllOfTech team",
+      description:
+        "Meet the leadership and studio team behind AllOfTech's technology, design, and animation projects.",
+      type: "AboutPage",
+    }),
+    breadcrumbList([
+      { name: "Home", path: "/" },
+      { name: "Team", path: "/team" },
+    ]),
+  ];
+}
+
 export function blogIndexSchemas() {
   return [
     webPageNode({

@@ -92,7 +92,7 @@ export default function SiteChrome() {
   useEffect(() => {
     const run = () => {
       router.prefetch("/case-studies");
-      router.prefetch("/free-sample-video");
+      router.prefetch("/free-website-audit");
       for (const route of HOME_SHELL_PATHS) router.prefetch(route);
       for (const route of SERVICE_ROUTES) router.prefetch(route);
     };
