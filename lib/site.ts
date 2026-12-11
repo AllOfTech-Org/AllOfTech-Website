@@ -25,8 +25,8 @@ export const COMPANY_ADDRESS_PARTS = {
 
 export const LOGO_PATH = "/images/new-Logo.png";
 export const LOGO_ICON_PATH = "/images/new-Logo_tab.png";
-export const DEFAULT_OG_IMAGE_PATH = "/images/new-Logo.png";
-export const DEFAULT_OG_IMAGE_ALT = "AllOfTech logo";
+export const DEFAULT_OG_IMAGE_PATH = "/images/alloftech-og.png";
+export const DEFAULT_OG_IMAGE_ALT = "AllOfTech - Building Digital Systems That Scale";
 
 export const SOCIAL_PROFILES = {
   facebook: "https://www.facebook.com/AllOfTech.official",

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import ExpandableProfileCard from "@/components/ui/expandable-profile-card";
 import TeamGrid, { IconMap, type TeamMember } from "@/components/ui/team-grid";
 import { TEAM_GROUP_SHOTS, TEAM_LEADERSHIP } from "@/lib/team";
@@ -107,11 +108,18 @@ export default function TeamSection() {
               className={`aot-team__tile aot-team__shot aot-team__tile--${shot.tile}`}
               tabIndex={0}
             >
-              <img
+              <Image
                 src={shot.src}
                 alt={shot.alt}
                 width={shot.width}
                 height={shot.height}
+                sizes={
+                  shot.tile === "c1"
+                    ? "(max-width: 899px) 100vw, (max-width: 1279px) 50vw, 640px"
+                    : shot.tile === "c3"
+                      ? "(max-width: 899px) 100vw, (max-width: 1279px) 17vw, 218px"
+                      : "(max-width: 899px) 50vw, (max-width: 1279px) 17vw, 218px"
+                }
                 loading="lazy"
                 decoding="async"
               />
