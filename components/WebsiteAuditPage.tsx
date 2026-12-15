@@ -49,9 +49,8 @@ export default function WebsiteAuditPage() {
             A free <span className="aot-audit__accent">audit</span>, with a clear next step
           </h1>
           <p className="aot-audit__lede">
-            Tell us what you want to improve and share your website. We will
-            review it, identify priorities, and recommend the right next step
-            for your business — usually within 48 hours, with no obligation.
+            Tell us what kind of help you need. A website link is optional, but helps us
+            make clear, practical recommendations — usually within 48 hours, with no obligation.
           </p>
           <ul className="aot-audit__proof">
             {AUDIT_PROOF.map((item) => (

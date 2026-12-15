@@ -135,10 +135,10 @@ export default function WebsiteAuditForm() {
     return (
       <div className="aot-audit__done" role="status">
         <p className="aot-audit__done-kicker">Thank you</p>
-        <h2>We have it. The review starts now.</h2>
+        <h2>We have your request.</h2>
         <p>
-          We will read the live site and send written notes — usually within 48 hours.
-          No list. No drip.
+          We will review the details you shared and send practical next steps,
+          usually within 48 hours. If we need your website address, we will ask by email.
         </p>
       </div>
     );
@@ -157,7 +157,10 @@ export default function WebsiteAuditForm() {
       <div className="aot-audit__form-head">
         <p className="aot-audit__form-kicker">Request</p>
         <h2>Tell us what you need</h2>
-        <p>Share your website and goals. We will recommend what to improve first.</p>
+        <p>
+          A website link is optional, but helps us make the recommendations specific.
+          Tell us what kind of help you need.
+        </p>
       </div>
 
       <div
@@ -214,7 +217,9 @@ export default function WebsiteAuditForm() {
       </div>
 
       <div className="aot-audit__field">
-        <Label htmlFor="audit-website">Website</Label>
+        <Label htmlFor="audit-website">
+          Website <span className="aot-audit__optional">optional</span>
+        </Label>
         <Input
           id="audit-website"
           name="website"
@@ -224,8 +229,6 @@ export default function WebsiteAuditForm() {
           placeholder="yourwebsite.com"
           value={form.websiteUrl}
           onChange={(event) => handleChange("websiteUrl", event.target.value)}
-          required
-          aria-required="true"
           className={fieldClass}
         />
       </div>
@@ -270,7 +273,7 @@ export default function WebsiteAuditForm() {
       </Button>
 
       <p className="aot-audit__legal">
-        Used only to review this URL and send the notes. No newsletter.
+        Used only to review your request and send the audit. No newsletter.
       </p>
     </form>
   );

@@ -34,7 +34,7 @@ export type AuditFocusValue = (typeof AUDIT_FOCUS_OPTIONS)[number]["value"];
 export type WebsiteAuditInput = {
   fullName: string;
   email: string;
-  websiteUrl: string;
+  websiteUrl?: string;
   company?: string;
   focus?: string;
   phone?: string;
@@ -85,15 +85,15 @@ export const AUDIT_DELIVERABLES = [
 ] as const;
 
 export const AUDIT_STEPS = [
-  { n: "01", title: "Share the live URL", body: "The public site is enough. No logins, no access." },
-  { n: "02", title: "We review it", body: "We look at the real pages — not a screenshot, not a template score." },
-  { n: "03", title: "We write back", body: "A written audit, usually within 48 hours." },
+  { n: "01", title: "Tell us what you need", body: "A website link is optional, but helps us make the review specific." },
+  { n: "02", title: "We review your details", body: "When you share a URL, we look at the live pages. No logins or access needed." },
+  { n: "03", title: "We write back", body: "A written audit, usually within 48 hours. If we need a URL, we will ask by email." },
 ] as const;
 
 export const AUDIT_FAQS = [
   {
     question: "What do you need from me?",
-    answer: "Your live website URL, a work email, and a short note about what you want to improve so we can recommend the right next step.",
+    answer: "Your name, email, and a short note about the help you need. A website URL is helpful, but optional.",
   },
   {
     question: "How long does the audit take?",
@@ -157,14 +157,14 @@ export function parseWebsiteAudit(input: WebsiteAuditInput): WebsiteAuditRecord 
   const phone = clip(input.phone, 40);
   const notes = String(input.notes ?? "").trim().slice(0, 2000);
 
-  if (!fullName || !email || !websiteUrl || !notes) {
-    return { error: "Please add your name, email, website, and the kind of help you need." };
+  if (!fullName || !email || !notes) {
+    return { error: "Please add your name, email, and the kind of help you need." };
   }
   if (!EMAIL_PATTERN.test(email)) {
     return { error: "Please use a valid email address." };
   }
-  if (!isValidWebsiteUrl(websiteUrl)) {
-    return { error: "Please use a full website URL, such as yoursite.com." };
+  if (websiteUrl && !isValidWebsiteUrl(websiteUrl)) {
+    return { error: "Please enter a valid website address." };
   }
   if (phone && !PHONE_PATTERN.test(phone)) {
     return { error: "Please use a valid phone or WhatsApp number, or leave it blank." };
