@@ -158,7 +158,7 @@ export function parseWebsiteAudit(input: WebsiteAuditInput): WebsiteAuditRecord 
   const notes = String(input.notes ?? "").trim().slice(0, 2000);
 
   if (!fullName || !email || !websiteUrl || !notes) {
-    return { error: "Please add your name, email, website URL, and what you want us to improve." };
+    return { error: "Please add your name, email, website, and the kind of help you need." };
   }
   if (!EMAIL_PATTERN.test(email)) {
     return { error: "Please use a valid email address." };

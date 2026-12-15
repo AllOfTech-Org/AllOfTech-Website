@@ -5,28 +5,19 @@ import { FaArrowRight } from "react-icons/fa";
 import { Button } from "@/components/base-ui/button";
 import { Input } from "@/components/base-ui/input";
 import { Label } from "@/components/base-ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/base-ui/select";
 import { Textarea } from "@/components/base-ui/textarea";
 import { DEFAULT_GOOGLE_SHEETS_WEBHOOK_URL } from "@/lib/google-sheets";
 import { cn } from "@/lib/utils";
-import { AUDIT_FOCUS_OPTIONS, parseWebsiteAudit } from "@/lib/website-audit";
+import { parseWebsiteAudit } from "@/lib/website-audit";
 
 const fieldClass =
-  "bg-input text-foreground placeholder:text-muted-foreground focus-visible:ring-primary h-11 w-full rounded-xl border-0 text-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)] focus-visible:ring-1";
+  "bg-input text-foreground placeholder:text-muted-foreground focus-visible:ring-primary h-11 w-full rounded-xl border-0 text-sm shadow-none focus-visible:ring-1";
 
 type FormState = {
   fullName: string;
   email: string;
   websiteUrl: string;
   company: string;
-  focus: string;
-  phone: string;
   notes: string;
   fax: string;
 };
@@ -36,8 +27,6 @@ const emptyForm: FormState = {
   email: "",
   websiteUrl: "",
   company: "",
-  focus: "whole-site",
-  phone: "",
   notes: "",
   fax: "",
 };
@@ -199,7 +188,7 @@ export default function WebsiteAuditForm() {
             id="audit-name"
             name="name"
             autoComplete="name"
-            placeholder="Your name"
+            placeholder="Your full name"
             value={form.fullName}
             onChange={(event) => handleChange("fullName", event.target.value)}
             required
@@ -208,13 +197,13 @@ export default function WebsiteAuditForm() {
           />
         </div>
         <div className="aot-audit__field">
-          <Label htmlFor="audit-email">Work email</Label>
+          <Label htmlFor="audit-email">Email</Label>
           <Input
             id="audit-email"
             name="email"
             type="email"
             autoComplete="email"
-            placeholder="you@company.com"
+            placeholder="you@example.com"
             value={form.email}
             onChange={(event) => handleChange("email", event.target.value)}
             required
@@ -225,14 +214,14 @@ export default function WebsiteAuditForm() {
       </div>
 
       <div className="aot-audit__field">
-        <Label htmlFor="audit-website">Website URL</Label>
+        <Label htmlFor="audit-website">Website</Label>
         <Input
           id="audit-website"
           name="website"
           type="text"
           inputMode="url"
           autoComplete="url"
-          placeholder="yoursite.com"
+          placeholder="yourwebsite.com"
           value={form.websiteUrl}
           onChange={(event) => handleChange("websiteUrl", event.target.value)}
           required
@@ -241,72 +230,27 @@ export default function WebsiteAuditForm() {
         />
       </div>
 
-      <div className="aot-audit__pair">
-        <div className="aot-audit__field">
-          <Label htmlFor="audit-company">
-            Company <span className="aot-audit__optional">optional</span>
-          </Label>
-          <Input
-            id="audit-company"
-            name="company"
-            autoComplete="organization"
-            placeholder="Brand or company"
-            value={form.company}
-            onChange={(event) => handleChange("company", event.target.value)}
-            className={fieldClass}
-          />
-        </div>
-        <div className="aot-audit__field">
-          <Label htmlFor="audit-phone">
-            Phone or WhatsApp <span className="aot-audit__optional">optional</span>
-          </Label>
-          <Input
-            id="audit-phone"
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            placeholder="Include country code"
-            value={form.phone}
-            onChange={(event) => handleChange("phone", event.target.value)}
-            className={fieldClass}
-          />
-        </div>
-      </div>
-
       <div className="aot-audit__field">
-        <Label htmlFor="audit-focus">What kind of help are you looking for?</Label>
-        <Select
-          value={form.focus || "whole-site"}
-          onValueChange={(value) => handleChange("focus", value)}
-        >
-          <SelectTrigger
-            id="audit-focus"
-            className={cn(fieldClass, "data-[size=default]:h-11 w-full justify-between")}
-          >
-            <SelectValue placeholder="The whole site" />
-          </SelectTrigger>
-          <SelectContent
-            align="start"
-            position="popper"
-            className="aot-audit__select rounded-xl"
-          >
-            {AUDIT_FOCUS_OPTIONS.map((option) => (
-              <SelectItem key={option.value} value={option.value} className="text-sm">
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
-
-      <div className="aot-audit__field">
-        <Label htmlFor="audit-notes">
-          What would you like to improve?
+        <Label htmlFor="audit-company">
+          Company name <span className="aot-audit__optional">optional</span>
         </Label>
+        <Input
+          id="audit-company"
+          name="company"
+          autoComplete="organization"
+          placeholder="Your company"
+          value={form.company}
+          onChange={(event) => handleChange("company", event.target.value)}
+          className={fieldClass}
+        />
+      </div>
+
+      <div className="aot-audit__field">
+        <Label htmlFor="audit-notes">What kind of help are you looking for?</Label>
         <Textarea
           id="audit-notes"
           name="notes"
-          placeholder="Tell us what you want to achieve, what feels stuck, or what you need help deciding."
+          placeholder="Tell us what you need help with"
           rows={4}
           value={form.notes}
           onChange={(event) => handleChange("notes", event.target.value)}
