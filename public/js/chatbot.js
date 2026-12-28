@@ -463,7 +463,7 @@
         const avatar = document.createElement('div');
         avatar.className = 'message-avatar';
         const logoImg = document.createElement('img');
-        logoImg.src = '/images/new-Logo.png';
+        logoImg.src = '/images/brand/alloftech-logo.png';
         logoImg.alt = 'AllOfTech Logo';
         logoImg.className = 'message-logo';
         avatar.appendChild(logoImg);

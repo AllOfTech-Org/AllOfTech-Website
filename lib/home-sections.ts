@@ -75,6 +75,7 @@ export function isPersistPath(path: string) {
   return (
     isHomeShellPath(clean) ||
     clean === "/case-studies" ||
+    clean.startsWith("/case-studies/") ||
     clean === "/free-website-audit" ||
     isServicesPath(clean)
   );

@@ -10,5 +10,5 @@ export const RESOURCES_META = {
     "web development resources",
     "technology templates",
   ],
-  canonical: "/resources/",
+  canonical: "/resources",
 };

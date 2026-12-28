@@ -43,7 +43,7 @@ function BrandLockup({
     <Link href="/" className={className} aria-label={`${SITE_NAME} home`}>
       <span className="logo-wordmark-wrap">
         <img
-          src="/images/new-Logo_tab.png"
+          src="/images/brand/alloftech-wordmark.png"
           alt="AllOfTech"
           className="logo-wordmark"
           width={667}

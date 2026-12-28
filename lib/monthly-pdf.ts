@@ -9,7 +9,7 @@ import {
 /**
  * Gated monthly PDF page (/free-pdf) — edit this file when you swap topics.
  *
- * File: replace public/downloads/current.pdf (keep that exact filename).
+ * File: replace public/downloads/how-to-choose-a-tech-agency.pdf (keep that exact filename).
  * Then update MONTHLY_PDF below: heading, headingAccent, lede, body,
  * downloadLabel, downloadName, pageTitle, description, keywords,
  * ctaKicker, ctaHeading, ctaBody, ctaPoints, and cacheBust (use YYYY-MM).
@@ -24,7 +24,7 @@ export const MONTHLY_PDF_SHEET = "PdfDownloads";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const MONTHLY_PDF = {
-  fileName: "current.pdf",
+  fileName: "how-to-choose-a-tech-agency.pdf",
   publicDir: "public/downloads",
   cacheBust: "2026-09",
   downloadName: "AllOfTech-How-to-Choose-a-Tech-Agency.pdf",

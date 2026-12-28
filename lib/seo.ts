@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { BlogPost } from "@/lib/blog";
+import { CASE_STUDIES } from "@/lib/case-studies";
 import { PUBLISHED_FAQS } from "@/lib/published-faq";
 import { PUBLISHED_REVIEWS } from "@/lib/published-reviews";
 import { SEO_VIDEOS, videoContentUrl, videoThumbnailUrl } from "@/lib/seo-media";
@@ -152,7 +153,7 @@ export function organizationNode() {
         telephone: WHATSAPP_NUMBER,
         contactType: "customer service",
         availableLanguage: ["English"],
-        url: `${SITE_URL}/#contact`,
+        url: absoluteUrl("/contact"),
       },
       {
         "@type": "ContactPoint",
@@ -264,6 +265,7 @@ export function videoObjectNode(video: (typeof SEO_VIDEOS)[number]) {
     description: video.description,
     contentUrl: videoContentUrl(video),
     thumbnailUrl: videoThumbnailUrl(video),
+    uploadDate: video.uploadDate,
     publisher: organizationRef(),
     inLanguage: SITE_LANGUAGE,
   };
@@ -389,32 +391,12 @@ export function articleNode(post: BlogPost & { datePublished?: string }) {
   };
 }
 
-export const CASE_STUDY_WORKS = [
-  {
-    name: "PB(973) — Play The Code",
-    description: "Website transformation for PB(973) in Flanders, NJ.",
-    url: `${SITE_URL}/case-studies#case-study-1`,
-    image: absoluteAsset("/images/case-studie/After.webp"),
-  },
-  {
-    name: "Studio reel — motion with a job",
-    description: "3D product visualization and environment motion reel.",
-    url: `${SITE_URL}/case-studies#case-study-2`,
-    image: absoluteAsset("/images/Service/Animation%20Banner%20.webp"),
-  },
-  {
-    name: "Mashover — AI customer service",
-    description: "AI-powered customer service chatbot for Mashover.",
-    url: `${SITE_URL}/case-studies#case-study-4`,
-    image: absoluteAsset("/images/case-studie/cs3.webp"),
-  },
-  {
-    name: "Brand identity — graphic design",
-    description: "Graphic design and brand identity work from AllOfTech.",
-    url: `${SITE_URL}/case-studies#case-study-5`,
-    image: absoluteAsset("/images/case-studie/34.webp"),
-  },
-] as const;
+export const CASE_STUDY_WORKS = CASE_STUDIES.map((study) => ({
+  name: study.heading,
+  description: study.description,
+  url: absoluteUrl(study.route),
+  image: absoluteAsset(study.image),
+}));
 
 export function caseStudiesCollection() {
   return {

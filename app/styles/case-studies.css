@@ -717,3 +717,77 @@
     .csx *,
     .csx *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------------------------------------------------- single case study */
+
+.csx-more { margin: 0.5rem 0 0 !important; }
+
+.csx-intro { padding-top: 9rem; }
+
+.csx-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.4rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+}
+
+.csx-crumbs a { color: var(--ink-soft); }
+.csx-crumbs [aria-current] { color: var(--accent); }
+
+.csx-intro h1 {
+    max-width: 18ch;
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(2.4rem, 5.6vw, 5.2rem);
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-transform: none;
+    text-wrap: balance;
+}
+
+.csx-intro > p {
+    max-width: 44rem;
+    margin: 1.2rem 0 0;
+    color: var(--ink-soft);
+    font-size: 1.1875rem;
+    line-height: 1.6;
+}
+
+.csx--detail > .csx-project { padding-block: clamp(3rem, 6vw, 6rem); }
+
+.csx-facts,
+.csx-others { padding-bottom: clamp(3rem, 6vw, 6rem); }
+
+.csx-facts h2,
+.csx-others h2 {
+    margin: 0 0 1.5rem;
+    color: var(--ink);
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    font-weight: 900;
+    text-transform: none;
+}
+
+.csx-facts dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1.5rem;
+    margin: 0 0 1.5rem;
+}
+
+.csx-facts dl > div { padding-top: 1rem; border-top: 1px solid var(--line); }
+.csx-facts dt { color: var(--accent); font-weight: 700; }
+.csx-facts dd { margin: 0.4rem 0 0; color: var(--ink-soft); line-height: 1.6; }
+
+.csx-quote { max-width: 48rem; margin: 0 0 1.5rem; }
+.csx-quote blockquote { margin: 0; color: var(--ink); font-size: 1.25rem; line-height: 1.6; }
+.csx-quote figcaption { margin-top: 0.6rem; color: var(--accent); font-weight: 700; }
+
+.csx--detail .csx-others .csx-index { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 900px) {
+    .csx-intro { padding-top: 7rem; }
+    .csx--detail .csx-others .csx-index { display: grid; grid-template-columns: minmax(0, 1fr); }
+}

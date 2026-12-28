@@ -9,7 +9,7 @@ import {
 /**
  * Monthly free PDF — this is the only copy file to edit when you swap topics.
  *
- * File: replace public/downloads/current.pdf (keep that exact filename).
+ * File: replace public/downloads/how-to-choose-a-tech-agency.pdf (keep that exact filename).
  * Then update CURRENT_PDF below: heading, headingAccent, lede, body,
  * downloadLabel, downloadName, pageTitle, description, keywords,
  * ctaKicker, ctaHeading, ctaBody, ctaPoints, and cacheBust (use YYYY-MM).
@@ -17,7 +17,7 @@ import {
 export const FREE_PDF_PATH = "/free-guide";
 
 export const CURRENT_PDF = {
-  fileName: "current.pdf",
+  fileName: "how-to-choose-a-tech-agency.pdf",
   publicDir: "public/downloads",
   cacheBust: "2026-09",
   downloadName: "AllOfTech-How-to-Choose-a-Tech-Agency.pdf",

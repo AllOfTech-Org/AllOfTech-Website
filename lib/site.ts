@@ -23,9 +23,9 @@ export const COMPANY_ADDRESS_PARTS = {
   addressCountryName: "Bangladesh",
 } as const;
 
-export const LOGO_PATH = "/images/new-Logo.png";
-export const LOGO_ICON_PATH = "/images/new-Logo_tab.png";
-export const DEFAULT_OG_IMAGE_PATH = "/images/alloftech-og.png";
+export const LOGO_PATH = "/images/brand/alloftech-logo.png";
+export const LOGO_ICON_PATH = "/images/brand/alloftech-wordmark.png";
+export const DEFAULT_OG_IMAGE_PATH = "/images/brand/alloftech-social-preview.png";
 export const DEFAULT_OG_IMAGE_ALT = "AllOfTech - Building Digital Systems That Scale";
 
 export const SOCIAL_PROFILES = {

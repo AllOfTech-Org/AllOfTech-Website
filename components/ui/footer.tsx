@@ -112,7 +112,7 @@ const defaultSocials: FooterSocial[] = [
   },
 ];
 
-const backgroundUrl = "/images/footer-bg.avif";
+const backgroundUrl = "/images/backgrounds/footer-dunes.avif";
 
 const sectionVariants: Variants = {
   hidden: { opacity: 0 },
@@ -182,7 +182,7 @@ export function Footer({
   brandName = "AllOfTech",
   tagline = "Building Digital Systems That Scale",
   homeHref = "/",
-  logoSrc = "/images/new-Logo_tab.png",
+  logoSrc = "/images/brand/alloftech-wordmark.png",
   cta,
   columns = defaultColumns,
   legalLinks = defaultLegalLinks,

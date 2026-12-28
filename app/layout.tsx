@@ -87,11 +87,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/images/new-Logo_tab.png", type: "image/png" },
+      { url: "/images/brand/alloftech-wordmark.png", type: "image/png" },
       { url: "/images/favicon.ico" },
     ],
     shortcut: "/images/favicon.ico",
-    apple: "/images/new-Logo_tab.png",
+    apple: "/images/brand/alloftech-wordmark.png",
   },
   manifest: "/manifest.webmanifest",
   other: {
@@ -121,7 +121,7 @@ export default function RootLayout({
   return (
     <html lang="en-US" className={`${merriweather.variable} ${merriweather.className}`} suppressHydrationWarning>
       <head>
-        <link rel="preload" as="image" href="/images/new-Logo_tab.png" fetchPriority="high" />
+        <link rel="preload" as="image" href="/images/brand/alloftech-wordmark.png" fetchPriority="high" />
       </head>
       <body id="top" className="aot-float-header" suppressHydrationWarning>
         {clarityProjectId ? <MicrosoftClarity projectId={clarityProjectId} /> : null}

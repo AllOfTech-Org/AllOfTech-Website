@@ -53,28 +53,28 @@ const SERVICES: NavLink[] = [
     href: "/services/ai-development",
     description: "Instant answers, day and night",
     Icon: Bot,
-    image: "/images/nav/ai.webp",
+    image: "/images/nav/ai-customer-support.webp",
   },
   {
     label: "3D Product Animation",
     href: "/services/animation",
     description: "Show what a photo can’t",
     Icon: Box,
-    image: "/images/nav/animation.webp",
+    image: "/images/nav/3d-product-animation.webp",
   },
   {
     label: "Web Development",
     href: "/services/web-development",
     description: "Fast sites that bring inquiries",
     Icon: Globe,
-    image: "/images/nav/web.webp",
+    image: "/images/nav/web-development.webp",
   },
   {
     label: "Mobile Apps",
     href: "/services/mobile-app-development",
     description: "iPhone and Android apps",
     Icon: Smartphone,
-    image: "/images/nav/mobile.webp",
+    image: "/images/nav/mobile-app-development.webp",
   },
   {
     label: "Branding",
@@ -88,7 +88,7 @@ const SERVICES: NavLink[] = [
     href: "/services/ux-ui-design",
     description: "Screens that feel easy",
     Icon: LayoutDashboard,
-    image: "/images/nav/uxui.webp",
+    image: "/images/nav/ux-ui-design.webp",
   },
 ];
 
@@ -112,14 +112,14 @@ const CASES: NavCase[] = [
   {
     label: "A club site as sharp as its courts",
     kicker: "PB(973) · Website",
-    href: "/case-studies#case-study-1",
-    image: "/images/case-studie/After.webp",
+    href: "/case-studies/pb973-website-redesign",
+    image: "/images/case-studies/pb973-website-after-redesign.webp",
   },
   {
     label: "None of this was filmed",
     kicker: "Studio reel · 3D animation",
-    href: "/case-studies#case-study-2",
-    image: "/images/case-studie/scene-car.webp",
+    href: "/case-studies/3d-product-animation-reel",
+    image: "/images/case-studies/3d-scene-red-car.webp",
   },
 ];
 
@@ -173,7 +173,8 @@ const MOBILE_LINKS: Record<GroupId, NavLink[]> = {
 
 function groupForPath(path: string): GroupId | null {
   if (path === "/services" || path.startsWith("/services/")) return "services";
-  if (path === "/case-studies" || path === "/reviews") return "work";
+  if (path === "/case-studies" || path.startsWith("/case-studies/") || path === "/reviews")
+    return "work";
   if (["/about", "/why-choose-us", "/team"].includes(path))
     return "company";
   return null;

@@ -2,16 +2,16 @@ import type { TeamMember } from "@/components/ui/team-grid";
 
 function teamImage(file: string) {
   const optimized = file.replace(/\.(png|jpe?g)$/i, ".webp");
-  return encodeURI(`/images/Team/${optimized}`);
+  return encodeURI(`/images/team/${optimized}`);
 }
 
 export const TEAM_PHOTOS = {
-  ceo: teamImage("CEO image .png"),
-  coo: teamImage("COO.jpeg"),
-  combine1: teamImage("Combine1 .jpg"),
-  combine2: teamImage("Combine2.jpg"),
-  combine3: teamImage("Combine3.jpg"),
-  combine4: teamImage("COMBINE4.jpeg"),
+  ceo: teamImage("mohammod-ibrahim-hossain-founder-ceo.png"),
+  coo: teamImage("tamzid-rahman-co-founder-coo.jpeg"),
+  combine1: teamImage("alloftech-co-founders-handshake.jpg"),
+  combine2: teamImage("alloftech-co-founders-evening.jpg"),
+  combine3: teamImage("alloftech-co-founders-meeting.jpg"),
+  combine4: teamImage("alloftech-team-at-the-beach.jpeg"),
 } as const;
 
 export const TEAM_LEADERSHIP: TeamMember[] = [

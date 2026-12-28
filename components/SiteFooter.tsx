@@ -13,7 +13,7 @@ export default function SiteFooter() {
       brandName={SITE_NAME}
       tagline={SITE_TAGLINE}
       homeHref="/"
-      logoSrc="/images/new-Logo_tab.png"
+      logoSrc="/images/brand/alloftech-wordmark.png"
       cta={{ label: "Book a call", href: BOOK_A_CALL_URL }}
       columns={[
         {
@@ -84,7 +84,7 @@ export default function SiteFooter() {
         },
       ]}
       copyright={`© ${new Date().getFullYear()} ${SITE_NAME}. All rights reserved.`}
-      backgroundImage="/images/footer-bg.avif"
+      backgroundImage="/images/backgrounds/footer-dunes.avif"
     />
   );
 }

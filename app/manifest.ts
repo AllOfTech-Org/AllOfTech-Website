@@ -16,13 +16,13 @@ export default function manifest(): MetadataRoute.Manifest {
     categories: ["business", "productivity"],
     icons: [
       {
-        src: "/images/new-Logo_tab.png",
+        src: "/images/brand/alloftech-wordmark.png",
         sizes: "667x667",
         type: "image/png",
         purpose: "any",
       },
       {
-        src: "/images/new-Logo.png",
+        src: "/images/brand/alloftech-logo.png",
         sizes: "any",
         type: "image/png",
         purpose: "any",

@@ -11,7 +11,7 @@ export const BLOG_INDEX = {
     "technology trends",
     "digital transformation blog",
   ],
-  canonical: "/blog/",
+  canonical: "/blog",
 };
 
 export type BlogPost = {

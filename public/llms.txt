@@ -32,7 +32,7 @@ AllOfTech is a Dhaka-based technology studio serving businesses worldwide. The s
 - 50+ technologies mastered
 - 8+ team members
 - 6 service categories
-- 4.9 average from 4 published client reviews
+- 4.9 average from 5 published client reviews
 
 ## Services
 
@@ -42,6 +42,13 @@ AllOfTech is a Dhaka-based technology studio serving businesses worldwide. The s
 - Graphics & Branding: https://www.alloftech.site/services/branding
 - UX/UI Design: https://www.alloftech.site/services/ux-ui-design
 - Mobile App Development: https://www.alloftech.site/services/mobile-app-development
+
+## Case studies
+
+- PB(973) website redesign: https://www.alloftech.site/case-studies/pb973-website-redesign
+- 3D product animation reel: https://www.alloftech.site/case-studies/3d-product-animation-reel
+- Mashover AI customer support: https://www.alloftech.site/case-studies/mashover-ai-customer-support
+- Campaign graphic design: https://www.alloftech.site/case-studies/campaign-graphic-design
 
 ## Live products already linked from the site
 
@@ -57,9 +64,9 @@ AllOfTech is a Dhaka-based technology studio serving businesses worldwide. The s
 - Case studies: https://www.alloftech.site/case-studies
 - Reviews: https://www.alloftech.site/reviews
 - Team: https://www.alloftech.site/team
-- Contact: https://www.alloftech.site/#contact
-- Blog: https://www.alloftech.site/blog/
-- Resources: https://www.alloftech.site/resources/
+- Contact: https://www.alloftech.site/contact
+- Blog: https://www.alloftech.site/blog
+- Resources: https://www.alloftech.site/resources
 - Free website audit: https://www.alloftech.site/free-website-audit
 - Terms: https://www.alloftech.site/terms-and-conditions
 

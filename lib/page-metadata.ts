@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { BlogPost } from "@/lib/blog";
+import type { CaseStudy } from "@/lib/case-studies";
 import type { ServicePageContent } from "@/lib/services";
 import { SERVICES, SERVICES_INDEX } from "@/lib/services";
 import {
@@ -106,7 +107,7 @@ export function serviceSchemas(service: ServicePageContent) {
         "@id": `${SITE_URL}/#organization`,
         name: SITE_NAME,
         url: `${SITE_URL}/`,
-        logo: `${SITE_URL}/images/new-Logo.png`,
+        logo: `${SITE_URL}/images/brand/alloftech-logo.png`,
         email: CONTACT_EMAIL,
       },
       hasOfferCatalog: serviceOfferCatalog(service),
@@ -245,14 +246,14 @@ export function teamSchemas() {
 export function blogIndexSchemas() {
   return [
     webPageNode({
-      path: "/blog/",
+      path: "/blog",
       name: "AllOfTech blog",
       description: "Technology insights from AllOfTech on AI, web development, and digital transformation.",
       type: "Blog",
     }),
     breadcrumbList([
       { name: "Home", path: "/" },
-      { name: "Blog", path: "/blog/" },
+      { name: "Blog", path: "/blog" },
     ]),
   ];
 }
@@ -262,7 +263,7 @@ export function blogPostSchemas(post: BlogPost) {
     articleNode(post),
     breadcrumbList([
       { name: "Home", path: "/" },
-      { name: "Blog", path: "/blog/" },
+      { name: "Blog", path: "/blog" },
       { name: post.title, path: post.route },
     ]),
   ];
@@ -271,7 +272,6 @@ export function blogPostSchemas(post: BlogPost) {
 export function caseStudiesSchemas() {
   return [
     caseStudiesCollection(),
-    ...videosForPath("/case-studies"),
     breadcrumbList([
       { name: "Home", path: "/" },
       { name: "Case Studies", path: "/case-studies" },
@@ -279,17 +279,52 @@ export function caseStudiesSchemas() {
   ];
 }
 
+export function caseStudyMetadata(study: CaseStudy): Metadata {
+  return shareMetadata({
+    title: study.title,
+    description: study.description,
+    path: study.route,
+    keywords: study.keywords,
+    image: study.image,
+    imageAlt: study.imageAlt,
+    type: "article",
+  });
+}
+
+export function caseStudySchemas(study: CaseStudy) {
+  return [
+    webPageNode({ path: study.route, name: study.heading, description: study.description }),
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "@id": `${absoluteUrl(study.route)}#project`,
+      name: study.heading,
+      description: study.description,
+      url: absoluteUrl(study.route),
+      image: absoluteUrl(study.image),
+      creator: organizationRef(),
+      mainEntityOfPage: `${absoluteUrl(study.route)}#webpage`,
+    },
+    ...videosForPath(study.route),
+    breadcrumbList([
+      { name: "Home", path: "/" },
+      { name: "Case Studies", path: "/case-studies" },
+      { name: study.heading, path: study.route },
+    ]),
+  ];
+}
+
 export function resourcesSchemas() {
   return [
     webPageNode({
-      path: "/resources/",
+      path: "/resources",
       name: "AllOfTech resources",
       description: "Free technology resources and guides from AllOfTech.",
       type: "CollectionPage",
     }),
     breadcrumbList([
       { name: "Home", path: "/" },
-      { name: "Resources", path: "/resources/" },
+      { name: "Resources", path: "/resources" },
     ]),
   ];
 }
