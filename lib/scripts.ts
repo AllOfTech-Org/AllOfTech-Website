@@ -23,4 +23,11 @@ const CASE_STUDY_SCRIPTS = [
   "/js/case-studies-extras.js",
 ] as const;
 
-export { HOME_SCRIPTS, PAGE_SCRIPTS, CASE_STUDY_SCRIPTS };
+const TERMS_SCRIPTS = [
+  "/js/site-core.js",
+  "/js/motion-system.js",
+  "/js/button-motion.js",
+  "/js/terms.js",
+] as const;
+
+export { HOME_SCRIPTS, PAGE_SCRIPTS, CASE_STUDY_SCRIPTS, TERMS_SCRIPTS };

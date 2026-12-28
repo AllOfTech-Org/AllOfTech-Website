@@ -2,12 +2,14 @@ import ContactSection from "@/components/ContactSection";
 import HomeServices from "@/components/HomeServices";
 import PageScripts from "@/components/PageScripts";
 import TeamMount from "@/components/TeamMount";
+import { faqItemsHtml } from "@/lib/faq-html";
 import { preparePageHtml } from "@/lib/page-html";
 import { HOME_SCRIPTS } from "@/lib/scripts";
 import markup from "@/app/markup.html";
 
 const TEAM_MARKER = "<!-- AOT_TEAM_SECTION -->";
 const TEAM_ROOT = `${TEAM_MARKER}\n        <div id="aot-team-root"></div>`;
+const FAQ_MARKER = "<!-- AOT_FAQ_ITEMS -->";
 const SERVICES_ROOT = '<div id="aot-services-root"></div>';
 const CONTACT_ROOT = '<div id="aot-contact-root"></div>';
 
@@ -48,6 +50,7 @@ export default function HomeClone() {
   if (!html.includes('id="aot-team-root"')) {
     html = html.replace(TEAM_MARKER, TEAM_ROOT);
   }
+  html = html.replace(FAQ_MARKER, () => faqItemsHtml());
   html = replaceLegacyContact(html);
 
   const prepared = preparePageHtml(html);
@@ -61,7 +64,7 @@ export default function HomeClone() {
 
   return (
     <>
-      <div className="aot-page-clone">
+      <div className="aot-page-clone aot-home">
         <div className="aot-home-html" dangerouslySetInnerHTML={{ __html: before }} />
         <HomeServices />
         <div className="aot-home-html" dangerouslySetInnerHTML={{ __html: mid }} />

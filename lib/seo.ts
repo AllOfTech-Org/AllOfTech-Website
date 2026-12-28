@@ -136,8 +136,8 @@ export function organizationNode() {
       "Worldwide",
     ],
     knowsAbout: [
-      "AI customer support for Shopify stores",
-      "AI customer support for Amazon sellers",
+      "AI chatbot and customer support for businesses",
+      "Business automation with AI",
       "3D product animation and visualization",
       "Web and web application development",
       "Mobile app development",
@@ -401,12 +401,6 @@ export const CASE_STUDY_WORKS = [
     description: "3D product visualization and environment motion reel.",
     url: `${SITE_URL}/case-studies#case-study-2`,
     image: absoluteAsset("/images/Service/Animation%20Banner%20.webp"),
-  },
-  {
-    name: "Your Brand — Built for Growth",
-    description: "Growth website and brand presence built by AllOfTech.",
-    url: `${SITE_URL}/case-studies#case-study-3`,
-    image: absoluteAsset("/images/case-studie/cs2-After.webp"),
   },
   {
     name: "Mashover — AI customer service",

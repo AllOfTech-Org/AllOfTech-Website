@@ -18,18 +18,6 @@ type HomeSection = {
   label: string;
 };
 
-export const PRIMARY_NAV = [
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Our Packages", href: "/packages" },
-  { label: "Why Choose Us", href: "/why-choose-us" },
-  { label: "Case Studies", href: "/case-studies" },
-  { label: "Reviews", href: "/reviews" },
-  { label: "Team", href: "/team" },
-  { label: "Contact", href: "/contact" },
-  { label: "Free Audit", href: "/free-website-audit" },
-] as const;
-
 export const HOME_SECTIONS: readonly HomeSection[] = [
   { path: "/", sectionId: "top", label: "Home" },
   { path: "/about", sectionId: "about", label: "About" },

@@ -127,44 +127,44 @@ export const SERVICES: ServicePageContent[] = [
   {
     slug: "ai-development",
     route: "/services/ai-development",
-    title: "AI Customer Support for Shopify & Amazon | AllOfTech",
+    title: "AI Chatbot & Automation for Businesses | AllOfTech",
     description:
-      "AI customer support for US Shopify stores and Amazon sellers: product answers, order FAQs, smart handoff, and measurable support performance.",
+      "AI chatbot and automation for any business: instant answers to common questions, smart handoff to your team, and measurable support performance.",
     keywords: [
-      "AI customer support for Shopify stores",
-      "AI customer support for Amazon sellers",
-      "Shopify customer service chatbot",
-      "Amazon seller customer support automation",
-      "ecommerce AI support",
+      "AI chatbot for business",
+      "AI customer support for businesses",
+      "customer service chatbot",
+      "customer support automation",
+      "AI automation services",
     ],
-    openGraphTitle: "AI Customer Support for Shopify & Amazon | AllOfTech",
+    openGraphTitle: "AI Chatbot & Automation for Businesses | AllOfTech",
     openGraphDescription:
-      "AI support that answers product, order, and policy questions for Shopify and Amazon commerce teams, with human handoff when it matters.",
+      "AI support that answers your customers' common questions and automates routine work, with human handoff when it matters.",
     shortName: "AI Customer Support",
     schema: {
       serviceType: "AI Customer Support",
-      name: "AI Customer Support for Shopify and Amazon Sellers",
+      name: "AI Chatbot and Automation for Businesses",
       description:
-        "AI customer-support systems for US Shopify stores and Amazon sellers, including product answers, order FAQs, policy guidance, analytics, and human handoff.",
+        "AI customer-support and automation systems for businesses of any kind, including common-question answers, policy guidance, analytics, and human handoff.",
     },
     listingTitle: "AI Customer Support",
-    listingMeta: "Shopify & Amazon",
+    listingMeta: "Any business",
     listingImage: serviceAsset("AI service 2.png"),
     listingImageAlt: "AllOfTech AI service visual: a studio robot working after hours",
     heroImage: serviceAsset("AI service Banner.png"),
     heroImageAlt: "AllOfTech AI banner: a mechanical eye with AI in the iris",
     cardSummary:
-      "Give shoppers accurate product, order, and policy answers before they leave—then hand complex conversations to a person with context.",
+      "Give customers accurate answers before they leave and automate routine questions—then hand complex conversations to a person with context.",
     accent: "cyan",
     icon: "brain",
-    eyebrow: "Commerce AI",
-    pageHeading: "AI support that answers before shoppers leave",
+    eyebrow: "AI chatbot",
+    pageHeading: "AI support that answers before customers leave",
     pageIntro:
-      "Built for US Shopify and Amazon teams that repeat the same product, delivery, return, and order answers all day. In one e-commerce engagement, the client reported a 66% better response rate and a 23% sales increase. Results vary by store, traffic, offer, and implementation.",
+      "Built for any business that answers the same questions all day, whether you sell products or services. In one e-commerce engagement, the client reported a 66% better response rate and a 23% sales increase. Results vary by business, traffic, offer, and implementation.",
     galleryLabel: "Systems",
-    galleryHeading: "Support shoppers can actually use",
+    galleryHeading: "Support customers can actually use",
     galleryIntro:
-      "Accurate answers, clear guardrails, and a clean handoff to your team—built around the store's real catalog and policies.",
+      "Accurate answers, clear guardrails, and a clean handoff to your team—built around your business's real information and policies.",
     offerLabel: "What you get",
     showcaseLabel: "Results",
     showcaseHeading: "Live AI for real customers",
@@ -175,15 +175,15 @@ export const SERVICES: ServicePageContent[] = [
     features: [
       {
         title: "Product questions answered",
-        body: "Use approved catalog, sizing, material, care, and compatibility information to answer the questions that block a purchase.",
+        body: "Use your approved product, service, and pricing information to answer the questions that stop people from buying or booking.",
       },
       {
-        title: "Order and policy guidance",
-        body: "Handle common delivery, return, warranty, and order-status questions while keeping policy wording under your control.",
+        title: "Orders, bookings, and policies",
+        body: "Handle common order, booking, delivery, and return questions while keeping policy wording under your control.",
       },
       {
         title: "Human handoff with context",
-        body: "Escalate edge cases to a person and carry the conversation context forward instead of making shoppers repeat themselves.",
+        body: "Escalate edge cases to a person and carry the conversation context forward instead of making customers repeat themselves.",
       },
       {
         title: "Guardrails and source control",
@@ -250,23 +250,23 @@ export const SERVICES: ServicePageContent[] = [
     route: "/services/web-development",
     title: "Web & Web App Development Services | AllOfTech",
     description:
-      "Custom websites, Shopify storefronts, and web applications built around your business goals, operations, customers, and growth plans.",
+      "Custom websites, online stores, and web applications built around your business goals, operations, customers, and growth plans.",
     keywords: [
       "custom web development agency",
       "web application development",
-      "Shopify website development",
+      "business website development",
       "conversion focused website development",
       "custom web application development",
     ],
     openGraphTitle: "Web & Web App Development Services | AllOfTech",
     openGraphDescription:
-      "Websites, storefronts, and custom web systems designed around how your business works and how your customers buy.",
+      "Websites and custom web systems designed around how your business works and how your customers buy.",
     shortName: "Web Development",
     schema: {
       serviceType: "Web Development",
       name: "Web Development Services",
       description:
-        "Custom websites, Shopify storefronts, and web applications, including AI, analytics, commerce, and business-system integrations.",
+        "Custom websites and web applications, including AI, analytics, payment, and business-system integrations.",
     },
     listingTitle: "Web Development",
     listingMeta: "Websites & web apps",
@@ -282,30 +282,30 @@ export const SERVICES: ServicePageContent[] = [
     eyebrow: "Web agency",
     pageHeading: "A web system built around your business",
     pageIntro:
-      "We build websites, Shopify storefronts, portals, dashboards, and web apps around your actual workflow. The result is fast, clear, manageable, and ready to grow with the business.",
+      "We build websites, online stores, portals, dashboards, and web apps around your actual workflow. The result is fast, clear, manageable, and ready to grow with the business.",
     galleryLabel: "Sites",
     galleryHeading: "Websites built to sell",
     galleryIntro:
       "Every still here is from a site designed to load fast, look right on every screen, and turn a visit into a customer.",
     offerLabel: "What you get",
     showcaseLabel: "Results",
-    showcaseHeading: "Live sites, shipped and working",
+    showcaseHeading: "A recent website redesign",
     showcaseIntro:
-      "Real websites we rebuilt and launched — from local businesses to brand sites built to grow.",
+      "See how we redesigned the PB(973) pickleball club site.",
     relatedLabel: "Go further",
     relatedHeading: "AI, design, and 3D animation that strengthen the experience",
     features: [
       {
-        title: "Mobile product pages",
-        body: "Give shoppers a clear path through dimensions, materials, delivery details, media, and calls to action on smaller screens.",
+        title: "Mobile-first pages",
+        body: "Give visitors a clear path through your services, details, media, and calls to action on smaller screens.",
       },
       {
-        title: "Shopify and commerce integrations",
-        body: "Connect the catalog, checkout, analytics, product video, and support tools without turning the storefront into a slow plugin stack.",
+        title: "Payments and tool integrations",
+        body: "Connect payments, bookings, analytics, video, and support tools without turning your website into a slow plugin stack.",
       },
       {
         title: "Product content that answers questions",
-        body: "Structure product information so shoppers and AI support can use the same accurate source for materials, care, fit, and policy details.",
+        body: "Structure your business information so visitors and AI support use the same accurate source for services, prices, and policy details.",
       },
       {
         title: "A team-manageable content system",
@@ -313,7 +313,7 @@ export const SERVICES: ServicePageContent[] = [
       },
       {
         title: "Performance measured before launch",
-        body: "Audit the real mobile experience, compress visual assets, and avoid loading video until the shopper is ready to see it.",
+        body: "Audit the real mobile experience, compress visual assets, and avoid loading video until the visitor is ready to see it.",
       },
     ],
     relatedSlugs: ["ai-development", "animation"],
@@ -346,14 +346,6 @@ export const SERVICES: ServicePageContent[] = [
         imageSrc: "/images/case-studie/After.webp",
         imageAlt: "PB(973) transformed website after AllOfTech rebuild",
       },
-      {
-        title: "Your Brand — Built for Growth",
-        category: "Live work",
-        meta: "Agency site",
-        href: "/case-studies#case-study-2",
-        imageSrc: "/images/case-studie/cs2-After.webp",
-        imageAlt: "Your Brand business website after AllOfTech build",
-      },
     ],
     ctaHeading: "Ready for a site that actually works?",
     ctaBody: "Book a call and we will sketch the right build for the way you sell.",
@@ -363,13 +355,13 @@ export const SERVICES: ServicePageContent[] = [
     route: "/services/animation",
     title: "3D Product Animation Services | AllOfTech",
     description:
-      "3D product animation and visualization for products, campaigns, presentations, ecommerce, and brand storytelling across digital channels.",
+      "3D product animation and visualization for products, campaigns, presentations, marketing, and brand storytelling across digital channels.",
     keywords: [
       "3D product animation",
       "product animation studio",
       "3D product visualization",
       "CGI product video",
-      "Amazon and Shopify product animation",
+      "product animation for brands",
     ],
     openGraphTitle: "3D Product Animation Services | AllOfTech",
     openGraphDescription:
@@ -379,7 +371,7 @@ export const SERVICES: ServicePageContent[] = [
       serviceType: "3D Product Animation",
       name: "3D Product Animation Services",
       description:
-        "3D product animation and visualization for ecommerce, advertising, product launches, presentations, and brand storytelling.",
+        "3D product animation and visualization for websites, advertising, product launches, presentations, and brand storytelling.",
     },
     listingTitle: "3D Product Animation",
     listingMeta: "Products & brands",
@@ -408,11 +400,11 @@ export const SERVICES: ServicePageContent[] = [
     relatedHeading: "AI support and web systems around the product",
     features: [
       {
-        title: "Amazon listing video",
-        body: "A concise product story designed around the listing context, approved assets, and the features buyers need to understand quickly.",
+        title: "Product explainer video",
+        body: "A concise product story designed around where it will be shown, your approved assets, and the features buyers need to understand quickly.",
       },
       {
-        title: "Shopify product-page video",
+        title: "Website product video",
         body: "A web-ready product film or loop that supports the product page without forcing every visitor to download a heavy video on first load.",
       },
       {
@@ -471,7 +463,7 @@ export const SERVICES: ServicePageContent[] = [
         title: "Animation reel",
         category: "Live work",
         meta: "Motion reel",
-        href: "/case-studies#case-study-5",
+        href: "/case-studies#case-study-2",
         videoSrc: serviceAsset("animation.mp4"),
         imageAlt: "AllOfTech animation reel in motion",
       },
@@ -484,7 +476,7 @@ export const SERVICES: ServicePageContent[] = [
       },
     ],
     ctaHeading: "Want to see the product in motion first?",
-    ctaBody: "Send one public product page and request a free tailored concept sample before discussing full production.",
+    ctaBody: "Send one public product or business page and request a free tailored concept sample before discussing full production.",
   },
   {
     slug: "branding",
@@ -594,17 +586,9 @@ export const SERVICES: ServicePageContent[] = [
         title: "Brands that stand out",
         category: "Live work",
         meta: "Identity & graphics",
-        href: "/case-studies#case-study-4",
+        href: "/case-studies#case-study-5",
         imageSrc: "/images/case-studie/34.webp",
         imageAlt: "AllOfTech graphic design and brand identity portfolio",
-      },
-      {
-        title: "Your Brand — identity in the site",
-        category: "Live work",
-        meta: "Brand + web",
-        href: "/case-studies#case-study-2",
-        imageSrc: "/images/case-studie/cs2-After.webp",
-        imageAlt: "Your Brand identity expressed on the live website",
       },
     ],
     ctaHeading: "Ready to look like the one they remember?",

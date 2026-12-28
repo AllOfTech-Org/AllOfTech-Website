@@ -15,6 +15,8 @@
         window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)');
     const mobileMq = window.matchMedia && window.matchMedia('(max-width: 768px)');
     const desktopMq = window.matchMedia && window.matchMedia('(min-width: 1024px)');
+    // Matches the width in floating-nav.css where the menu button replaces the links.
+    const fullNavMq = window.matchMedia && window.matchMedia('(min-width: 1024px)');
 
     let prefersReducedMotion = reducedMotionMq ? reducedMotionMq.matches : false;
     let isCoarsePointer = coarsePointerMq ? coarsePointerMq.matches : false;
@@ -145,14 +147,15 @@
         mobileMenuOverlay.classList.add('active');
         lockBodyScroll();
 
-        const mobileMenuLinks = mobileMenu.querySelectorAll('.mobile-menu-nav a');
-        mobileMenuLinks.forEach((link, index) => {
-            link.style.animation = 'none';
-            link.style.opacity = '0';
-            link.style.transform = 'translateX(20px)';
+        // Stagger the top-level rows only; links inside closed groups stay put.
+        const mobileMenuRows = mobileMenu.querySelectorAll('.mobile-menu-nav > ul > li');
+        mobileMenuRows.forEach((row, index) => {
+            row.style.animation = 'none';
+            row.style.opacity = '0';
+            row.style.transform = 'translateX(20px)';
             setTimeout(() => {
-                link.style.animation = 'slideInLeft 0.4s ease forwards';
-            }, 250 + index * 100);
+                row.style.animation = 'slideInLeft 0.4s ease forwards';
+            }, 180 + index * 70);
         });
 
         const mobileMenuCta = mobileMenu.querySelector('.mobile-menu-cta');
@@ -223,7 +226,9 @@
 
         bindMediaListener(mobileMq, (ev) => {
             isMobile = ev.matches;
-            if (!ev.matches) closeMobileMenu();
+        });
+        bindMediaListener(fullNavMq, (ev) => {
+            if (ev.matches) closeMobileMenu();
         });
 
         document.addEventListener(
@@ -728,83 +733,65 @@
     onReady(initializeFaqAccordion);
 
     // ---------------------------------------------------------------------
-    // Decorative "cyber text" overlay — desktop only, pauses when hidden
+    // "Where is your business stuck?" problem picker
     // ---------------------------------------------------------------------
-    const CYBER_TEXTS = [
-        'STARTING UP...',
-        'TURNING TECHNOLOGY INTO GROWTH',
-        'BUILD SMART. GROW FAST',
-        'Application Live',
-    ];
+    function initializeProblemPicker() {
+        document.querySelectorAll('[data-aot-picker]').forEach((picker) => {
+            if (picker.dataset.aotBound === '1') return;
+            picker.dataset.aotBound = '1';
+            const tabs = [...picker.querySelectorAll('[role="tab"]')];
+            // Pictures in hidden answers load lazily; fetch them all once the
+            // section is close, so switching never shows an empty frame.
+            const warm = () => picker.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+                img.loading = 'eager';
+                new Image().src = img.currentSrc || img.src;
+            });
+            if ('IntersectionObserver' in window) {
+                const io = new IntersectionObserver((entries) => {
+                    if (!entries.some((entry) => entry.isIntersecting)) return;
+                    io.disconnect();
+                    warm();
+                }, { rootMargin: '600px 0px' });
+                io.observe(picker);
+            } else {
+                warm();
+            }
+            const stacked = window.matchMedia('(max-width: 1199px)');
 
-    let cyberTextInterval = 0;
+            function select(tab, focus) {
+                tabs.forEach((other) => {
+                    const on = other === tab;
+                    other.setAttribute('aria-selected', on ? 'true' : 'false');
+                    other.tabIndex = on ? 0 : -1;
+                    const panel = document.getElementById(other.getAttribute('aria-controls'));
+                    if (panel) panel.hidden = !on;
+                });
+                if (focus) tab.focus();
+                // When answers open under their problem, the page above can shrink;
+                // keep the tapped problem on screen.
+                if (stacked.matches) {
+                    const top = tab.getBoundingClientRect().top;
+                    if (top < 90) window.scrollBy({ top: top - 100, behavior: reducedMotionMq && reducedMotionMq.matches ? 'auto' : 'smooth' });
+                }
+            }
 
-    function ensureFadeOutKeyframes() {
-        if (document.getElementById('aot-cyber-fade-style')) return;
-        const style = document.createElement('style');
-        style.id = 'aot-cyber-fade-style';
-        style.textContent = `
-@keyframes fadeOut {
-    0% { opacity: 0.7; transform: translateY(0); }
-    100% { opacity: 0; transform: translateY(-50px); }
-}`;
-        document.head.appendChild(style);
+            tabs.forEach((tab, index) => {
+                tab.addEventListener('click', () => select(tab, false));
+                tab.addEventListener('keydown', (e) => {
+                    let next = null;
+                    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = tabs[(index + 1) % tabs.length];
+                    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = tabs[(index - 1 + tabs.length) % tabs.length];
+                    else if (e.key === 'Home') next = tabs[0];
+                    else if (e.key === 'End') next = tabs[tabs.length - 1];
+                    if (!next) return;
+                    e.preventDefault();
+                    select(next, true);
+                });
+            });
+        });
     }
 
-    function spawnCyberText() {
-        if (document.hidden) return;
-        const text = CYBER_TEXTS[Math.floor(Math.random() * CYBER_TEXTS.length)];
-        const node = document.createElement('div');
-        node.textContent = text;
-        node.style.cssText = `
-            position: fixed;
-            top: ${Math.random() * 100}vh;
-            left: ${Math.random() * 100}vw;
-            color: var(--primary-cyan);
-            font-size: 0.8rem;
-            font-weight: 700;
-            z-index: 1000;
-            opacity: 0.7;
-            pointer-events: none;
-            animation: fadeOut 3s ease-out forwards;
-            text-shadow: 0 0 10px var(--primary-cyan);
-        `;
-        document.body.appendChild(node);
-        const cleanupHandler = () => {
-            if (node.parentNode) node.parentNode.removeChild(node);
-        };
-        node.addEventListener('animationend', cleanupHandler, { once: true });
-        // Fallback in case the animationend event is missed (tab switch etc.)
-        setTimeout(cleanupHandler, 3500);
-    }
-
-    function startCyberTextLoop() {
-        if (cyberTextInterval) return;
-        if (prefersReducedMotion || !isDesktop) return;
-        ensureFadeOutKeyframes();
-        cyberTextInterval = setInterval(spawnCyberText, 5000);
-    }
-
-    function stopCyberTextLoop() {
-        if (!cyberTextInterval) return;
-        clearInterval(cyberTextInterval);
-        cyberTextInterval = 0;
-    }
-
-    onReady(startCyberTextLoop);
-
-    document.addEventListener('visibilitychange', () => {
-        if (document.hidden) stopCyberTextLoop();
-        else startCyberTextLoop();
-    });
-    bindMediaListener(reducedMotionMq, () => {
-        if (prefersReducedMotion) stopCyberTextLoop();
-        else startCyberTextLoop();
-    });
-    bindMediaListener(desktopMq, () => {
-        if (!isDesktop) stopCyberTextLoop();
-        else startCyberTextLoop();
-    });
+    onReady(initializeProblemPicker);
 
     // ---------------------------------------------------------------------
     // Service modals
@@ -1491,6 +1478,7 @@
 
     function bootInteractivePage() {
         initializeFaqAccordion();
+        initializeProblemPicker();
         initializeServiceModals();
         initializeContactForm();
         initializeReviewsMarquee();

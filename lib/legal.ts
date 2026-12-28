@@ -1,6 +1,6 @@
 export const TERMS_META = {
-  title: "Terms & Conditions - AllOfTech",
+  title: "Terms & Conditions and Privacy Policy - AllOfTech",
   description:
-    "AllOfTech Terms & Conditions, Privacy Policy, Refund Policy, Support Policy, and Service Level Agreement.",
+    "AllOfTech terms and privacy policy: scope, payment, revisions, refunds, ownership, confidentiality, support, hosting and how we handle your data.",
   canonical: "/terms-and-conditions",
 };

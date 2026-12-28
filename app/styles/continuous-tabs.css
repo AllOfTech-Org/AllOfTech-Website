@@ -82,12 +82,36 @@
   box-shadow: 0 0 18px rgba(0, 255, 255, 0.18);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.12s ease;
+  /* The edge in the direction of travel leads with a slight overshoot and
+     the other follows just behind, so the pill stretches a little (about a
+     seventh of the distance) and settles. */
+  --pill-lead: 0.45s cubic-bezier(0.25, 1.1, 0.45, 1);
+  --pill-trail: 0.5s cubic-bezier(0.3, 0.95, 0.4, 1);
+  transition:
+    left var(--pill-trail),
+    right var(--pill-lead),
+    top 0.3s ease,
+    height 0.3s ease,
+    opacity 0.28s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.continuous-tabs-pill[data-dir="left"] {
+  transition:
+    left var(--pill-lead),
+    right var(--pill-trail),
+    top 0.3s ease,
+    height 0.3s ease,
+    opacity 0.28s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .continuous-tabs-pill {
-    transition: none;
+  .continuous-tabs-pill,
+  .continuous-tabs-pill[data-dir="left"] {
+    transition: opacity 0.2s ease;
   }
 }
 

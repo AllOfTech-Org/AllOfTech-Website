@@ -17,6 +17,7 @@
 
                 var clickableImages = document.querySelectorAll('.clickable-image');
                 var isOpen = false;
+                var opener = null;
 
                 function lockScroll() {
                     if (window.AllOfTechScroll && typeof window.AllOfTechScroll.lock === 'function') {
@@ -40,6 +41,9 @@
                     lightboxOverlay.classList.add('active');
                     if (!isOpen) {
                         isOpen = true;
+                        opener = document.activeElement;
+                        lightboxOverlay.setAttribute('aria-hidden', 'false');
+                        window.setTimeout(function () { lightboxClose.focus(); }, 50);
                         lockScroll();
                     }
                 }
@@ -48,7 +52,9 @@
                     if (!isOpen) return;
                     isOpen = false;
                     lightboxOverlay.classList.remove('active');
+                    lightboxOverlay.setAttribute('aria-hidden', 'true');
                     unlockScroll();
+                    if (opener && opener.focus) opener.focus({ preventScroll: true });
                 }
 
                 clickableImages.forEach(function (imageContainer) {
@@ -59,7 +65,6 @@
                         var imageAlt = this.getAttribute('data-image-alt');
                         if (imageSrc) openLightbox(imageSrc, imageAlt);
                     });
-                    imageContainer.style.cursor = 'pointer';
                 });
 
                 lightboxImage.addEventListener('error', function () {
@@ -84,48 +89,13 @@
             window.addEventListener('aot:content-mounted', initializeImageLightbox);
         })();
 
-        // Brand portfolio filter (Case Study 4)
-        (function () {
-            function initBrandFilter() {
-                var filterBar = document.querySelector('.brand-filter-bar');
-                if (!filterBar || filterBar.dataset.aotBound === '1') return;
-                filterBar.dataset.aotBound = '1';
-
-                var buttons = filterBar.querySelectorAll('.brand-filter-btn');
-                var tiles = document.querySelectorAll('.brand-tile');
-
-                buttons.forEach(function (btn) {
-                    btn.addEventListener('click', function () {
-                        var filter = btn.getAttribute('data-filter');
-                        buttons.forEach(function (b) { b.classList.remove('active'); });
-                        btn.classList.add('active');
-                        tiles.forEach(function (tile) {
-                            var category = tile.getAttribute('data-category');
-                            if (filter === 'all' || category === filter) {
-                                tile.classList.remove('is-hidden');
-                            } else {
-                                tile.classList.add('is-hidden');
-                            }
-                        });
-                    });
-                });
-            }
-
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', initBrandFilter, { once: true });
-            } else {
-                initBrandFilter();
-            }
-            window.addEventListener('aot:content-mounted', initBrandFilter);
-        })();
-
         // Silent looping case-study reels — decode and play only while on screen.
         (function () {
             var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             var observer = null;
 
             function forcePlay(el) {
-                if (reduceMotion || !el || document.hidden) return;
+                if (reduceMotion || !el || document.hidden || el.dataset.userPaused === '1') return;
                 el.defaultMuted = true;
                 el.muted = true;
                 el.playsInline = true;
@@ -179,3 +149,165 @@
             });
         })();
     
+
+        // Showcase interactions: reveals, before/after slider, phone,
+        // scene picker, self-playing chat, and count-up numbers.
+        (function () {
+            var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // Run fn the first time each element is properly on screen.
+            function once(selector, threshold, prepare, fn) {
+                document.querySelectorAll('.csx ' + selector).forEach(function (el) {
+                    if (el.dataset.csBound === '1') return;
+                    el.dataset.csBound = '1';
+                    if (still || typeof IntersectionObserver === 'undefined') return;
+                    if (prepare(el) === false) return;
+                    var io = new IntersectionObserver(function (entries) {
+                        if (!entries.some(function (e) { return e.isIntersecting; })) return;
+                        io.disconnect();
+                        fn(el);
+                    }, { threshold: threshold });
+                    io.observe(el);
+                });
+            }
+
+            function initCompare(el) {
+                if (el.dataset.csInput === '1') return;
+                el.dataset.csInput = '1';
+                var input = el.querySelector('input');
+                input.addEventListener('input', function () {
+                    el.dataset.csUsed = '1';
+                    el.style.setProperty('--pos', input.value + '%');
+                });
+            }
+
+            // One sweep shows people that the handle moves.
+            function sweep(el) {
+                var input = el.querySelector('input');
+                var began = performance.now();
+                (function step(now) {
+                    if (el.dataset.csUsed === '1') return;
+                    var t = Math.min(1, Math.max(0, now - began) / 1800);
+                    var value = 50 + Math.sin(t * Math.PI * 2) * 34 * (1 - t * 0.4);
+                    if (t === 1) value = 50;
+                    input.value = value;
+                    el.style.setProperty('--pos', value + '%');
+                    if (t < 1) requestAnimationFrame(step);
+                })(began);
+            }
+
+            function countUp(el) {
+                var goal = Number(el.dataset.csCount);
+                var began = performance.now();
+                (function step(now) {
+                    var t = Math.min(1, Math.max(0, now - began) / 1500);
+                    el.textContent = Math.round(goal * (1 - Math.pow(1 - t, 3))) + '%';
+                    if (t < 1) requestAnimationFrame(step);
+                })(began);
+            }
+
+            function playChat(el) {
+                var log = el.querySelector('.csx-chat__log');
+                var replay = el.querySelector('[data-cs-replay]');
+                var messages = Array.prototype.slice.call(el.querySelectorAll('.csx-msg'));
+                function follow() {
+                    log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' });
+                }
+                function run() {
+                    replay.hidden = true;
+                    messages.forEach(function (m) { m.classList.remove('is-sent'); });
+                    el.classList.add('is-playing');
+                    (function next(i) {
+                        if (i >= messages.length) { replay.hidden = false; return; }
+                        var fromUser = messages[i].classList.contains('csx-msg--user');
+                        var instant = messages[i].matches('.csx-track, .csx-note');
+                        if (!fromUser && !instant) { el.classList.add('is-typing'); follow(); }
+                        window.setTimeout(function () {
+                            el.classList.remove('is-typing');
+                            messages[i].classList.add('is-sent');
+                            follow();
+                            next(i + 1);
+                        }, instant ? 600 : fromUser ? 900 : 1100);
+                    })(0);
+                }
+                if (replay.dataset.csBound !== '1') {
+                    replay.dataset.csBound = '1';
+                    replay.addEventListener('click', run);
+                }
+                run();
+            }
+
+            function initReel(reel) {
+                if (reel.dataset.csBound === '1') return;
+                reel.dataset.csBound = '1';
+                var video = reel.querySelector('video');
+                var scenes = Array.prototype.slice.call(reel.querySelectorAll('[data-cs-seek]'));
+                function mark() {
+                    var active = 0;
+                    scenes.forEach(function (b, i) {
+                        if (video.currentTime >= Number(b.dataset.csSeek) - 0.05) active = i;
+                    });
+                    scenes.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === active)); });
+                }
+                video.addEventListener('timeupdate', mark);
+                video.addEventListener('seeked', mark);
+                scenes.forEach(function (button) {
+                    button.addEventListener('click', function () {
+                        function go() {
+                            video.currentTime = Number(button.dataset.csSeek);
+                            delete video.dataset.userPaused;
+                            var attempt = video.play();
+                            if (attempt) attempt.catch(function () {});
+                        }
+                        if (video.readyState > 0) return go();
+                        video.addEventListener('loadedmetadata', go, { once: true });
+                        video.preload = 'auto';
+                        video.load();
+                    });
+                });
+            }
+
+            function initToggle(button) {
+                if (button.dataset.csBound === '1') return;
+                button.dataset.csBound = '1';
+                var video = button.parentElement.querySelector('video');
+                function sync() {
+                    button.classList.toggle('is-paused', video.paused);
+                    button.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+                }
+                video.addEventListener('play', sync);
+                video.addEventListener('pause', sync);
+                button.addEventListener('click', function () {
+                    if (video.paused) {
+                        delete video.dataset.userPaused;
+                        video.muted = true;
+                        var attempt = video.play();
+                        if (attempt) attempt.catch(function () {});
+                    } else {
+                        video.dataset.userPaused = '1';
+                        video.pause();
+                    }
+                });
+                sync();
+            }
+
+            function init() {
+                document.querySelectorAll('.csx [data-cs-compare]').forEach(initCompare);
+                document.querySelectorAll('.csx [data-cs-reel]').forEach(initReel);
+                document.querySelectorAll('.csx [data-cs-toggle]').forEach(initToggle);
+                once('[data-cs-reveal]', 0.08, function (el) {
+                    if (el.getBoundingClientRect().top < window.innerHeight) return false;
+                    el.classList.add('cs-wait');
+                }, function (el) { el.classList.remove('cs-wait'); });
+                once('[data-cs-compare]', 0.6, function () {}, sweep);
+                once('[data-cs-count]', 0.6, function () {}, countUp);
+                once('[data-cs-chat]', 0.4, function (el) { el.classList.add('is-playing'); }, playChat);
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init, { once: true });
+            } else {
+                init();
+            }
+            window.addEventListener('aot:content-mounted', init);
+        })();

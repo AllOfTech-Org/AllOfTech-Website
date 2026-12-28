@@ -8,6 +8,7 @@
 @import "./styles/site-chrome.css";
 @import "./styles/motion-system.css";
 @import "./styles/floating-nav.css";
+@import "./styles/nav-menu.css";
 @import "./styles/hero-split.css";
 @import "./styles/pain-points.css";
 @import "./styles/service-globe.css";
@@ -20,6 +21,10 @@
 @import "./styles/website-audit.css";
 @import "./styles/case-studies.css";
 @import "./styles/site-polish.css";
+@import "./styles/home-consistency.css";
+@import "./styles/clients.css";
+@import "./styles/terms.css";
+@import "./styles/resources-hub.css";
 
 #sitePreloader,
 .site-preloader {

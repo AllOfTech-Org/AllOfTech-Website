@@ -1,0 +1,1732 @@
+/* Homepage consistency layer (everything below the hero).
+
+   One page width, one heading style, one set of text sizes, one card surface.
+   Cyan is reserved for things people can click, plus one key number per section.
+   Every rule is scoped to .aot-home. The hero and the ticker are never targeted. */
+
+.aot-home {
+  /* Same width as .hero--split .hero-container, so every section shares its left edge. */
+  --home-width: 1520px;
+
+  --text-label: 0.8125rem;                                  /* 13px  labels, captions */
+  --text-small: 0.9375rem;                                  /* 15px  card copy, buttons */
+  --text-body: 1.0625rem;                                   /* 17px  paragraphs */
+  --text-title: 1.25rem;                                    /* 20px  card titles */
+  --text-feature: clamp(1.375rem, 1.3rem + 0.35vw, 1.625rem); /* 26px  large card titles */
+  --text-number: clamp(2rem, 1.85rem + 0.6vw, 2.5rem);      /* 40px  statistics */
+  --text-heading: clamp(1.875rem, 1.5rem + 1.5625vw, 3rem); /* 48px  section headings */
+
+  --ink: #f4f6fb;
+  --ink-soft: #b6bac6;
+  --ink-label: #9aa1b2;
+  --line: rgba(229, 231, 235, 0.14);
+  --surface: #131226;
+  --card-radius: 16px;
+}
+
+/* ------------------------------------------------------------- page width */
+
+.aot-home .pain-points__inner,
+.aot-home #about .stats-container,
+.aot-home #why-choose-us .stats-container,
+.aot-home .aot-home-services__blog .container,
+.aot-home .pricing-container,
+.aot-home .aot-team__container,
+.aot-home .features-container,
+.aot-home .aot-contact__layout {
+  width: 100%;
+  max-width: var(--home-width);
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+/* The reviews container carries its own side padding because the cards run full width. */
+.aot-home .reviews-container {
+  max-width: calc(var(--home-width) + 2 * var(--space-container-x));
+}
+
+.aot-home .pain-points,
+.aot-home .aot-home-services,
+.aot-home .aot-team,
+.aot-home .aot-contact,
+.aot-home #about,
+.aot-home #why-choose-us,
+.aot-home #packages,
+.aot-home #faq {
+  padding: var(--space-section-y) var(--space-container-x);
+}
+
+.aot-home #reviews {
+  padding-block: var(--space-section-y);
+}
+
+/* --------------------------------------------------- dividers and glows */
+
+/* One quiet hairline between sections replaces three different divider styles. */
+.aot-home .pain-points,
+.aot-home #about,
+.aot-home .aot-home-services,
+.aot-home #why-choose-us,
+.aot-home #packages,
+.aot-home #reviews,
+.aot-home .aot-team,
+.aot-home #faq,
+.aot-home .aot-contact {
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+}
+
+/* The ticker already draws its own bottom line. */
+.aot-home .pain-points {
+  border-top: 0;
+}
+
+html .aot-home main > section.pain-points.section-major:not(.hero):not(.hero-tickers)::before,
+.aot-home #about::before,
+.aot-home #why-choose-us::before,
+.aot-home #packages::before,
+.aot-home #reviews::before {
+  content: none;
+}
+
+/* Heading underlines, and the lines under statistics. */
+.aot-home .section-title::after,
+.aot-home .faq-unique-divider {
+  display: none;
+}
+
+.aot-home .aot-contact__rule {
+  width: 100%;
+  height: 1px;
+  background: var(--line);
+  box-shadow: none;
+}
+
+/* Fade the ambient glows out before they reach the edge of their box. */
+.aot-home .aot-home-services::before,
+.aot-home .aot-team::before,
+.aot-home .aot-contact::before {
+  -webkit-mask-image: radial-gradient(closest-side, #000 20%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 20%, transparent 100%);
+}
+
+/* --------------------------------------------------------- headings */
+
+.aot-home .pain-points h2,
+.aot-home #about .aot-about__title,
+.aot-home .aot-home-services__blog h2,
+.aot-home #why-choose-us .aot-why__title,
+.aot-home #packages .section-title,
+.aot-home #reviews .section-title,
+.aot-home .aot-team .aot-crew__title,
+.aot-home #faq .faq-unique-title,
+.aot-home .aot-contact .aot-contact__title {
+  max-width: 22ch;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-align: left;
+  text-shadow: none;
+  text-transform: none;
+}
+
+.aot-home .aot-contact .aot-contact__title-accent {
+  color: inherit;
+  text-shadow: none;
+}
+
+.aot-home .section-header {
+  align-items: flex-start;
+  max-width: none;
+  margin: 0 0 clamp(2rem, 3.2vw, 3rem);
+  text-align: left;
+}
+
+.aot-home .reviews-head-extra {
+  justify-content: flex-start;
+}
+
+.aot-home .pricing-grid {
+  margin-top: 0;
+}
+
+/* Small label above a heading. */
+.aot-home .pain-points__eyebrow,
+.aot-home #why-choose-us .aot-why__eyebrow,
+.aot-home #about .aot-about__eyebrow,
+.aot-home .aot-team .aot-crew__eyebrow,
+.aot-home .aot-contact .aot-contact__badge {
+  display: block;
+  width: auto;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ink-label);
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.aot-home .aot-contact .aot-contact__badge {
+  margin-bottom: -0.75rem;
+}
+
+.aot-home .aot-contact .aot-contact__badge svg {
+  display: none;
+}
+
+/* ------------------------------------------------------------- body text */
+
+.aot-home .pain-points__intro,
+.aot-home #about .aot-about__intro,
+.aot-home .aot-home-services__blog .container > .grid:first-child p,
+.aot-home #why-choose-us .aot-why__intro,
+.aot-home .section-subtitle,
+.aot-home .aot-team .aot-crew__intro,
+.aot-home #faq .faq-unique-subtitle,
+.aot-home .aot-contact .aot-contact__copy {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.7;
+  letter-spacing: -0.01em;
+  color: var(--ink-soft);
+}
+
+.aot-home .pain-points__intro,
+.aot-home .section-subtitle,
+.aot-home #faq .faq-unique-subtitle {
+  max-width: 62ch;
+  margin: 1rem 0 0;
+}
+
+.aot-home .pain-points__intro {
+  margin-bottom: clamp(2rem, 3.2vw, 3rem);
+}
+
+/* ---------------------------------------------------------- card surface */
+
+.aot-home #why-choose-us .aot-why__card,
+.aot-home #packages .pricing-card,
+.aot-home #reviews .review-card,
+.aot-home .faq-item,
+.aot-home .aot-contact .aot-contact__card {
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ------------------------------------------------ where is it stuck */
+
+.aot-home .pain-points {
+  background: #0c0a1a;
+}
+
+/* Problem picker: the problems on the left, the matching answer on the right.
+   On narrow screens each answer opens under its own problem. */
+.aot-home .aot-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(1.25rem, 2.2vw, 2.25rem);
+  align-items: stretch;
+}
+
+.aot-home .aot-picker__tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.aot-home .aot-picker__tab {
+  flex: 1 1 0;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  width: 100%;
+  margin: 0;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aot-home .aot-picker__num {
+  color: var(--ink-label);
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.aot-home .aot-picker__q {
+  font-family: var(--font-heading);
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.aot-home .aot-picker__chev {
+  align-self: center;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-left: 1rem;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aot-home .aot-picker__tab[aria-selected="true"] {
+  border-color: rgba(0, 255, 255, 0.38);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.aot-home .aot-picker__tab[aria-selected="true"] .aot-picker__num,
+.aot-home .aot-picker__tab[aria-selected="true"] .aot-picker__chev {
+  color: var(--primary-cyan);
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .aot-home .aot-picker__tab:hover {
+    border-color: rgba(229, 231, 235, 0.3);
+    color: var(--ink);
+  }
+
+  .aot-home .aot-picker__tab[aria-selected="true"]:hover {
+    border-color: rgba(0, 255, 255, 0.5);
+  }
+}
+
+.aot-home .aot-picker__tab:focus-visible {
+  outline: 2px solid var(--primary-cyan);
+  outline-offset: 3px;
+}
+
+.aot-home .aot-picker__panel {
+  grid-column: 2;
+  grid-row: 1;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  animation: aot-picker-in 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aot-home .aot-picker__panel[hidden] {
+  display: none;
+}
+
+/* Every picture keeps the 3:2 shape it was made in, at every screen size,
+   so nothing in it is ever cut off or stretched. */
+.aot-home .aot-picker__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: #0f0d20;
+}
+
+.aot-home .aot-picker__body {
+  padding: clamp(1.35rem, 2.2vw, 2rem);
+}
+
+.aot-home .aot-picker__service {
+  margin: 0 0 0.6rem;
+  color: var(--ink-label);
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.aot-home .aot-picker__answer {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: var(--text-title);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.aot-home .aot-picker__points {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aot-home .aot-picker__points li {
+  position: relative;
+  padding-left: 1.6rem;
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+  line-height: 1.55;
+}
+
+.aot-home .aot-picker__points li::before {
+  content: "";
+  position: absolute;
+  top: 0.42em;
+  left: 0.15rem;
+  width: 0.7rem;
+  height: 0.38rem;
+  border-bottom: 2px solid var(--ink-label);
+  border-left: 2px solid var(--ink-label);
+  transform: rotate(-45deg);
+}
+
+.aot-home .aot-picker__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+}
+
+.aot-home .aot-picker__actions :is(.btn-primary, .btn-secondary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: 0 1.6rem;
+  font-size: var(--text-small);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.aot-home .aot-picker__more {
+  align-self: center;
+  color: var(--primary-cyan);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.aot-home .aot-picker__more:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.aot-home .aot-picker__more:focus-visible {
+  outline: 2px solid var(--primary-cyan);
+  outline-offset: 3px;
+}
+
+/* Wider answers: the framed picture sits beside the words, centred, so the
+   answer stays about as tall as the list of problems next to it. */
+@media (min-width: 768px) {
+  .aot-home .aot-picker__panel:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 0.47fr) minmax(0, 0.53fr);
+    align-items: center;
+    gap: clamp(0.25rem, 1vw, 0.75rem);
+    padding: clamp(0.75rem, 1.2vw, 1rem);
+  }
+
+  .aot-home .aot-picker__img {
+    border-radius: 12px;
+  }
+
+  .aot-home .aot-picker__body {
+    padding: clamp(0.75rem, 1.4vw, 1.25rem);
+  }
+}
+
+@keyframes aot-picker-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Below 1200px: each answer opens right under the problem that was tapped.
+   The tab list steps aside (display: contents) so tabs and panels can interleave. */
+@media (max-width: 1199px) {
+  .aot-home .aot-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .aot-home .aot-picker__tabs {
+    display: contents;
+  }
+
+  .aot-home .aot-picker__tab { flex: 0 0 auto; padding: 1rem 1.05rem; }
+  .aot-home .aot-picker__tab:nth-child(1) { order: 1; }
+  .aot-home .aot-picker__tab:nth-child(2) { order: 3; }
+  .aot-home .aot-picker__tab:nth-child(3) { order: 5; }
+  .aot-home .aot-picker__tab:nth-child(4) { order: 7; }
+  .aot-home .aot-picker__tab:nth-child(5) { order: 9; }
+  .aot-home .aot-picker > .aot-picker__panel:nth-child(2) { order: 2; }
+  .aot-home .aot-picker > .aot-picker__panel:nth-child(3) { order: 4; }
+  .aot-home .aot-picker > .aot-picker__panel:nth-child(4) { order: 6; }
+  .aot-home .aot-picker > .aot-picker__panel:nth-child(5) { order: 8; }
+  .aot-home .aot-picker > .aot-picker__panel:nth-child(6) { order: 10; }
+
+  .aot-home .aot-picker__chev {
+    opacity: 1;
+    transform: rotate(135deg) translate(-2px, 2px);
+  }
+
+  .aot-home .aot-picker__tab[aria-selected="true"] .aot-picker__chev {
+    transform: rotate(-45deg) translate(-2px, 2px);
+  }
+
+  .aot-home .aot-picker__tab[aria-selected="true"] {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .aot-home .aot-picker__panel {
+    margin-top: -0.625rem;
+    border-color: rgba(0, 255, 255, 0.38);
+    border-top: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+
+}
+
+@media (max-width: 767px) {
+  .aot-home .aot-picker__body {
+    padding: 1.15rem 1.05rem 1.35rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .aot-home .aot-picker__answer {
+    font-size: var(--text-body);
+  }
+}
+
+@media (max-width: 480px) {
+  .aot-home .aot-picker__tab {
+    grid-template-columns: 1.9rem minmax(0, 1fr) auto;
+  }
+
+  .aot-home .aot-picker__actions :is(.btn-primary, .btn-secondary) {
+    flex: 1 1 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aot-home .aot-picker__panel {
+    animation: none;
+  }
+
+  .aot-home .aot-picker__tab,
+  .aot-home .aot-picker__chev {
+    transition: none;
+  }
+}
+
+/* ----------------------------------------------------------------- about */
+
+/* Who we are. Computers: photo and founder note on the left, words on the
+   right. Tablets: photo beside the heading, everything else full width.
+   Phones: one column, photo first. The photo is never cropped. */
+.aot-home #about .aot-about {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: center;
+}
+
+.aot-home #about .aot-about__side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.aot-home #about .aot-about__media,
+.aot-home #about .aot-about__note {
+  margin: 0;
+}
+
+.aot-home #about .aot-about__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: #0f0d20;
+}
+
+.aot-home #about .aot-about__caption {
+  margin-top: 0.6rem;
+  color: var(--ink-label);
+  font-size: var(--text-label);
+  line-height: 1.4;
+}
+
+.aot-home #about .aot-about__note {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+}
+
+.aot-home #about .aot-about__avatar {
+  flex: 0 0 auto;
+  width: 3.25rem;
+  height: 3.25rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #0f0d20;
+}
+
+/* The portrait is a full seated shot: zoom in on the face. */
+.aot-home #about .aot-about__avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  transform: scale(2.3);
+  transform-origin: 52% 24%;
+}
+
+.aot-home #about .aot-about__quote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.aot-home #about .aot-about__quote p {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: var(--text-body);
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.aot-home #about .aot-about__by {
+  margin-top: 0.25rem;
+  color: var(--ink-label);
+  font-size: var(--text-label);
+  line-height: 1.4;
+}
+
+.aot-home #about .aot-about__title {
+  max-width: 18ch;
+}
+
+.aot-home #about .aot-about__intro {
+  max-width: 58ch;
+  margin: 1rem 0 0;
+}
+
+.aot-home #about .aot-about__body {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.aot-home #about .aot-about__label {
+  margin: 0 0 0.25rem;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: var(--text-title);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.aot-home #about .aot-about__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aot-home #about .aot-about__row {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.aot-home #about .aot-about__icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgba(0, 255, 255, 0.22);
+  border-radius: 12px;
+  background: rgba(0, 255, 255, 0.06);
+  color: var(--primary-cyan);
+}
+
+.aot-home #about .aot-about__icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.aot-home #about .aot-about__row-title {
+  margin: 0 0 0.3rem;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.aot-home #about .aot-about__row-copy {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+  line-height: 1.65;
+}
+
+.aot-home #about .aot-about__row-copy strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.aot-home #about .aot-about__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.aot-home #about .aot-about__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.aot-home #about .aot-about__actions :is(.btn-primary, .btn-secondary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: none;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: 0 1.6rem;
+  font-size: var(--text-small);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.aot-home #about .aot-about__facts {
+  margin: 0;
+  color: var(--ink-label);
+  font-size: var(--text-label);
+  line-height: 1.6;
+}
+
+.aot-home #about .aot-about__facts span {
+  margin-inline: 0.4rem;
+}
+
+/* Tablets: the two column wrappers step aside so the pieces can be placed. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .aot-home #about .aot-about {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-areas:
+      "media head"
+      "body body"
+      "note note"
+      "foot foot";
+    gap: 0 clamp(1.5rem, 3.5vw, 2.5rem);
+    align-items: center;
+  }
+
+  .aot-home #about :is(.aot-about__side, .aot-about__main) {
+    display: contents;
+  }
+
+  .aot-home #about .aot-about__media { grid-area: media; }
+  .aot-home #about .aot-about__head { grid-area: head; }
+  .aot-home #about .aot-about__body { grid-area: body; }
+  .aot-home #about .aot-about__note { grid-area: note; margin-top: 1.75rem; }
+  .aot-home #about .aot-about__foot { grid-area: foot; }
+
+  .aot-home #about .aot-about__title {
+    font-size: clamp(1.9rem, 3.6vw, 2.4rem);
+  }
+
+  .aot-home #about .aot-about__intro {
+    margin-top: 0.75rem;
+    font-size: var(--text-small);
+  }
+}
+
+/* Phones: one column. */
+@media (max-width: 639px) {
+  .aot-home #about .aot-about {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .aot-home #about :is(.aot-about__side, .aot-about__main) {
+    display: contents;
+  }
+
+  .aot-home #about .aot-about__media { order: 1; margin-bottom: 1.75rem; }
+  .aot-home #about .aot-about__head { order: 2; }
+  .aot-home #about .aot-about__body { order: 3; }
+  .aot-home #about .aot-about__note { order: 4; margin-top: 1.5rem; }
+  .aot-home #about .aot-about__foot { order: 5; }
+}
+
+/* Too narrow for both buttons on one line: stack them at equal full width. */
+@media (max-width: 560px) {
+  .aot-home #about .aot-about__actions,
+  .aot-home #about .aot-about__actions :is(.btn-primary, .btn-secondary) {
+    width: 100%;
+  }
+}
+
+/* -------------------------------------------------------------- services */
+
+.aot-home .aot-home-services__blog .container > .grid:first-child {
+  align-items: end;
+}
+
+.aot-home .aot-home-services__blog .container > .grid:first-child > div {
+  padding-top: 0;
+}
+
+.aot-home .aot-home-services__blog .container > .grid:first-child p {
+  margin-top: 1rem;
+}
+
+/* The cards keep their own look from services.css: colours, surface and hover.
+   Only the grid changes. Four cards fill one row at close to their original size
+   (about 370px), which also matches the 360px image each card loads. Narrower
+   screens use two rows of two, so no card is ever left alone. */
+.aot-home .aot-home-services__blog .aot-service-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+  .aot-home .aot-home-services__blog .aot-service-grid {
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .aot-home .aot-home-services__blog .aot-service-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* One label runs to two lines. Reserve that space so every card title lines up. */
+@media (min-width: 768px) {
+  .aot-home .aot-service-grid [data-slot="card-content"] > div:first-child {
+    align-items: flex-end;
+    min-height: 2.5rem;
+  }
+}
+
+/* Four narrower cards: stack the two labels so neither one is squeezed. */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .aot-home .aot-service-grid [data-slot="card-content"] > div:first-child {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 0;
+  }
+}
+
+/* ------------------------------------------------------------ why choose */
+
+/* What you get (three benefits, each with real proof), then why it is safe
+   to start, then one next step. Three across on wide screens; one column
+   below 1024px so no card is ever left alone on a row. */
+.aot-home #why-choose-us .aot-why__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+  margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.aot-home #why-choose-us .aot-why__title {
+  max-width: 18ch;
+}
+
+.aot-home #why-choose-us .aot-why__intro {
+  max-width: 52ch;
+  margin: 0;
+}
+
+.aot-home #why-choose-us .aot-why__label {
+  margin: 0 0 1rem;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: var(--text-title);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.aot-home #why-choose-us .aot-why__benefits,
+.aot-home #why-choose-us .aot-why__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 1.6vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aot-home #why-choose-us .aot-why__benefits {
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.aot-home #why-choose-us .aot-why__card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.4rem, 2.2vw, 2rem);
+}
+
+.aot-home #why-choose-us .aot-why__icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid rgba(0, 255, 255, 0.22);
+  border-radius: 12px;
+  background: rgba(0, 255, 255, 0.06);
+  color: var(--primary-cyan);
+}
+
+.aot-home #why-choose-us .aot-why__icon {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.aot-home #why-choose-us .aot-why__card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.aot-home #why-choose-us .aot-why__card-title,
+.aot-home #why-choose-us .aot-why__step-title {
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: var(--text-title);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.aot-home #why-choose-us .aot-why__card-copy,
+.aot-home #why-choose-us .aot-why__step-copy {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+  line-height: 1.65;
+}
+
+.aot-home #why-choose-us .aot-why__proof {
+  margin: 1.25rem 0 0;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+  line-height: 1.55;
+}
+
+.aot-home #why-choose-us .aot-why__card-copy {
+  margin-bottom: 1.25rem;
+}
+
+.aot-home #why-choose-us .aot-why__proof strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.aot-home #why-choose-us .aot-why__step {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: start;
+}
+
+.aot-home #why-choose-us .aot-why__step-num {
+  padding-top: 0.25rem;
+  color: var(--primary-cyan);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.aot-home #why-choose-us .aot-why__step-title {
+  font-size: var(--text-body);
+}
+
+.aot-home #why-choose-us .aot-why__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+  padding-top: clamp(1.5rem, 2.5vw, 2rem);
+  border-top: 1px solid var(--line);
+}
+
+.aot-home #why-choose-us .aot-why__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.aot-home #why-choose-us .aot-why__actions :is(.btn-primary, .btn-secondary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: none;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: 0 1.6rem;
+  font-size: var(--text-small);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.aot-home #why-choose-us .aot-why__facts {
+  margin: 0;
+  color: var(--ink-label);
+  font-size: var(--text-label);
+  line-height: 1.6;
+}
+
+.aot-home #why-choose-us .aot-why__facts span {
+  margin-inline: 0.4rem;
+}
+
+@media (max-width: 1023px) {
+  .aot-home #why-choose-us .aot-why__head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+  }
+
+  .aot-home #why-choose-us .aot-why__benefits,
+  .aot-home #why-choose-us .aot-why__steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aot-home #why-choose-us .aot-why__steps {
+    gap: 1.25rem;
+  }
+}
+
+/* Tablets: icon beside the words, so single-column cards stay compact. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .aot-home #why-choose-us .aot-why__card {
+    flex-direction: row;
+    gap: 1.25rem;
+  }
+
+  .aot-home #why-choose-us .aot-why__icon-wrap {
+    margin-bottom: 0;
+  }
+}
+
+/* Too narrow for both buttons on one line: stack them at equal full width. */
+@media (max-width: 560px) {
+  .aot-home #why-choose-us .aot-why__actions,
+  .aot-home #why-choose-us .aot-why__actions :is(.btn-primary, .btn-secondary) {
+    width: 100%;
+  }
+}
+
+/* -------------------------------------------------------------- packages */
+
+.aot-home .pricing-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 1.6vw, 1.5rem);
+}
+
+.aot-home #packages .pricing-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.5rem, 2.2vw, 2.25rem);
+  text-align: left;
+}
+
+.aot-home #packages .plan-name {
+  margin-bottom: 0.75rem;
+  color: var(--ink-label);
+  font-size: var(--text-label);
+  letter-spacing: 0.08em;
+  text-shadow: none;
+}
+
+.aot-home #packages .packages-showcase-headline {
+  margin-bottom: 1.5rem;
+}
+
+.aot-home #packages .package-outcome-title {
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+  font-size: var(--text-feature);
+  text-shadow: none;
+}
+
+.aot-home #packages .package-outcome-subtitle {
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+
+.aot-home #packages .plan-features {
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.aot-home #packages .plan-features li {
+  max-width: none;
+  padding: 0.7rem 0 0.7rem 1.25rem;
+  border-bottom-color: var(--line);
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+
+.aot-home #packages .plan-features li:last-child {
+  border-bottom: 0;
+}
+
+.aot-home #packages .plan-features li::before {
+  content: "";
+  top: 1.3rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink-label);
+}
+
+/* Auto margin pins every button to the bottom of its card. */
+.aot-home #packages .pricing-card > a {
+  margin-top: auto;
+}
+
+.aot-home #packages .pricing-card--strip {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto;
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(1.5rem, 3.5vw, 4rem);
+  align-items: center;
+}
+
+.aot-home #packages .pricing-card--strip .plan-name {
+  align-self: end;
+}
+
+.aot-home #packages .pricing-card--strip .packages-showcase-headline {
+  grid-row: 2;
+  align-self: start;
+  margin: 0;
+}
+
+.aot-home #packages .pricing-card--strip .plan-features {
+  display: grid;
+  grid-row: 1 / 3;
+  grid-column: 2;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+}
+
+.aot-home #packages .pricing-card--strip .plan-features li {
+  border-bottom: 0;
+}
+
+.aot-home #packages .pricing-card--strip > a {
+  grid-row: 1 / 3;
+  grid-column: 3;
+  margin: 0;
+}
+
+.aot-home :is(#packages, #reviews) :is(.btn-primary, .btn-secondary),
+.aot-home .aot-contact .aot-contact__submit {
+  font-size: var(--text-small);
+}
+
+/* --------------------------------------------------------------- reviews */
+
+.aot-home .reviews-trust-badge {
+  border-color: var(--line);
+  background: none;
+  font-size: var(--text-small);
+}
+
+.aot-home .reviews-trust-badge strong {
+  color: inherit;
+  font-size: inherit;
+}
+
+.aot-home .reviews-trust-stars,
+.aot-home .review-stars {
+  font-size: var(--text-small);
+  text-shadow: none;
+}
+
+.aot-home .review-avatar {
+  background: rgba(229, 231, 235, 0.1);
+  box-shadow: none;
+  color: var(--ink);
+  font-size: var(--text-label);
+}
+
+.aot-home .review-quote-mark {
+  color: var(--ink-label);
+  font-size: var(--text-number);
+}
+
+.aot-home .reviewer-name {
+  font-size: var(--text-body);
+}
+
+.aot-home .reviewer-meta {
+  color: var(--ink-label);
+  font-size: var(--text-label);
+}
+
+.aot-home .review-text {
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+
+.aot-home .review-form-wrapper {
+  margin-inline: 0;
+  text-align: left;
+}
+
+.aot-home .reviews-marquee-hint {
+  margin-inline: 0;
+  text-align: left;
+  color: var(--ink-label);
+  font-size: var(--text-label);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ------------------------------------------------------------------ team */
+
+/* Who you'll work with: the two founders, what each handles on a client's
+   project, then the wider team and their photos, then one next step. */
+.aot-home .aot-team .aot-crew__head {
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
+}
+
+.aot-home .aot-team .aot-crew__intro {
+  max-width: 62ch;
+  margin: 1rem 0 0;
+}
+
+.aot-home .aot-team .aot-crew__leads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 1.6vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aot-home .aot-team .aot-crew__lead {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 0.42fr) minmax(0, 1fr);
+  gap: clamp(1rem, 1.8vw, 1.5rem);
+  align-items: start;
+  padding: clamp(0.85rem, 1.3vw, 1.1rem);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+}
+
+.aot-home .aot-team .aot-crew__portrait {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  background: #0f0d20;
+}
+
+.aot-home .aot-team .aot-crew__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* This portrait is a full seated shot: zoom in towards the face. */
+.aot-home .aot-team .aot-crew__portrait--ceo img {
+  transform: scale(1.45);
+  transform-origin: 52% 20%;
+}
+
+.aot-home .aot-team .aot-crew__info {
+  min-width: 0;
+  padding-top: 0.25rem;
+}
+
+.aot-home .aot-team .aot-crew__name {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: var(--text-title);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.aot-home .aot-team .aot-crew__role {
+  margin: 0.25rem 0 0.85rem;
+  color: var(--ink-label);
+  font-size: var(--text-label);
+  line-height: 1.4;
+}
+
+.aot-home .aot-team .aot-crew__focus {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+  line-height: 1.6;
+}
+
+.aot-home .aot-team .aot-crew__focus strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.aot-home .aot-team .aot-crew__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aot-home .aot-team .aot-crew__chips li {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: var(--text-label);
+  line-height: 1.5;
+}
+
+.aot-home .aot-team .aot-crew__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+  margin-top: 1rem;
+}
+
+.aot-home .aot-team .aot-crew__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  color: var(--primary-cyan);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.aot-home .aot-team .aot-crew__link svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: 0 0 auto;
+}
+
+.aot-home .aot-team .aot-crew__link:hover,
+.aot-home .aot-team .aot-crew__link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.aot-home .aot-team .aot-crew__team {
+  display: grid;
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: center;
+  margin-top: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.aot-home .aot-team .aot-crew__team-title {
+  margin: 0 0 0.6rem;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: var(--text-title);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.aot-home .aot-team .aot-crew__team-copy {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+  line-height: 1.65;
+}
+
+/* Each photo keeps its own shape; widths follow the shape so heights match. */
+.aot-home .aot-team .aot-crew__shots {
+  display: flex;
+  gap: clamp(0.6rem, 1vw, 0.85rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aot-home .aot-team .aot-crew__shot {
+  flex-shrink: 1;
+  flex-basis: 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0f0d20;
+}
+
+.aot-home .aot-team .aot-crew__shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.aot-home .aot-team .aot-crew__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+  padding-top: clamp(1.5rem, 2.5vw, 2rem);
+  border-top: 1px solid var(--line);
+}
+
+.aot-home .aot-team .aot-crew__foot .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: none;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: 0 1.6rem;
+  font-size: var(--text-small);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.aot-home .aot-team .aot-crew__note {
+  margin: 0;
+  color: var(--ink-label);
+  font-size: var(--text-label);
+  line-height: 1.5;
+}
+
+@media (max-width: 1023px) {
+  .aot-home .aot-team .aot-crew__leads,
+  .aot-home .aot-team .aot-crew__team {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aot-home .aot-team .aot-crew__team {
+    gap: 1.25rem;
+  }
+
+  .aot-home .aot-team .aot-crew__lead {
+    grid-template-columns: minmax(7rem, 0.3fr) minmax(0, 1fr);
+  }
+}
+
+/* Phones: the two tall photos side by side, the wide one below at full width. */
+@media (max-width: 639px) {
+  .aot-home .aot-team .aot-crew__lead {
+    grid-template-columns: minmax(6.25rem, 0.36fr) minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .aot-home .aot-team .aot-crew__name {
+    font-size: var(--text-body);
+  }
+
+  .aot-home .aot-team .aot-crew__shots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .aot-home .aot-team .aot-crew__shot--wide {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+
+/* Narrow phones: photo and name side by side, the rest at full width. */
+@media (max-width: 420px) {
+  .aot-home .aot-team .aot-crew__lead {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 0 0.9rem;
+  }
+
+  .aot-home .aot-team .aot-crew__info {
+    display: contents;
+  }
+
+  .aot-home .aot-team .aot-crew__portrait {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+  }
+
+  .aot-home .aot-team .aot-crew__name {
+    grid-column: 2;
+    align-self: end;
+  }
+
+  .aot-home .aot-team .aot-crew__role {
+    grid-column: 2;
+    align-self: start;
+    margin-bottom: 0;
+  }
+
+  .aot-home .aot-team :is(.aot-crew__focus, .aot-crew__chips, .aot-crew__links) {
+    grid-column: 1 / -1;
+  }
+
+  .aot-home .aot-team .aot-crew__focus {
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .aot-home .aot-team .aot-crew__foot,
+  .aot-home .aot-team .aot-crew__foot .btn-primary {
+    width: 100%;
+  }
+}
+
+/* ------------------------------------------------------------------- faq */
+
+/* The old 38% + 62% columns plus a gap added up to more than 100%. */
+.aot-home #faq .faq-unique-layout {
+  grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
+}
+
+.aot-home #faq .faq-question {
+  font-size: var(--text-body);
+}
+
+.aot-home #faq .faq-answer :is(p, ul, li) {
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+
+.aot-home #faq .faq-chevron {
+  font-size: var(--text-title);
+}
+
+.aot-home #faq .faq-item__heading {
+  margin: 0;
+  font: inherit;
+}
+
+.aot-home #faq .faq-question-text {
+  overflow: visible;
+  white-space: normal;
+}
+
+.aot-home #faq .faq-question:focus-visible {
+  outline: 2px solid var(--primary-cyan);
+  outline-offset: -4px;
+  border-radius: var(--card-radius);
+}
+
+.aot-home #faq .faq-answer {
+  padding-top: 1rem;
+}
+
+.aot-home #faq .faq-answer p {
+  max-width: 68ch;
+  margin: 0;
+}
+
+.aot-home #faq .faq-answer p + p {
+  margin-top: 0.75rem;
+}
+
+.aot-home #faq .faq-unique-ask {
+  margin: 1.25rem 0 0;
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+}
+
+.aot-home #faq :is(.faq-unique-ask a, .faq-answer__link) {
+  color: var(--primary-cyan);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* --------------------------------------------------------------- contact */
+
+.aot-home .aot-contact .aot-contact__chip-label,
+.aot-home .aot-contact label {
+  color: var(--ink-label);
+  font-size: var(--text-label);
+  letter-spacing: 0;
+  text-shadow: none;
+  text-transform: none;
+}
+
+.aot-home .aot-contact .aot-contact__chip-value {
+  font-size: var(--text-body);
+}
+
+.aot-home .aot-contact :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]) {
+  font-size: var(--text-small);
+}
+
+/* --------------------------------------------------------- small screens */
+
+@media (max-width: 1080px) {
+  .aot-home .pricing-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aot-home #packages .pricing-card--strip {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .aot-home #packages .pricing-card--strip .plan-name {
+    align-self: flex-start;
+  }
+
+  .aot-home #packages .pricing-card--strip .packages-showcase-headline {
+    margin-bottom: 1.5rem;
+  }
+
+  .aot-home #packages .pricing-card--strip .plan-features {
+    margin-bottom: 2rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1080px) {
+  .aot-home #packages .plan-features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+
+  .aot-home #packages .plan-features li {
+    border-bottom: 0;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .aot-home #faq .faq-unique-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .aot-home #faq .faq-unique-intro {
+    position: static;
+  }
+
+  .aot-home #faq .faq-answer {
+    padding-inline: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .aot-home .reviews-trust-badge {
+    padding-inline: 0.85rem;
+    font-size: var(--text-label);
+    letter-spacing: 0;
+  }
+
+  .aot-home #packages .plan-features,
+  .aot-home #packages .pricing-card--strip .plan-features {
+    display: block;
+  }
+
+  .aot-home #packages .pricing-card > a {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Two narrow columns: the smallest step of the scale keeps the copy readable. */
+  .aot-home .aot-home-services__blog .aot-service-grid [data-slot="card-content"] p {
+    font-size: var(--text-label);
+  }
+
+  .aot-home .aot-service-grid [data-slot="card-content"] h3 {
+    font-size: var(--text-body);
+  }
+}
+
+/* --------------------------------------------------------------- footer */
+
+.aot-footer__inner {
+  width: min(1520px, calc(100% - 2 * clamp(1rem, 4vw, 2.5rem)));
+}

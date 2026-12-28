@@ -180,7 +180,8 @@ nav:has(> .nav-container) .nav-links.continuous-tabs {
   flex: 1 1 auto;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
+  min-width: 0;
   gap: 0.2rem;
   max-width: none;
   margin: 0;
@@ -245,9 +246,24 @@ nav:has(> .nav-container) .nav-links a.active::after {
   display: none !important;
 }
 
+/* One highlight shared by every tab; ContinuousNav slides it between them. */
 nav.aot-site-nav .continuous-tabs-pill,
 nav:has(> .nav-container) .continuous-tabs-pill {
-  display: none !important;
+  display: block;
+  width: auto;
+  border: 0;
+  border-radius: var(--aot-nav-item-radius);
+  background: var(--aot-nav-cta);
+  box-shadow: 0 0 18px rgba(0, 255, 255, 0.22);
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  nav.aot-site-nav .nav-links:has(.is-tab-active:hover) .continuous-tabs-pill,
+  nav:has(> .nav-container) .nav-links:has(.is-tab-active:hover) .continuous-tabs-pill {
+    background: var(--aot-nav-cta-hover);
+    box-shadow: 0 0 26px rgba(0, 255, 255, 0.35);
+  }
 }
 
 nav.aot-site-nav .nav-links a:focus-visible,
@@ -266,8 +282,8 @@ nav.aot-site-nav .nav-links.continuous-tabs a.active,
 nav:has(> .nav-container) .nav-links a.is-tab-active,
 nav:has(> .nav-container) .nav-links a.active {
   color: var(--darker-bg);
-  background: var(--aot-nav-cta);
-  box-shadow: 0 0 18px rgba(0, 255, 255, 0.22);
+  background: transparent;
+  box-shadow: none;
   text-shadow: none;
 }
 
@@ -288,8 +304,8 @@ nav:has(> .nav-container) .nav-links a.active {
   nav:has(> .nav-container) .nav-links a.is-tab-active:hover,
   nav:has(> .nav-container) .nav-links a.active:hover {
     color: var(--darker-bg);
-    background: var(--aot-nav-cta-hover);
-    box-shadow: 0 0 26px rgba(0, 255, 255, 0.35);
+    background: transparent;
+    box-shadow: none;
   }
 }
 
@@ -353,6 +369,21 @@ nav:has(> .nav-container) .mobile-menu-button.active .hamburger span {
   height: calc(100vh - 6.85rem);
 }
 
+/* The link list in the drawer is a <nav>, so the global fixed-header rules in
+   base.css catch it and lay it over the drawer's logo, button and icons. */
+.mobile-menu nav.mobile-menu-nav {
+  position: static;
+  flex: 0 0 auto;
+  width: auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  z-index: auto;
+}
+
 .mobile-menu-logo {
   color: #fff;
   text-shadow: none;
@@ -374,7 +405,8 @@ nav:has(> .nav-container) .mobile-menu-button.active .hamburger span {
   padding-top: 9rem;
 }
 
-@media (max-width: 1100px) {
+/* Four items fit comfortably down to 1024px. Tighten them first... */
+@media (max-width: 1180px) {
   nav.aot-site-nav .nav-links a,
   nav:has(> .nav-container) .nav-links a,
   nav.aot-site-nav .nav-links.continuous-tabs a,
@@ -382,7 +414,30 @@ nav:has(> .nav-container) .mobile-menu-button.active .hamburger span {
     padding: 0.68rem 0.78rem;
     font-size: 0.84rem;
   }
+}
 
+/* ...then, below 1024px, move them into the menu button. */
+@media (max-width: 1023px) {
+  nav.aot-site-nav .nav-links,
+  nav:has(> .nav-container) .nav-links,
+  nav.aot-site-nav .nav-links.continuous-tabs,
+  nav:has(> .nav-container) .nav-links.continuous-tabs {
+    display: none;
+  }
+
+  nav.aot-site-nav .logo,
+  nav:has(> .nav-container) .logo {
+    margin-right: auto;
+  }
+
+  nav.aot-site-nav .mobile-menu-button,
+  nav:has(> .nav-container) .mobile-menu-button {
+    display: block !important;
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 1100px) {
   nav.aot-site-nav .logo .logo-wordmark-wrap,
   nav:has(> .nav-container) .logo .logo-wordmark-wrap {
     height: 2.85rem;
@@ -410,14 +465,6 @@ nav:has(> .nav-container) .mobile-menu-button.active .hamburger span {
   nav.aot-site-nav .logo .logo-wordmark,
   nav:has(> .nav-container) .logo .logo-wordmark {
     height: 5.9rem;
-  }
-
-  nav.aot-site-nav .nav-links a,
-  nav:has(> .nav-container) .nav-links a,
-  nav.aot-site-nav .nav-links.continuous-tabs a,
-  nav:has(> .nav-container) .nav-links.continuous-tabs a {
-    padding: 0.58rem 0.62rem;
-    font-size: 0.78rem;
   }
 
   nav.aot-site-nav .nav-social a,
@@ -568,7 +615,7 @@ nav:has(> .nav-container) .mobile-menu-button.active .hamburger span {
   nav:has(> .nav-container) .nav-links a.is-tab-active:hover,
   nav:has(> .nav-container) .nav-links a.active:hover {
     color: var(--darker-bg);
-    background: var(--aot-nav-cta-hover);
-    box-shadow: 0 0 26px rgba(0, 255, 255, 0.35);
+    background: transparent;
+    box-shadow: none;
   }
 }

@@ -53,205 +53,186 @@
     </nav>
 
     <!-- Terms & Conditions Content -->
-    <main>
-        <div class="terms-container">
-            <a href="/" class="back-link">Back to Home</a>
-            
-            <div class="terms-header">
-                <h1>Terms & Conditions</h1>
-                <p>AllOfTech Policies & Agreements</p>
+    <main class="tc-page" id="main-content">
+        <!-- Terms & Conditions and Privacy Policy. Legal wording is the client's; placeholders in [BRACKETS] still need filling in. -->
+        <header class="tc-hero">
+            <div class="tc-hero__copy">
+                <p class="tc-hero__eyebrow"><span class="tc-hero__seal" aria-hidden="true">&sect;</span> Legal &middot; AllOfTech</p>
+                <h1 class="tc-hero__title">Terms &amp; Conditions <span>and Privacy Policy</span></h1>
+                <p class="tc-hero__lead">The agreement behind every AllOfTech project: what we deliver, how payment works, who owns what, and how we look after your data.</p>
+                <dl class="tc-hero__meta">
+                    <div><dt>Effective date</dt><dd><mark class="tc-fill" title="To be filled in">[DATE]</mark></dd></div>
+                    <div><dt>Governing law</dt><dd>Bangladesh</dd></div>
+                    <div><dt>Reading time</dt><dd>About 7 minutes</dd></div>
+                </dl>
+                <div class="tc-hero__actions">
+                    <a class="tc-btn tc-btn--primary" href="#who-we-are">Read the terms</a>
+                    <button class="tc-btn tc-btn--ghost" type="button" data-tc-print>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6h-3M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                        Print or save as PDF
+                    </button>
+                </div>
             </div>
-            
-            <!-- Privacy Policy -->
-            <section class="terms-section">
-                <h2>1. Privacy Policy</h2>
-                <p>AllofTech is committed to protecting client data and maintaining strict confidentiality.</p>
-                
-                <h3>Data Collected</h3>
-                <ul>
-                    <li>Client name, company name, and contact details (email, phone).</li>
-                    <li>Project-related information and requirements.</li>
-                    <li>Payment or billing information, where applicable.</li>
-                </ul>
-                
-                <h3>Purpose of Data Collection</h3>
-                <ul>
-                    <li>To communicate about projects and provide updates.</li>
-                    <li>For invoicing and billing purposes.</li>
-                    <li>To improve services and maintain client relationships.</li>
-                </ul>
-                
-                <h3>Data Protection Measures</h3>
-                <ul>
-                    <li>All client data is stored securely within AllofTech's systems and is fully encrypted.</li>
-                    <li>Only authorized team members have access.</li>
-                    <li>Client data will never be shared with third parties.</li>
-                </ul>
-                
-                <h3>Client Rights</h3>
-                <ul>
-                    <li>Clients may request access to their data at any time.</li>
-                    <li>Clients may request data deletion after project completion.</li>
-                    <li>Requests for data updates or deletion will be processed within 7 working days.</li>
-                </ul>
-            </section>
-            
-            <!-- Code of Conduct -->
-            <section class="terms-section">
-                <h2>2. Code of Conduct / Agency Promise</h2>
-                <p>AllofTech is committed to the highest standards of professionalism, creativity, and transparency.</p>
-                
-                <h3>Commitments</h3>
-                <ul>
-                    <li>Communicate openly, honestly, and respectfully with every client.</li>
-                    <li>Deliver high-quality work that meets or exceeds expectations.</li>
-                    <li>Ensure fairness and professionalism in all dealings.</li>
-                    <li>Handle all data with strict confidentiality.</li>
-                    <li>Use AI, automation, and digital tools responsibly and ethically.</li>
-                    <li>Continuously improve through innovation and learning.</li>
-                </ul>
-            </section>
-            
-            <!-- Support & Maintenance Policy -->
-            <section class="terms-section">
-                <h2>3. Support & Maintenance Policy</h2>
-                
-                <h3>Support Duration</h3>
-                <p>Complimentary technical support is provided for 30–45 days after project delivery.</p>
-                
-                <h3>Included Support</h3>
-                <ul>
-                    <li>Bug fixes and minor functionality corrections.</li>
-                    <li>Assistance with basic usage or integration questions.</li>
-                </ul>
-                
-                <h3>Not Included</h3>
-                <ul>
-                    <li>New feature additions, redesigns, or major scope changes.</li>
-                    <li>Platform migrations or major software updates.</li>
-                </ul>
-                
-                <h3>Pricing for Extended Support</h3>
-                <p>Extended support plans are available based on project complexity and client needs. Pricing will be discussed individually.</p>
-            </section>
-            
-            <!-- Refund & Revision Policy -->
-            <section class="terms-section">
-                <h2>4. Refund & Revision Policy</h2>
-                
-                <h3>Deposit & Payment</h3>
-                <ul>
-                    <li><strong>40% upfront deposit</strong> is required to start the project.</li>
-                    <li>Remaining <strong>60%</strong> is due upon delivery of the project.</li>
-                </ul>
-                
-                <h3>Revisions</h3>
-                <ul>
-                    <li>Two (2) rounds of revisions are included per project.</li>
-                    <li>Additional revisions or major changes may incur extra fees.</li>
-                    <li>Revisions must be requested within <strong>7 days</strong> of delivery.</li>
-                </ul>
-                
-                <h3>Refund Conditions</h3>
-                <ul>
-                    <li>Refunds are only applicable if AllofTech fails to deliver the agreed work within the timeline and no revisions are requested.</li>
-                    <li>If a client cancels before work begins, the full deposit may be refunded.</li>
-                </ul>
-            </section>
-            
-            <!-- Hosting / Server Support Policy -->
-            <section class="terms-section">
-                <h2>5. Hosting / Server Support Policy</h2>
-                
-                <h3>Hosting Options</h3>
-                <p>Only AWS or cloud-based hosting is provided.</p>
-                
-                <h3>Data Responsibility & Backups</h3>
-                <ul>
-                    <li>Clients are responsible for maintaining their own backups unless a premium backup plan is purchased.</li>
-                    <li>Emergency recovery support is available for premium plan clients.</li>
-                </ul>
-                
-                <h3>Uptime & Monitoring</h3>
-                <p>Hosting uptime is maintained at <strong>99%</strong> or above, excluding scheduled maintenance.</p>
-            </section>
-            
-            <!-- Confidentiality / NDA -->
-            <section class="terms-section">
-                <h2>6. Confidentiality / NDA</h2>
-                <p>AllofTech ensures that all sensitive project information remains confidential.</p>
-                
-                <h3>Obligations</h3>
-                <ul>
-                    <li>Both parties must not disclose, copy, or distribute confidential information without written permission.</li>
-                    <li>Confidentiality remains in effect for <strong>two years</strong> after project completion unless otherwise agreed.</li>
-                </ul>
-                
-                <h3>Exclusions</h3>
-                <p>Information already public or independently obtained is not considered confidential.</p>
-            </section>
-            
-            <!-- Terms of Service -->
-            <section class="terms-section">
-                <h2>7. Terms of Service</h2>
-                
-                <h3>Payments & Delivery</h3>
-                <ul>
-                    <li>Payment is accepted via Visa or card payments.</li>
-                    <li>Standard project timelines are provided, and any delays are communicated promptly.</li>
-                    <li>If AllofTech causes delays beyond agreed timelines, discounts may apply at our discretion.</li>
-                    <li>If the client requires expedited delivery, additional charges may apply.</li>
-                </ul>
-                
-                <h3>Intellectual Property</h3>
-                <p>Ownership of all deliverables transfers to the client upon final payment unless otherwise stated.</p>
-                
-                <h3>Limitation of Liability</h3>
-                <p>AllofTech is not liable for indirect or consequential losses arising from service use.</p>
-                
-                <h3>Termination</h3>
-                <p>Either party may terminate the contract with written notice if obligations are not met.</p>
-            </section>
-            
-            <!-- Service Level Agreement -->
-            <section class="terms-section">
-                <h2>8. Service Level Agreement (SLA)</h2>
-                
-                <h3>Support Response & Resolution</h3>
-                <ul>
-                    <li>Support inquiries are acknowledged within <strong>24 hours</strong>.</li>
-                    <li>Critical issues are resolved within <strong>1–3 business days</strong>.</li>
-                </ul>
-                
-                <h3>Maintenance Schedule</h3>
-                <p>Routine updates and maintenance are performed monthly.</p>
-                
-                <h3>Performance Standards</h3>
-                <p>Hosted services aim for <strong>99% uptime</strong> and reliable performance.</p>
-                
-                <h3>Escalation Procedure</h3>
-                <p>Unresolved issues are escalated to senior technical or management staff.</p>
-            </section>
-            
-            <!-- Communication Policy -->
-            <section class="terms-section">
-                <h2>9. Communication Policy</h2>
-                
-                <h3>Preferred Channels</h3>
-                <p>Email, WhatsApp, and Google Meet are primary communication channels.</p>
-                
-                <h3>Response Times</h3>
-                <p>Messages are acknowledged within <strong>24–48 business hours</strong>.</p>
-                
-                <h3>Meetings & Feedback</h3>
-                <p>Meetings can be scheduled virtually or in-person to review milestones or feedback. Clients are expected to provide consolidated feedback during revision stages.</p>
-            </section>
-            
-            <div style="text-align: center; margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--border-color);">
-                <p style="color: var(--text-secondary);">For questions or clarifications, please contact us at <a href="mailto:contact@alloftech.site" style="color: var(--primary-cyan);">contact@alloftech.site</a></p>
-                <a href="/" class="cyber-button" style="margin-top: 30px; display: inline-block;">Return to Home</a>
+            <div class="tc-hero__doc" aria-hidden="true">
+                <div class="tc-doc tc-doc--back"></div>
+                <div class="tc-doc tc-doc--mid"></div>
+                <div class="tc-doc tc-doc--front">
+                    <span class="tc-doc__seal">&sect;</span>
+                    <span class="tc-doc__line" style="--w: 78%"></span>
+                    <span class="tc-doc__line" style="--w: 92%"></span>
+                    <span class="tc-doc__line" style="--w: 64%"></span>
+                    <span class="tc-doc__gap"></span>
+                    <span class="tc-doc__line" style="--w: 88%"></span>
+                    <span class="tc-doc__line" style="--w: 70%"></span>
+                    <span class="tc-doc__sign"><svg viewBox="0 0 120 34"><path d="M4 26c10-16 18-20 22-12s-6 14 2 10 12-18 18-14-2 14 6 12 10-10 16-8 4 8 12 6 14-6 36-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+                    <span class="tc-doc__stamp">16 sections</span>
+                </div>
             </div>
+        </header>
+
+        <section class="tc-glance" aria-labelledby="tc-glance-title">
+            <div class="tc-glance__head">
+                <h2 id="tc-glance-title">At a glance</h2>
+                <p>A quick summary. The full terms below are what apply.</p>
+            </div>
+            <ul class="tc-glance__list">
+<li class="tc-glance__item"><a href="#payment"><span class="tc-glance__value">40/60</span><span class="tc-glance__label">Deposit before work starts, balance on delivery</span></a></li>
+<li class="tc-glance__item"><a href="#delivery"><span class="tc-glance__value">2<small>rounds</small></span><span class="tc-glance__label">Revisions included within the agreed scope</span></a></li>
+<li class="tc-glance__item"><a href="#delivery"><span class="tc-glance__value">7<small>days</small></span><span class="tc-glance__label">To request revisions after delivery</span></a></li>
+<li class="tc-glance__item"><a href="#support"><span class="tc-glance__value">30<small>days</small></span><span class="tc-glance__label">Free support after delivery</span></a></li>
+<li class="tc-glance__item"><a href="#cancellation"><span class="tc-glance__value">15<small>business days</small></span><span class="tc-glance__label">For us to fix a missed delivery, before a refund</span></a></li>
+<li class="tc-glance__item"><a href="#privacy"><span class="tc-glance__value">0</span><span class="tc-glance__label">Personal data sold. We do not sell it.</span></a></li>
+            </ul>
+        </section>
+
+        <div class="tc-layout">
+            <aside class="tc-index" aria-label="Contents">
+                <details class="tc-index__panel" open data-tc-index-panel>
+                    <summary class="tc-index__summary">Contents <span class="tc-index__count">16</span></summary>
+                    <div class="tc-index__progress" aria-hidden="true"><span data-tc-progress></span></div>
+                    <ol class="tc-index__list">
+<li><a class="tc-index__link" href="#who-we-are" data-tc-index="who-we-are"><span class="tc-index__num">01</span><span class="tc-index__name">Who we are</span></a></li>
+<li><a class="tc-index__link" href="#scope" data-tc-index="scope"><span class="tc-index__num">02</span><span class="tc-index__name">Scope & changes</span></a></li>
+<li><a class="tc-index__link" href="#payment" data-tc-index="payment"><span class="tc-index__num">03</span><span class="tc-index__name">Payment & taxes</span></a></li>
+<li><a class="tc-index__link" href="#delivery" data-tc-index="delivery"><span class="tc-index__num">04</span><span class="tc-index__name">Delivery & revisions</span></a></li>
+<li><a class="tc-index__link" href="#responsibilities" data-tc-index="responsibilities"><span class="tc-index__num">05</span><span class="tc-index__name">Your responsibilities</span></a></li>
+<li><a class="tc-index__link" href="#cancellation" data-tc-index="cancellation"><span class="tc-index__num">06</span><span class="tc-index__name">Cancellation & refunds</span></a></li>
+<li><a class="tc-index__link" href="#ownership" data-tc-index="ownership"><span class="tc-index__num">07</span><span class="tc-index__name">Ownership</span></a></li>
+<li><a class="tc-index__link" href="#confidentiality" data-tc-index="confidentiality"><span class="tc-index__num">08</span><span class="tc-index__name">Confidentiality</span></a></li>
+<li><a class="tc-index__link" href="#privacy" data-tc-index="privacy"><span class="tc-index__num">09</span><span class="tc-index__name">Privacy policy</span><span class="tc-index__tag">Privacy</span></a></li>
+<li><a class="tc-index__link" href="#support" data-tc-index="support"><span class="tc-index__num">10</span><span class="tc-index__name">Support</span></a></li>
+<li><a class="tc-index__link" href="#hosting" data-tc-index="hosting"><span class="tc-index__num">11</span><span class="tc-index__name">Hosting & third parties</span></a></li>
+<li><a class="tc-index__link" href="#ai-and-results" data-tc-index="ai-and-results"><span class="tc-index__num">12</span><span class="tc-index__name">AI & results</span></a></li>
+<li><a class="tc-index__link" href="#monthly-services" data-tc-index="monthly-services"><span class="tc-index__num">13</span><span class="tc-index__name">Monthly services</span></a></li>
+<li><a class="tc-index__link" href="#liability" data-tc-index="liability"><span class="tc-index__num">14</span><span class="tc-index__name">Liability</span></a></li>
+<li><a class="tc-index__link" href="#disputes" data-tc-index="disputes"><span class="tc-index__num">15</span><span class="tc-index__name">Disputes & law</span></a></li>
+<li><a class="tc-index__link" href="#general" data-tc-index="general"><span class="tc-index__num">16</span><span class="tc-index__name">General</span></a></li>
+                    </ol>
+                </details>
+            </aside>
+
+            <article class="tc-doc-body">
+<section class="tc-clause" id="who-we-are" aria-labelledby="who-we-are-title" data-tc-section>
+<header class="tc-clause__head"><span class="tc-clause__ghost" aria-hidden="true">01</span>
+<p class="tc-clause__kicker">Section 01</p><h2 class="tc-clause__title" id="who-we-are-title">Who we are and when these terms apply</h2></header>
+<div class="tc-clause__body"><p class="tc-para">AllOfTech is a technology studio based in Dhaka, Bangladesh, operated by <mark class="tc-fill" title="To be filled in">[LEGAL OWNER / REGISTERED BUSINESS NAME]</mark>, Trade License No. <mark class="tc-fill" title="To be filled in">[NUMBER]</mark>, <mark class="tc-fill" title="To be filled in">[ADDRESS]</mark> ("we", "us"). "You" means the client.</p><p class="tc-para">These terms apply when you approve our quote, proposal or agreement, or pay us for a service. You confirm that you are at least 18 and authorised to act for your business. If a signed quote or agreement conflicts with these terms, the signed document applies.</p></div></section>
+<section class="tc-clause" id="scope" aria-labelledby="scope-title" data-tc-section>
+<header class="tc-clause__head"><span class="tc-clause__ghost" aria-hidden="true">02</span>
+<p class="tc-clause__kicker">Section 02</p><h2 class="tc-clause__title" id="scope-title">Scope, samples and changes</h2></header>
+<div class="tc-clause__body"><ol class="tc-clause__list"><li class="tc-clause__item" id="scope-2-1"><a class="tc-clause__num" href="#scope-2-1" data-tc-copy aria-label="Copy link to clause 2.1">2.1</a><p>We deliver only what is written in the approved quote or scope. Calls and chats do not add to the scope unless confirmed in writing.</p></li><li class="tc-clause__item" id="scope-2-2"><a class="tc-clause__num" href="#scope-2-2" data-tc-copy aria-label="Copy link to clause 2.2">2.2</a><p>Anything outside the scope is a change request. We quote it, and start only after your written approval. Changes may move the timeline.</p></li><li class="tc-clause__item" id="scope-2-3"><a class="tc-clause__num" href="#scope-2-3" data-tc-copy aria-label="Copy link to clause 2.3">2.3</a><p>Large systems start with a paid discovery stage. Discovery fees are not refundable once the discovery work has been delivered.</p></li><li class="tc-clause__item" id="scope-2-4"><a class="tc-clause__num" href="#scope-2-4" data-tc-copy aria-label="Copy link to clause 2.4">2.4</a><p>A free sample is one-time and limited. You may not use it commercially unless we agree in writing.</p></li><li class="tc-clause__item" id="scope-2-5"><a class="tc-clause__num" href="#scope-2-5" data-tc-copy aria-label="Copy link to clause 2.5">2.5</a><p>Timelines are estimates unless the quote states a fixed date. They start after we receive the deposit and the materials we need.</p></li></ol></div></section>
+<section class="tc-clause" id="payment" aria-labelledby="payment-title" data-tc-section>
+<header class="tc-clause__head"><span class="tc-clause__ghost" aria-hidden="true">03</span>
+<p class="tc-clause__kicker">Section 03</p><h2 class="tc-clause__title" id="payment-title">Payment and taxes</h2></header>
+<div class="tc-clause__body"><ol class="tc-clause__list"><li class="tc-clause__item" id="payment-3-1"><a class="tc-clause__num" href="#payment-3-1" data-tc-copy aria-label="Copy link to clause 3.1">3.1</a><p>Unless your quote states otherwise: 40% is due before work starts and 60% is due on delivery, within 3 days of our delivery notice.</p></li><li class="tc-clause__fig"><figure class="tc-fig tc-split" aria-label="Payment schedule: 40% before work starts, 60% on delivery">
+<figcaption class="tc-fig__cap">Standard payment schedule</figcaption>
+<div class="tc-split__bar" aria-hidden="true"><span class="tc-split__part tc-split__part--a"><b>40%</b></span><span class="tc-split__part tc-split__part--b"><b>60%</b></span></div>
+<div class="tc-split__legend"><p><i class="tc-split__key tc-split__key--a"></i><strong>40%</strong> before work starts</p><p><i class="tc-split__key tc-split__key--b"></i><strong>60%</strong> on delivery, within 3 days of our delivery notice</p></div>
+</figure></li><li class="tc-clause__item" id="payment-3-2"><a class="tc-clause__num" href="#payment-3-2" data-tc-copy aria-label="Copy link to clause 3.2">3.2</a><p>"Delivery" means we make the finished work available for your review. Final files, source code and live access are handed over after full payment.</p></li><li class="tc-clause__item" id="payment-3-3"><a class="tc-clause__num" href="#payment-3-3" data-tc-copy aria-label="Copy link to clause 3.3">3.3</a><p>Pay by the methods shown on the invoice. Bank or payment gateway charges are yours.</p></li><li class="tc-clause__item" id="payment-3-4"><a class="tc-clause__num" href="#payment-3-4" data-tc-copy aria-label="Copy link to clause 3.4">3.4</a><p>Prices exclude VAT and other taxes unless written otherwise. If you deduct tax at source as required by law, you must give us the official proof of deposit.</p></li><li class="tc-clause__item" id="payment-3-5"><a class="tc-clause__num" href="#payment-3-5" data-tc-copy aria-label="Copy link to clause 3.5">3.5</a><p>If a payment is more than 7 days late, we may pause work and support after 3 days' written notice. We may suspend hosting we provide after 7 days' written notice. Timelines move accordingly.</p></li><li class="tc-clause__fig"><figure class="tc-fig tc-track " aria-label="If a payment is late"><figcaption class="tc-fig__cap">If a payment is late</figcaption><ol class="tc-track__list" style="--steps: 3"><li class="tc-track__step"><span class="tc-track__dot" aria-hidden="true"></span><span class="tc-track__when">Due date</span><span class="tc-track__what">The invoice falls due</span></li><li class="tc-track__step"><span class="tc-track__dot" aria-hidden="true"></span><span class="tc-track__when">Over 7 days late</span><span class="tc-track__what">We may send written notice</span></li><li class="tc-track__step"><span class="tc-track__dot" aria-hidden="true"></span><span class="tc-track__when">3 days after notice</span><span class="tc-track__what">Work and support may pause</span></li></ol><p class="tc-track__note">Hosting we provide is suspended only after 7 days&rsquo; written notice. Timelines move accordingly.</p></figure></li></ol></div></section>
+<section class="tc-clause" id="delivery" aria-labelledby="delivery-title" data-tc-section>
+<header class="tc-clause__head"><span class="tc-clause__ghost" aria-hidden="true">04</span>
+<p class="tc-clause__kicker">Section 04</p><h2 class="tc-clause__title" id="delivery-title">Delivery, revisions and acceptance</h2></header>
+<div class="tc-clause__body"><ol class="tc-clause__list"><li class="tc-clause__item" id="delivery-4-1"><a class="tc-clause__num" href="#delivery-4-1" data-tc-copy aria-label="Copy link to clause 4.1">4.1</a><p>Each project includes two rounds of revisions within the agreed scope. Send all feedback for a round together.</p></li><li class="tc-clause__item" id="delivery-4-2"><a class="tc-clause__num" href="#delivery-4-2" data-tc-copy aria-label="Copy link to clause 4.2">4.2</a><p>Request revisions within 7 days of delivery. If you do not respond within 7 days, or you start using the work publicly, the work is treated as accepted.</p></li><li class="tc-clause__fig"><figure class="tc-fig tc-track tc-track--rounds" aria-label="Delivery and revisions"><figcaption class="tc-fig__cap">Delivery and revisions</figcaption><ol class="tc-track__list" style="--steps: 4"><li class="tc-track__step"><span class="tc-track__dot" aria-hidden="true"></span><span class="tc-track__when">Delivery</span><span class="tc-track__what">Finished work is ready for your review</span></li><li class="tc-track__step"><span class="tc-track__dot" aria-hidden="true"></span><span class="tc-track__when">Round 1</span><span class="tc-track__what">Send all your feedback together</span></li><li class="tc-track__step"><span class="tc-track__dot" aria-hidden="true"></span><span class="tc-track__when">Round 2</span><span class="tc-track__what">Second round within the agreed scope</span></li><li class="tc-track__step"><span class="tc-track__dot" aria-hidden="true"></span><span class="tc-track__when">Accepted</span><span class="tc-track__what">No reply in 7 days, or public use, counts as acceptance</span></li></ol></figure></li><li class="tc-clause__item" id="delivery-4-3"><a class="tc-clause__num" href="#delivery-4-3" data-tc-copy aria-label="Copy link to clause 4.3">4.3</a><p>Extra rounds or changes of direction are quoted separately.</p></li><li class="tc-clause__item" id="delivery-4-4"><a class="tc-clause__num" href="#delivery-4-4" data-tc-copy aria-label="Copy link to clause 4.4">4.4</a><p>Rush delivery may carry an extra charge, agreed in advance.</p></li></ol></div></section>
+<section class="tc-clause" id="responsibilities" aria-labelledby="responsibilities-title" data-tc-section>
+<header class="tc-clause__head"><span class="tc-clause__ghost" aria-hidden="true">05</span>
+<p class="tc-clause__kicker">Section 05</p><h2 class="tc-clause__title" id="responsibilities-title">Your responsibilities</h2></header>
+<div class="tc-clause__body"><ol class="tc-clause__list"><li class="tc-clause__item" id="responsibilities-5-1"><a class="tc-clause__num" href="#responsibilities-5-1" data-tc-copy aria-label="Copy link to clause 5.1">5.1</a><p>Give accurate information, materials, access and approvals on time.</p></li><li class="tc-clause__item" id="responsibilities-5-2"><a class="tc-clause__num" href="#responsibilities-5-2" data-tc-copy aria-label="Copy link to clause 5.2">5.2</a><p>You confirm you have the right to use everything you give us, including text, images, logos, music and customer data.</p></li><li class="tc-clause__item" id="responsibilities-5-3"><a class="tc-clause__num" href="#responsibilities-5-3" data-tc-copy aria-label="Copy link to clause 5.3">5.3</a><p>You are responsible for your business, products, claims, prices, licences and legal compliance.</p></li><li class="tc-clause__item" id="responsibilities-5-4"><a class="tc-clause__num" href="#responsibilities-5-4" data-tc-copy aria-label="Copy link to clause 5.4">5.4</a><p>You will cover reasonable losses and costs we face from third-party claims caused by your materials, data, products or instructions.</p></li><li class="tc-clause__item" id="responsibilities-5-5"><a class="tc-clause__num" href="#responsibilities-5-5" data-tc-copy aria-label="Copy link to clause 5.5">5.5</a><p>If we wait 30 days for your reply or materials, we may pause the project. After 60 days we may close it. You pay for work already done, and restarting may need a new quote.</p></li><li class="tc-clause__fig"><figure class="tc-fig tc-track " aria-label="While we wait for you"><figcaption class="tc-fig__cap">While we wait for you</figcaption><ol class="tc-track__list" style="--steps: 3"><li class="tc-track__step"><span class="tc-track__dot" aria-hidden="true"></span><span class="tc-track__when">Day 0</span><span class="tc-track__what">We ask for a reply or materials</span></li><li class="tc-track__step"><span class="tc-track__dot" aria-hidden="true"></span><span class="tc-track__when">Day 30</span><span class="tc-track__what">We may pause the project</span></li><li class="tc-track__step"><span class="tc-track__dot" aria-hidden="true"></span><span class="tc-track__when">Day 60</span><span class="tc-track__what">We may close it</span></li></ol><p class="tc-track__note">You pay for work already done. Restarting may need a new quote.</p></figure></li></ol></div></section>
+<section class="tc-clause" id="cancellation" aria-labelledby="cancellation-title" data-tc-section>
+<header class="tc-clause__head"><span class="tc-clause__ghost" aria-hidden="true">06</span>
+<p class="tc-clause__kicker">Section 06</p><h2 class="tc-clause__title" id="cancellation-title">Cancellation, refunds and termination</h2></header>
+<div class="tc-clause__body"><ol class="tc-clause__list"><li class="tc-clause__item" id="cancellation-6-1"><a class="tc-clause__num" href="#cancellation-6-1" data-tc-copy aria-label="Copy link to clause 6.1">6.1</a><p>If you cancel before work starts, we refund the deposit, less any third-party costs already paid for you.</p></li><li class="tc-clause__item" id="cancellation-6-2"><a class="tc-clause__num" href="#cancellation-6-2" data-tc-copy aria-label="Copy link to clause 6.2">6.2</a><p>After work starts, the deposit is not refundable. If the value of work done and costs committed is higher than the deposit, you pay the difference.</p></li><li class="tc-clause__item" id="cancellation-6-3"><a class="tc-clause__num" href="#cancellation-6-3" data-tc-copy aria-label="Copy link to clause 6.3">6.3</a><p>If we fail to deliver the agreed work, tell us in writing. We have 15 business days to fix it. If we still fail, we refund what you paid for the undelivered part. Delays caused by you, third parties or events outside our control do not count.</p></li><li class="tc-clause__fig"><figure class="tc-fig tc-track " aria-label="If we fail to deliver"><figcaption class="tc-fig__cap">If we fail to deliver</figcaption><ol class="tc-track__list" style="--steps: 3"><li class="tc-track__step"><span class="tc-track__dot" aria-hidden="true"></span><span class="tc-track__when">Step 1</span><span class="tc-track__what">You tell us in writing</span></li><li class="tc-track__step"><span class="tc-track__dot" aria-hidden="true"></span><span class="tc-track__when">15 business days</span><span class="tc-track__what">We fix it</span></li><li class="tc-track__step"><span class="tc-track__dot" aria-hidden="true"></span><span class="tc-track__when">If we still fail</span><span class="tc-track__what">We refund what you paid for the undelivered part</span></li></ol></figure></li><li class="tc-clause__item" id="cancellation-6-4"><a class="tc-clause__num" href="#cancellation-6-4" data-tc-copy aria-label="Copy link to clause 6.4">6.4</a><p>Either side may end the agreement by written notice if the other seriously breaks it and does not fix this within 15 business days. You still pay for work done.</p></li></ol></div></section>
+<section class="tc-clause" id="ownership" aria-labelledby="ownership-title" data-tc-section>
+<header class="tc-clause__head"><span class="tc-clause__ghost" aria-hidden="true">07</span>
+<p class="tc-clause__kicker">Section 07</p><h2 class="tc-clause__title" id="ownership-title">Ownership</h2></header>
+<div class="tc-clause__body"><ol class="tc-clause__list"><li class="tc-clause__item" id="ownership-7-1"><a class="tc-clause__num" href="#ownership-7-1" data-tc-copy aria-label="Copy link to clause 7.1">7.1</a><p>After full payment, you own the final deliverables made specifically for you.</p></li><li class="tc-clause__item" id="ownership-7-2"><a class="tc-clause__num" href="#ownership-7-2" data-tc-copy aria-label="Copy link to clause 7.2">7.2</a><p>We keep our tools, templates, reusable code, methods and know-how. You get a permanent, non-exclusive licence to use any of these that are built into your deliverables.</p></li><li class="tc-clause__item" id="ownership-7-3"><a class="tc-clause__num" href="#ownership-7-3" data-tc-copy aria-label="Copy link to clause 7.3">7.3</a><p>Third-party and open-source software, fonts, stock media, AI models and platforms stay under their own licences.</p></li><li class="tc-clause__item" id="ownership-7-4"><a class="tc-clause__num" href="#ownership-7-4" data-tc-copy aria-label="Copy link to clause 7.4">7.4</a><p>Drafts and unused concepts remain ours.</p></li><li class="tc-clause__item" id="ownership-7-5"><a class="tc-clause__num" href="#ownership-7-5" data-tc-copy aria-label="Copy link to clause 7.5">7.5</a><p>We may name you and show publicly visible work in our portfolio unless you object in writing. We publish testimonials, business results or non-public work only with your written permission.</p></li></ol></div></section>
+<section class="tc-clause" id="confidentiality" aria-labelledby="confidentiality-title" data-tc-section>
+<header class="tc-clause__head"><span class="tc-clause__ghost" aria-hidden="true">08</span>
+<p class="tc-clause__kicker">Section 08</p><h2 class="tc-clause__title" id="confidentiality-title">Confidentiality</h2></header>
+<div class="tc-clause__body"><p class="tc-para">Each side will protect the other's non-public information, use it only for the project, and share it only with people and service providers who need it and are bound to protect it, or where the law requires. This lasts for two years after the project ends, and for trade secrets and personal data for as long as they remain protected. Information that is public or independently obtained is not covered.</p></div></section>
+<section class="tc-clause tc-clause--privacy" id="privacy" aria-labelledby="privacy-title" data-tc-section>
+<header class="tc-clause__head"><span class="tc-clause__ghost" aria-hidden="true">09</span>
+<p class="tc-clause__kicker">Privacy policy</p><h2 class="tc-clause__title" id="privacy-title">Privacy policy</h2></header>
+<div class="tc-clause__body"><ol class="tc-clause__list"><li class="tc-clause__fig"><div class="tc-promise" role="note">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p><strong>We do not sell personal data.</strong> We share it only as needed to deliver your service, or where the law requires.</p>
+</div></li><li class="tc-clause__item" id="privacy-9-1"><a class="tc-clause__num" href="#privacy-9-1" data-tc-copy aria-label="Copy link to clause 9.1">9.1</a><p><strong>What we collect:</strong> names, business name, email, phone, project details, billing records, and what you submit through our website, forms or booking page.</p></li><li class="tc-clause__item" id="privacy-9-2"><a class="tc-clause__num" href="#privacy-9-2" data-tc-copy aria-label="Copy link to clause 9.2">9.2</a><p><strong>Why:</strong> to reply to you, deliver services, invoice, support you, meet legal duties and improve our work. By giving us your information you consent to these uses.</p></li><li class="tc-clause__item" id="privacy-9-3"><a class="tc-clause__num" href="#privacy-9-3" data-tc-copy aria-label="Copy link to clause 9.3">9.3</a><p><strong>Sharing:</strong> we do not sell personal data. We share it only as needed with our team, contract specialists and service providers (such as hosting, email, messaging, meeting, payment and AI providers), or where the law requires. Some of them process data outside Bangladesh.</p></li><li class="tc-clause__item" id="privacy-9-4"><a class="tc-clause__num" href="#privacy-9-4" data-tc-copy aria-label="Copy link to clause 9.4">9.4</a><p><strong>Your customers' data:</strong> where we handle it to run your system or chatbot, we act on your instructions. You are responsible for giving notice to your customers and getting any consent the law requires.</p></li><li class="tc-clause__item" id="privacy-9-5"><a class="tc-clause__num" href="#privacy-9-5" data-tc-copy aria-label="Copy link to clause 9.5">9.5</a><p><strong>Security:</strong> we use reasonable measures and limit access. No system is completely secure. If a breach affects your data, we will tell you without undue delay and notify authorities where the law requires.</p></li><li class="tc-clause__item" id="privacy-9-6"><a class="tc-clause__num" href="#privacy-9-6" data-tc-copy aria-label="Copy link to clause 9.6">9.6</a><p><strong>Retention:</strong> we keep project data for up to 12 months after the project or service ends, and billing and legal records for as long as the law requires.</p></li><li class="tc-clause__item" id="privacy-9-7"><a class="tc-clause__num" href="#privacy-9-7" data-tc-copy aria-label="Copy link to clause 9.7">9.7</a><p><strong>Your rights:</strong> you may ask to access, correct or delete your data, or withdraw consent, by emailing <a href="mailto:contact@alloftech.site">contact@alloftech.site</a>. We respond within 7 working days. Some records may be kept where the law requires, and withdrawing consent may stop us providing a service.</p></li><li class="tc-clause__fig"><figure class="tc-fig tc-rights" aria-label="Your privacy rights">
+<figcaption class="tc-fig__cap">Your rights, one email away</figcaption>
+<ul class="tc-rights__list"><li>Access</li><li>Correct</li><li>Delete</li><li>Withdraw consent</li></ul>
+<p class="tc-rights__how">Email <a href="mailto:contact@alloftech.site">contact@alloftech.site</a>. We respond within <strong>7 working days</strong>.</p>
+</figure></li><li class="tc-clause__item" id="privacy-9-8"><a class="tc-clause__num" href="#privacy-9-8" data-tc-copy aria-label="Copy link to clause 9.8">9.8</a><p>Our services are for businesses and adults. We do not knowingly collect children's data through our website.</p></li></ol></div></section>
+<section class="tc-clause" id="support" aria-labelledby="support-title" data-tc-section>
+<header class="tc-clause__head"><span class="tc-clause__ghost" aria-hidden="true">10</span>
+<p class="tc-clause__kicker">Section 10</p><h2 class="tc-clause__title" id="support-title">Support after delivery</h2></header>
+<div class="tc-clause__body"><ol class="tc-clause__list"><li class="tc-clause__item" id="support-10-1"><a class="tc-clause__num" href="#support-10-1" data-tc-copy aria-label="Copy link to clause 10.1">10.1</a><p>Free support lasts 30 days from delivery. It covers fixing faults in what we built and basic usage questions.</p></li><li class="tc-clause__item" id="support-10-2"><a class="tc-clause__num" href="#support-10-2" data-tc-copy aria-label="Copy link to clause 10.2">10.2</a><p>It does not cover new features, redesigns, migrations, third-party updates or changes, or problems caused by edits made by you or others.</p></li><li class="tc-clause__item" id="support-10-3"><a class="tc-clause__num" href="#support-10-3" data-tc-copy aria-label="Copy link to clause 10.3">10.3</a><p>We aim to acknowledge messages within 2 business days and to start on critical faults within 1 business day. These are targets, not guaranteed fix times.</p></li><li class="tc-clause__fig"><figure class="tc-fig tc-stats" aria-label="Support after delivery">
+<figcaption class="tc-fig__cap">Support at a glance</figcaption>
+<ul class="tc-stats__list">
+<li><b>30</b><span class="tc-stats__unit">days</span><span class="tc-stats__label">Free support from delivery</span></li>
+<li><b>2</b><span class="tc-stats__unit">business days</span><span class="tc-stats__label">Target to acknowledge your message</span></li>
+<li><b>1</b><span class="tc-stats__unit">business day</span><span class="tc-stats__label">Target to start on a critical fault</span></li>
+</ul>
+<p class="tc-track__note">These are targets, not guaranteed fix times.</p>
+</figure></li><li class="tc-clause__item" id="support-10-4"><a class="tc-clause__num" href="#support-10-4" data-tc-copy aria-label="Copy link to clause 10.4">10.4</a><p>Later support and maintenance need a separate paid plan.</p></li></ol></div></section>
+<section class="tc-clause" id="hosting" aria-labelledby="hosting-title" data-tc-section>
+<header class="tc-clause__head"><span class="tc-clause__ghost" aria-hidden="true">11</span>
+<p class="tc-clause__kicker">Section 11</p><h2 class="tc-clause__title" id="hosting-title">Hosting, backups and third parties</h2></header>
+<div class="tc-clause__body"><ol class="tc-clause__list"><li class="tc-clause__item" id="hosting-11-1"><a class="tc-clause__num" href="#hosting-11-1" data-tc-copy aria-label="Copy link to clause 11.1">11.1</a><p>Hosting is provided through third-party providers. We do not guarantee uninterrupted service or a specific uptime unless a signed agreement says so.</p></li><li class="tc-clause__item" id="hosting-11-2"><a class="tc-clause__num" href="#hosting-11-2" data-tc-copy aria-label="Copy link to clause 11.2">11.2</a><p>Included hosting and renewal fees are stated in your quote. If renewal is not paid, the site or system may stop working and data may be lost.</p></li><li class="tc-clause__item" id="hosting-11-3"><a class="tc-clause__num" href="#hosting-11-3" data-tc-copy aria-label="Copy link to clause 11.3">11.3</a><p>Keep your own copy of important data. We are responsible for backups only if your plan includes them.</p></li><li class="tc-clause__item" id="hosting-11-4"><a class="tc-clause__num" href="#hosting-11-4" data-tc-copy aria-label="Copy link to clause 11.4">11.4</a><p>We are not responsible for outages, price changes, account bans or policy changes by hosting, payment, social media, advertising, messaging or AI platforms.</p></li></ol></div></section>
+<section class="tc-clause" id="ai-and-results" aria-labelledby="ai-and-results-title" data-tc-section>
+<header class="tc-clause__head"><span class="tc-clause__ghost" aria-hidden="true">12</span>
+<p class="tc-clause__kicker">Section 12</p><h2 class="tc-clause__title" id="ai-and-results-title">AI, marketing and results</h2></header>
+<div class="tc-clause__body"><ol class="tc-clause__list"><li class="tc-clause__item" id="ai-and-results-12-1"><a class="tc-clause__num" href="#ai-and-results-12-1" data-tc-copy aria-label="Copy link to clause 12.1">12.1</a><p>AI tools can give wrong or incomplete answers. You must review and approve the information they use, test them, and keep a person available for important or sensitive matters.</p></li><li class="tc-clause__item" id="ai-and-results-12-2"><a class="tc-clause__num" href="#ai-and-results-12-2" data-tc-copy aria-label="Copy link to clause 12.2">12.2</a><p>AI systems are not a substitute for medical, legal or financial advice.</p></li><li class="tc-clause__item" id="ai-and-results-12-3"><a class="tc-clause__num" href="#ai-and-results-12-3" data-tc-copy aria-label="Copy link to clause 12.3">12.3</a><p>We do not guarantee sales, leads, followers, engagement, search rankings, ad approval or perfect accuracy. Past results do not promise future results.</p></li><li class="tc-clause__item" id="ai-and-results-12-4"><a class="tc-clause__num" href="#ai-and-results-12-4" data-tc-copy aria-label="Copy link to clause 12.4">12.4</a><p>Ad budgets are paid by you directly to the platform and are not part of our fee.</p></li></ol></div></section>
+<section class="tc-clause" id="monthly-services" aria-labelledby="monthly-services-title" data-tc-section>
+<header class="tc-clause__head"><span class="tc-clause__ghost" aria-hidden="true">13</span>
+<p class="tc-clause__kicker">Section 13</p><h2 class="tc-clause__title" id="monthly-services-title">Monthly services</h2></header>
+<div class="tc-clause__body"><p class="tc-para">Monthly services are billed in advance. Either side may stop them with 30 days' written notice. Fees for the notice period remain payable, and fees for work already done are not refunded. If we end a service without your breach, we refund any prepaid fee for work we will not do.</p></div></section>
+<section class="tc-clause" id="liability" aria-labelledby="liability-title" data-tc-section>
+<header class="tc-clause__head"><span class="tc-clause__ghost" aria-hidden="true">14</span>
+<p class="tc-clause__kicker">Section 14</p><h2 class="tc-clause__title" id="liability-title">Warranty and limit of liability</h2></header>
+<div class="tc-clause__body"><ol class="tc-clause__list"><li class="tc-clause__item" id="liability-14-1"><a class="tc-clause__num" href="#liability-14-1" data-tc-copy aria-label="Copy link to clause 14.1">14.1</a><p>We will work with reasonable skill and care. To the extent the law allows, we give no other warranties.</p></li><li class="tc-clause__item" id="liability-14-2"><a class="tc-clause__num" href="#liability-14-2" data-tc-copy aria-label="Copy link to clause 14.2">14.2</a><p>We are not liable for indirect or consequential loss, or for lost profit, sales, data, reputation or business opportunity.</p></li><li class="tc-clause__item" id="liability-14-3"><a class="tc-clause__num" href="#liability-14-3" data-tc-copy aria-label="Copy link to clause 14.3">14.3</a><p>Our total liability for any claim is limited to the fees you actually paid us for the service concerned. For monthly services, it is the fees paid in the 3 months before the claim arose.</p></li><li class="tc-clause__fig"><aside class="tc-cap" aria-label="Liability cap">
+<span class="tc-cap__label">Liability cap</span>
+<p><strong>Any claim:</strong> limited to the fees you actually paid us for the service concerned.</p>
+<p><strong>Monthly services:</strong> the fees paid in the 3 months before the claim arose.</p>
+</aside></li><li class="tc-clause__item" id="liability-14-4"><a class="tc-clause__num" href="#liability-14-4" data-tc-copy aria-label="Copy link to clause 14.4">14.4</a><p>Nothing here limits liability for fraud or deliberate wrongdoing, or any right or liability that the law does not allow to be limited.</p></li></ol></div></section>
+<section class="tc-clause" id="disputes" aria-labelledby="disputes-title" data-tc-section>
+<header class="tc-clause__head"><span class="tc-clause__ghost" aria-hidden="true">15</span>
+<p class="tc-clause__kicker">Section 15</p><h2 class="tc-clause__title" id="disputes-title">Disputes and law</h2></header>
+<div class="tc-clause__body"><p class="tc-para">The laws of Bangladesh apply. Tell us your complaint in writing first. Both sides will try to settle it within 30 days. If that fails, the dispute goes to arbitration by one arbitrator in Dhaka under the Arbitration Act 2001, in English or Bangla. Either side may still ask a court for urgent protection.</p><figure class="tc-fig tc-track " aria-label="How a dispute is settled"><figcaption class="tc-fig__cap">How a dispute is settled</figcaption><ol class="tc-track__list" style="--steps: 3"><li class="tc-track__step"><span class="tc-track__dot" aria-hidden="true"></span><span class="tc-track__when">First</span><span class="tc-track__what">You tell us your complaint in writing</span></li><li class="tc-track__step"><span class="tc-track__dot" aria-hidden="true"></span><span class="tc-track__when">30 days</span><span class="tc-track__what">Both sides try to settle it</span></li><li class="tc-track__step"><span class="tc-track__dot" aria-hidden="true"></span><span class="tc-track__when">If that fails</span><span class="tc-track__what">Arbitration in Dhaka under the Arbitration Act 2001</span></li></ol><p class="tc-track__note">Either side may still ask a court for urgent protection.</p></figure></div></section>
+<section class="tc-clause" id="general" aria-labelledby="general-title" data-tc-section>
+<header class="tc-clause__head"><span class="tc-clause__ghost" aria-hidden="true">16</span>
+<p class="tc-clause__kicker">Section 16</p><h2 class="tc-clause__title" id="general-title">General</h2></header>
+<div class="tc-clause__body"><ol class="tc-clause__list"><li class="tc-clause__item" id="general-16-1"><a class="tc-clause__num" href="#general-16-1" data-tc-copy aria-label="Copy link to clause 16.1">16.1</a><p>Official notices must be in writing by email to <a href="mailto:contact@alloftech.site">contact@alloftech.site</a> and to your email on the quote. WhatsApp and Google Meet may be used for daily communication.</p></li><li class="tc-clause__item" id="general-16-2"><a class="tc-clause__num" href="#general-16-2" data-tc-copy aria-label="Copy link to clause 16.2">16.2</a><p>We may use contract specialists. We remain responsible for the work we agreed to deliver.</p></li><li class="tc-clause__item" id="general-16-3"><a class="tc-clause__num" href="#general-16-3" data-tc-copy aria-label="Copy link to clause 16.3">16.3</a><p>Neither side is liable for delay caused by events outside reasonable control, such as disasters, power or internet failure, strikes, political unrest, government action or platform outages. This does not cancel payment for work already done.</p></li><li class="tc-clause__item" id="general-16-4"><a class="tc-clause__num" href="#general-16-4" data-tc-copy aria-label="Copy link to clause 16.4">16.4</a><p>We may update these terms. The version in force when you approve a quote applies to that project. For monthly services, we give 30 days' notice of changes.</p></li><li class="tc-clause__item" id="general-16-5"><a class="tc-clause__num" href="#general-16-5" data-tc-copy aria-label="Copy link to clause 16.5">16.5</a><p>If one clause is invalid, the rest still apply. These terms, with your signed quote, are the whole agreement.</p></li></ol></div></section>
+
+                <footer class="tc-end">
+                    <span class="tc-end__seal" aria-hidden="true">&sect;</span>
+                    <h2>Questions about these terms?</h2>
+                    <p>Email <a href="mailto:contact@alloftech.site">contact@alloftech.site</a> and we&rsquo;ll explain anything in plain words before you approve a quote.</p>
+                    <div class="tc-hero__actions">
+                        <a class="tc-btn tc-btn--primary" href="mailto:contact@alloftech.site">Email us</a>
+                        <a class="tc-btn tc-btn--ghost" href="#who-we-are">Back to the top</a>
+                    </div>
+                </footer>
+            </article>
         </div>
+
+        <div class="tc-toast" role="status" aria-live="polite" data-tc-toast></div>
     </main>
     
     <!-- Footer -->

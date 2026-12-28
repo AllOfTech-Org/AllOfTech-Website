@@ -39,8 +39,6 @@ export const SEO_VIDEOS: SeoVideo[] = [
 const CASE_STUDY_IMAGES = [
   "/images/case-studie/Before.webp",
   "/images/case-studie/After.webp",
-  "/images/case-studie/cs2-before.webp",
-  "/images/case-studie/cs2-After.webp",
   "/images/case-studie/cs3.webp",
   "/images/case-studie/32.webp",
   "/images/case-studie/33.webp",

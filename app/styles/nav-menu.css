@@ -1,0 +1,774 @@
+/* Primary navigation: three dropdown triggers that share one morphing panel,
+   plus an accordion version inside the phone drawer. */
+
+nav.aot-site-nav .nav-container {
+  position: relative;
+}
+
+/* ---------------------------------------------------------------- triggers */
+
+nav.aot-site-nav .aot-nav-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.78rem 0.8rem 0.78rem 0.95rem;
+  border: 0;
+  border-radius: var(--aot-nav-item-radius);
+  background: transparent;
+  color: var(--aot-nav-muted);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aot-nav-trigger__chevron {
+  width: 0.95rem;
+  height: 0.95rem;
+  opacity: 0.75;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease,
+    color 0.3s ease;
+}
+
+nav.aot-site-nav .aot-nav-trigger[aria-expanded="true"] {
+  color: var(--aot-nav-ink);
+  background: var(--aot-nav-inner);
+  box-shadow: inset 0 0 0 1px rgba(0, 255, 255, 0.22);
+}
+
+nav.aot-site-nav .aot-nav-trigger[aria-expanded="true"] .aot-nav-trigger__chevron {
+  opacity: 1;
+  color: var(--primary-cyan);
+  transform: rotate(180deg);
+}
+
+/* The page you're on lives inside this menu. */
+nav.aot-site-nav .aot-nav-trigger.is-tab-active {
+  color: var(--darker-bg);
+  background: transparent;
+  box-shadow: none;
+}
+
+nav.aot-site-nav .aot-nav-trigger.is-tab-active .aot-nav-trigger__chevron {
+  color: inherit;
+  opacity: 0.8;
+}
+
+nav.aot-site-nav .aot-nav-trigger:focus-visible {
+  outline: 2px solid var(--primary-cyan);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  nav.aot-site-nav .aot-nav-trigger:hover {
+    color: var(--aot-nav-ink);
+    background: var(--aot-nav-inner);
+    box-shadow: inset 0 0 0 1px rgba(0, 255, 255, 0.22);
+  }
+
+  nav.aot-site-nav .aot-nav-trigger.is-tab-active:hover {
+    color: var(--darker-bg);
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 1180px) {
+  nav.aot-site-nav .aot-nav-trigger {
+    padding: 0.68rem 0.62rem 0.68rem 0.78rem;
+    font-size: 0.84rem;
+  }
+}
+
+/* ------------------------------------------------------------------- panel */
+
+/* The positioner carries place and size, so switching menus glides. */
+.aot-mega {
+  --mega-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --mega-line: rgba(229, 231, 235, 0.1);
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: 0;
+  z-index: 2;
+  width: var(--mega-w);
+  height: var(--mega-h);
+  transform: translateX(var(--mega-x));
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 0.42s var(--mega-ease),
+    width 0.42s var(--mega-ease),
+    height 0.42s var(--mega-ease),
+    visibility 0s linear 0.3s;
+}
+
+.aot-mega[data-open] {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.aot-mega[data-instant] {
+  transition: visibility 0s;
+}
+
+/* Bridges the gap so the pointer can travel from the bar to the panel. */
+.aot-mega::before {
+  content: "";
+  position: absolute;
+  inset: -0.85rem 0 auto;
+  height: 0.85rem;
+}
+
+.aot-mega__viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(0, 255, 255, 0.16);
+  border-radius: 1.35rem;
+  background:
+    radial-gradient(34rem 18rem at 100% 0%, rgba(124, 58, 237, 0.16), transparent 70%),
+    rgba(12, 7, 24, 0.97);
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.6),
+    0 0 70px -26px rgba(0, 255, 255, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  opacity: 0;
+  transform: translateY(-10px) scale(0.97);
+  transform-origin: var(--mega-caret) 0;
+  transition:
+    opacity 0.22s ease,
+    transform 0.34s var(--mega-ease);
+}
+
+.aot-mega[data-open] .aot-mega__viewport {
+  opacity: 1;
+  transform: none;
+}
+
+/* A soft light that follows the cursor. */
+.aot-mega__viewport::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(18rem circle at var(--mx, 50%) var(--my, -20%), rgba(0, 255, 255, 0.09), transparent 65%);
+  pointer-events: none;
+}
+
+/* The brand edge: a cyan-to-purple line that sweeps across on open. */
+.aot-mega__viewport::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary-cyan) 30%, #a855f7 70%, transparent);
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.aot-mega[data-open] .aot-mega__viewport::after {
+  animation: aot-mega-sweep 1.1s var(--mega-ease) both;
+}
+
+@keyframes aot-mega-sweep {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+
+.aot-mega__caret {
+  position: absolute;
+  top: -6px;
+  left: 0;
+  z-index: 3;
+  width: 13px;
+  height: 13px;
+  margin-left: -6.5px;
+  border-top: 1px solid rgba(0, 255, 255, 0.45);
+  border-left: 1px solid rgba(0, 255, 255, 0.45);
+  border-radius: 3px 0 0;
+  background: rgb(14, 9, 27);
+  transform: translateX(var(--mega-caret)) rotate(45deg);
+  opacity: 0;
+  transition:
+    transform 0.42s var(--mega-ease),
+    opacity 0.2s ease;
+}
+
+.aot-mega[data-open] .aot-mega__caret {
+  opacity: 1;
+}
+
+.aot-mega[data-instant] .aot-mega__caret {
+  transition: opacity 0.2s ease;
+}
+
+/* Each menu's content. The one leaving slides out the way you moved. */
+.aot-mega__content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  max-width: calc(100vw - 2rem);
+  padding: 1.15rem;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s ease,
+    transform 0.42s var(--mega-ease),
+    visibility 0s linear 0.42s;
+}
+
+.aot-mega__content[data-offset="-1"] { transform: translateX(-34px); }
+.aot-mega__content[data-offset="1"] { transform: translateX(34px); }
+
+.aot-mega__content[data-active] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.28s ease 0.06s,
+    transform 0.42s var(--mega-ease),
+    visibility 0s;
+}
+
+.aot-mega__content--services { width: 44rem; }
+.aot-mega__content--work { width: 38rem; }
+.aot-mega__content--company { width: 40rem; }
+
+.aot-mega ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aot-mega__eyebrow {
+  margin: 0.15rem 0 0.55rem 0.75rem;
+  color: #8f96a8;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.aot-mega__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.15rem 0.35rem;
+}
+
+.aot-mega__list {
+  display: grid;
+  gap: 0.15rem;
+}
+
+/* --------------------------------------------------------------- the links */
+
+.aot-mega a {
+  text-decoration: none;
+}
+
+.aot-mega a:focus-visible {
+  outline: 2px solid var(--primary-cyan);
+  outline-offset: -2px;
+}
+
+.aot-mega__link {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: 0.95rem;
+  color: #f4f6fb;
+  transition: background 0.25s ease;
+}
+
+.aot-mega__icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 0.75rem;
+  background: rgba(0, 255, 255, 0.06);
+  color: var(--primary-cyan);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.4s var(--mega-ease);
+}
+
+.aot-mega__icon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.aot-mega__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.aot-mega__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.aot-mega__label::after {
+  content: "→";
+  color: var(--primary-cyan);
+  font-family: system-ui, sans-serif;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s var(--mega-ease);
+}
+
+.aot-mega__desc {
+  color: #a7adbb;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.aot-mega__link--compact {
+  padding-block: 0.55rem;
+}
+
+.aot-mega__link--compact .aot-mega__icon {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 0.65rem;
+}
+
+/* You're already on this page. */
+.aot-mega__link.is-tab-active .aot-mega__label {
+  color: var(--primary-cyan);
+}
+
+.aot-mega__link.is-tab-active .aot-mega__icon,
+.aot-mega__link:hover .aot-mega__icon,
+.aot-mega__link:focus-visible .aot-mega__icon {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--primary-cyan), #a855f7);
+  color: #0b0a14;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .aot-mega__link:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .aot-mega__link:hover .aot-mega__icon {
+    transform: scale(1.06) rotate(-4deg);
+  }
+
+  .aot-mega__link:hover .aot-mega__label::after {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Service links show a small photo in the icon tile instead of a glyph. */
+.aot-mega__icon--image,
+.aot-acc__icon--image {
+  overflow: hidden;
+  border-color: rgba(255, 255, 255, 0.12);
+  background: #0b0a14;
+}
+
+.aot-mega__icon--image img,
+.aot-acc__icon--image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--mega-ease, ease);
+}
+
+.aot-mega__link.is-tab-active .aot-mega__icon--image,
+.aot-mega__link:hover .aot-mega__icon--image,
+.aot-mega__link:focus-visible .aot-mega__icon--image,
+.mobile-menu .mobile-menu-nav a.aot-acc__link.is-tab-active .aot-acc__icon--image {
+  border-color: var(--primary-cyan);
+  background: #0b0a14;
+  box-shadow: 0 0 0 3px rgba(0, 255, 255, 0.14);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .aot-mega__link:hover .aot-mega__icon--image img {
+    transform: scale(1.12) rotate(4deg);
+  }
+}
+
+.aot-mega__foot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin-top: 0.75rem !important;
+  padding-top: 0.75rem !important;
+  border-top: 1px solid var(--mega-line);
+}
+
+/* ------------------------------------------------------------- work cards */
+
+.aot-mega__cases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.aot-mega__case {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0.5rem 0.8rem;
+  border-radius: 1rem;
+  color: #f4f6fb;
+  transition: background 0.25s ease;
+}
+
+.aot-mega__case-media {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--mega-line);
+  border-radius: 0.8rem;
+  background: #0b0a14;
+}
+
+.aot-mega__case-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.7s var(--mega-ease);
+}
+
+.aot-mega__case-kicker {
+  margin: 0.75rem 0.25rem 0.25rem;
+  color: var(--primary-cyan);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.aot-mega__case-title {
+  margin: 0 0.25rem;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .aot-mega__case:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .aot-mega__case:hover img {
+    transform: scale(1.06);
+  }
+}
+
+/* ----------------------------------------------------------- company card */
+
+.aot-mega__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13.5rem;
+  gap: 0.85rem;
+}
+
+.aot-mega__promo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  min-height: 100%;
+  padding: 1.1rem;
+  overflow: hidden;
+  border: 1px solid rgba(0, 255, 255, 0.18);
+  border-radius: 1.05rem;
+  background: radial-gradient(14rem 12rem at 70% 20%, rgba(0, 255, 255, 0.16), transparent 70%), #0a0916;
+  color: #f4f6fb;
+}
+
+.aot-mega__promo img {
+  position: absolute;
+  top: -2.5rem;
+  right: -3rem;
+  width: 13rem;
+  height: 13rem;
+  max-width: none;
+  opacity: 0.85;
+  animation: aot-mega-spin 80s linear infinite;
+  -webkit-mask-image: radial-gradient(circle, #000 55%, transparent 72%);
+  mask-image: radial-gradient(circle, #000 55%, transparent 72%);
+}
+
+@keyframes aot-mega-spin {
+  to { transform: rotate(360deg); }
+}
+
+.aot-mega__promo-title {
+  position: relative;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.aot-mega__promo-cta {
+  position: relative;
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary-cyan), var(--primary-purple));
+  color: #0b0a14;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: box-shadow 0.3s ease;
+}
+
+.aot-mega__promo-cta svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  transition: transform 0.35s var(--mega-ease);
+}
+
+.aot-mega__promo:hover .aot-mega__promo-cta {
+  box-shadow: 0 0 24px rgba(0, 255, 255, 0.4);
+}
+
+.aot-mega__promo:hover .aot-mega__promo-cta svg {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 1023px) {
+  .aot-mega {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------- phone drawer accordion */
+
+.mobile-menu .aot-acc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mobile-menu .aot-acc > ul > li {
+  border-bottom: 1px solid rgba(229, 231, 235, 0.1);
+}
+
+.mobile-menu .aot-acc__trigger,
+.mobile-menu .mobile-menu-nav a.aot-acc__single {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1.2rem 1.5rem;
+  border: 0;
+  background: none;
+  color: #f4f6fb;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: left;
+  text-decoration: none;
+  text-transform: none;
+  text-shadow: none;
+  cursor: pointer;
+}
+
+.mobile-menu .mobile-menu-nav a.aot-acc__single::before,
+.mobile-menu .mobile-menu-nav a.aot-acc__link::before {
+  content: none;
+}
+
+.mobile-menu .mobile-menu-nav a.aot-acc__single:hover {
+  padding-left: 1.5rem;
+  background: none;
+  color: var(--primary-cyan);
+  text-shadow: none;
+}
+
+.mobile-menu .aot-acc__trigger.is-tab-active,
+.mobile-menu .mobile-menu-nav a.aot-acc__single.is-tab-active {
+  color: var(--primary-cyan);
+  text-shadow: none;
+}
+
+.mobile-menu .aot-acc__trigger:focus-visible,
+.mobile-menu .mobile-menu-nav .aot-acc a:focus-visible {
+  outline: 2px solid var(--primary-cyan);
+  outline-offset: -2px;
+}
+
+.aot-acc__chevron {
+  width: 1.2rem;
+  height: 1.2rem;
+  color: var(--primary-cyan);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aot-acc__trigger[aria-expanded="true"] .aot-acc__chevron {
+  transform: rotate(180deg);
+}
+
+/* Grid rows animate open to the panel's real height. */
+.aot-acc__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aot-acc__trigger[aria-expanded="true"] + .aot-acc__panel {
+  grid-template-rows: 1fr;
+}
+
+.mobile-menu .aot-acc .aot-acc__inner {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 0.75rem;
+}
+
+.aot-acc__inner > li:last-child {
+  margin-bottom: 0.85rem;
+}
+
+.aot-acc__trigger[aria-expanded="true"] + .aot-acc__panel .aot-acc__inner > li {
+  animation: aot-acc-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.aot-acc__inner > li:nth-child(2) { animation-delay: 40ms !important; }
+.aot-acc__inner > li:nth-child(3) { animation-delay: 80ms !important; }
+.aot-acc__inner > li:nth-child(4) { animation-delay: 120ms !important; }
+.aot-acc__inner > li:nth-child(5) { animation-delay: 160ms !important; }
+.aot-acc__inner > li:nth-child(6) { animation-delay: 200ms !important; }
+.aot-acc__inner > li:nth-child(7) { animation-delay: 240ms !important; }
+.aot-acc__inner > li:nth-child(8) { animation-delay: 280ms !important; }
+
+@keyframes aot-acc-in {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+.mobile-menu .mobile-menu-nav a.aot-acc__link {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem 0.75rem;
+  border: 0;
+  border-radius: 0.85rem;
+  color: #f4f6fb;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  text-shadow: none;
+}
+
+.mobile-menu .mobile-menu-nav a.aot-acc__link:hover {
+  padding-left: 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  color: #f4f6fb;
+  text-shadow: none;
+}
+
+.aot-acc__icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 0.7rem;
+  background: rgba(0, 255, 255, 0.06);
+  color: var(--primary-cyan);
+}
+
+.aot-acc__icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.aot-acc__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.aot-acc__label {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.aot-acc__desc {
+  color: #a7adbb;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.mobile-menu .mobile-menu-nav a.aot-acc__link.is-tab-active .aot-acc__label {
+  color: var(--primary-cyan);
+}
+
+.mobile-menu .mobile-menu-nav a.aot-acc__link.is-tab-active .aot-acc__icon {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--primary-cyan), #a855f7);
+  color: #0b0a14;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aot-mega,
+  .aot-mega *,
+  .aot-mega *::before,
+  .aot-mega *::after,
+  .aot-nav-trigger__chevron,
+  .aot-acc__chevron,
+  .aot-acc__panel,
+  .aot-acc__inner > li {
+    animation: none !important;
+    transition: none !important;
+  }
+}

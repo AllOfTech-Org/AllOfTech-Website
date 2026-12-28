@@ -27,11 +27,8 @@ body.aot-persistent-chrome .aot-page-clone .scroll-progress {
     display: none !important;
 }
 
-/* Navbar stays visually still: no hover slide, no press scale. */
-.continuous-tabs-pill {
-    transition: opacity 0.12s ease;
-}
-
+/* Navbar links stay still: no hover slide, no press scale. The active-tab
+   pill is the one thing that moves (see continuous-tabs.css). */
 .nav-links.continuous-tabs a,
 .mobile-menu-nav a,
 .nav-social a,

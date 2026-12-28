@@ -5,13 +5,13 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import {
   HOME_SHELL_PATHS,
-  PRIMARY_NAV,
   SERVICE_ROUTES,
   isHomeShellPath,
   isPersistPath,
   normalizePath,
   sectionIdForPath,
 } from "@/lib/home-sections";
+import { DesktopNav, MobileNav } from "@/components/NavMenu";
 import { FIRST_ENTER_MS, clearFirstEnter } from "@/lib/first-enter";
 import { BOOK_A_CALL_URL, CONTACT_EMAIL, SITE_NAME, SOCIAL_PROFILES } from "@/lib/site";
 import { Mail } from "lucide-react";
@@ -246,13 +246,7 @@ export default function SiteChrome() {
       <nav className="aot-site-nav" aria-label="Primary">
         <div className="nav-container">
           <BrandLockup className="logo" priority />
-          <ul className="nav-links">
-            {PRIMARY_NAV.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href}>{item.label}</Link>
-              </li>
-            ))}
-          </ul>
+          <DesktopNav />
           <div className="nav-social" aria-label="Social links">
             {NAV_SOCIALS.map(({ href, label, Icon, external }) => (
               <a
@@ -293,15 +287,7 @@ export default function SiteChrome() {
             Book a call
           </a>
         </div>
-        <nav className="mobile-menu-nav">
-          <ul>
-            {PRIMARY_NAV.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href}>{item.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <MobileNav />
         <div className="mobile-menu-social" aria-label="Social links">
           {NAV_SOCIALS.map(({ href, label, Icon, external }) => (
             <a

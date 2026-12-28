@@ -26,12 +26,16 @@ const ICONS: Record<ServiceIconName, LucideIcon> = {
   sparkles: Sparkles,
 };
 
+/** Services with a card on the homepage. The others keep their own page and footer link. */
+const HOME_SERVICE_SLUGS = new Set(["ai-development", "web-development", "animation", "branding"]);
+const HOME_SERVICES = SERVICES.filter((service) => HOME_SERVICE_SLUGS.has(service.slug));
+
 const BLOG_ACCENTS = ["violet", "green", "blue"] as const;
 
 export default function HomeServices() {
   const path = usePathname();
   const atServices = path === "/services";
-  const articles: ServiceArticle[] = SERVICES.map((service, index) => ({
+  const articles: ServiceArticle[] = HOME_SERVICES.map((service, index) => ({
     category: service.eyebrow,
     readTime: service.listingMeta,
     title: service.listingTitle,
@@ -53,7 +57,7 @@ export default function HomeServices() {
     heading: "Built around\nyour business",
     headingId: "services-heading",
     description:
-      "Explore all six capabilities: AI, web development, 3D product animation, branding, UX/UI, and mobile apps.",
+      "Explore our core services: AI, web development, 3D product animation, and branding.",
     aside: "Strategy, design, engineering, and animation from one connected team.",
     viewAllLabel: "All services",
     viewAllHref: "/services",

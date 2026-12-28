@@ -19,7 +19,7 @@ function desktopList() {
 function navAnchors(root: ParentNode | Document = document) {
   return [
     ...root.querySelectorAll<HTMLAnchorElement>(
-      "nav .nav-container > .nav-links > li > a, .mobile-menu-nav a",
+      "nav .nav-container > .nav-links > li > a, nav .aot-mega a:not([target]), .mobile-menu-nav a",
     ),
   ];
 }
@@ -65,23 +65,35 @@ function scoreLink(anchor: HTMLAnchorElement, path: string) {
 }
 
 type SectionMark = { id: string; top: number; anchor: HTMLAnchorElement };
+type SectionTarget = { id: string; section: HTMLElement; anchor: HTMLAnchorElement };
 
-function collectSectionMarks(anchors: HTMLAnchorElement[]): SectionMark[] {
-  const marks: SectionMark[] = [];
+/** The home sections the nav links point at, found once per refresh. */
+function collectSectionTargets(anchors: HTMLAnchorElement[]): SectionTarget[] {
+  const targets: SectionTarget[] = [];
   const seen = new Set<string>();
   for (const anchor of anchors) {
     const id = sectionId(anchor);
     if (!id || seen.has(id)) continue;
     seen.add(id);
     const section = document.getElementById(id);
-    if (!section) continue;
-    marks.push({
+    if (section) targets.push({ id, section, anchor });
+  }
+  return targets;
+}
+
+/**
+ * Where each section starts right now. Read on every scroll frame: content
+ * that loads late (images, embeds) pushes sections down, and positions saved
+ * earlier would light the wrong tab.
+ */
+function measureSections(targets: SectionTarget[]): SectionMark[] {
+  return targets
+    .filter((target) => target.section.isConnected)
+    .map(({ id, section, anchor }) => ({
       id,
       top: section.getBoundingClientRect().top + window.scrollY,
       anchor,
-    });
-  }
-  return marks;
+    }));
 }
 
 function activeFromScroll(marks: SectionMark[]) {
@@ -115,20 +127,46 @@ function activeLink(anchors: HTMLAnchorElement[], path: string, marks: SectionMa
   return winner;
 }
 
+/**
+ * Slides the shared highlight onto `target`. The edge in the direction of
+ * travel moves first and the other follows, so the pill stretches across the
+ * gap and settles like a drop of liquid instead of jumping.
+ */
 function movePill(list: HTMLElement, pill: HTMLElement, target: HTMLElement | null) {
-  if (!target || list.offsetParent === null || list.clientWidth === 0) {
+  const hide = () => {
     pill.style.opacity = "0";
-    return;
-  }
+    delete pill.dataset.left;
+  };
+  if (!target || list.offsetParent === null || list.clientWidth === 0) return hide();
   const listRect = list.getBoundingClientRect();
   const rect = target.getBoundingClientRect();
-  if (rect.width < 4) {
-    pill.style.opacity = "0";
-    return;
+  if (rect.width < 4) return hide();
+
+  const left = rect.left - listRect.left - list.clientLeft + list.scrollLeft;
+  const right = list.clientWidth - left - rect.width;
+  const top = rect.top - listRect.top - list.clientTop;
+  const previous = pill.dataset.left === undefined ? null : Number(pill.dataset.left);
+
+  const place = () => {
+    pill.style.left = `${left}px`;
+    pill.style.right = `${right}px`;
+    pill.style.top = `${top}px`;
+    pill.style.height = `${rect.height}px`;
+    pill.style.borderRadius = getComputedStyle(target).borderRadius;
+  };
+
+  if (previous === null) {
+    // Appearing: place it without sliding in from the edge, then fade in.
+    pill.style.transition = "none";
+    place();
+    void pill.offsetWidth;
+    pill.style.transition = "";
+  } else {
+    if (Math.abs(left - previous) > 0.5) pill.dataset.dir = left > previous ? "right" : "left";
+    place();
   }
+  pill.dataset.left = String(left);
   pill.style.opacity = "1";
-  pill.style.width = `${rect.width}px`;
-  pill.style.transform = `translateX(${rect.left - listRect.left + list.scrollLeft}px)`;
 }
 
 function ensureMobileShell(list: HTMLElement) {
@@ -204,10 +242,9 @@ export default function ContinuousNav() {
     let list: HTMLElement | null = null;
     let pill: HTMLElement | null = null;
     let anchors: HTMLAnchorElement[] = [];
-    let marks: SectionMark[] = [];
+    let targets: SectionTarget[] = [];
     let locked: HTMLAnchorElement | null = null;
     let scrollRaf = 0;
-    let lastDocHeight = 0;
     let observer: ResizeObserver | null = null;
     const listeners: Array<() => void> = [];
 
@@ -224,20 +261,29 @@ export default function ContinuousNav() {
         if (on) anchor.setAttribute("aria-current", "page");
         else anchor.removeAttribute("aria-current");
       }
+      // A dropdown trigger lights up when the page you're on lives inside it.
+      let activeTrigger: HTMLElement | null = null;
+      for (const trigger of document.querySelectorAll<HTMLElement>("[data-nav-trigger]")) {
+        const group = trigger.dataset.navTrigger;
+        const on = anchors.some(
+          (anchor) => anchor.classList.contains("is-tab-active") && anchor.closest(`[data-nav-group="${group}"]`),
+        );
+        trigger.classList.toggle("is-tab-active", on);
+        if (on && list.contains(trigger)) activeTrigger = trigger;
+      }
       const desktopTarget =
         winner && list.contains(winner)
           ? winner
           : (anchors.find((anchor) => list && list.contains(anchor) && anchor.classList.contains("is-tab-active")) ??
-            null);
+            activeTrigger);
       movePill(list, pill, desktopTarget);
     };
 
     const refresh = () => {
       if (!list) return;
       anchors = navAnchors();
-      marks = collectSectionMarks(anchors);
-      lastDocHeight = document.documentElement.scrollHeight;
-      locked = activeLink(anchors, pathNow(), marks);
+      targets = collectSectionTargets(anchors);
+      locked = activeLink(anchors, pathNow(), measureSections(targets));
       paint();
     };
 
@@ -247,12 +293,9 @@ export default function ContinuousNav() {
         scrollRaf = 0;
         if (!isHomeShellPath(pathNow())) return;
         if (!list) return;
-        const height = document.documentElement.scrollHeight;
-        if (height !== lastDocHeight) {
-          lastDocHeight = height;
-          marks = collectSectionMarks(anchors);
-        }
-        locked = activeLink(anchors, pathNow(), marks);
+        const next = activeLink(anchors, pathNow(), measureSections(targets));
+        if (next === locked) return;
+        locked = next;
         paint();
       });
     };
@@ -260,7 +303,7 @@ export default function ContinuousNav() {
     const onNavClick = (event: Event) => {
       const anchor = (event.target as HTMLElement | null)?.closest("a") as HTMLAnchorElement | null;
       if (!anchor || !list) return;
-      const inDesktop = list.contains(anchor);
+      const inDesktop = list.contains(anchor) || Boolean(anchor.closest(".aot-mega"));
       const inMobileNav = Boolean(anchor.closest(".mobile-menu-nav"));
       const inMobileChrome = Boolean(anchor.closest(".mobile-menu-cta, .mobile-menu-logo"));
       if (!inDesktop && !inMobileNav && !inMobileChrome) return;

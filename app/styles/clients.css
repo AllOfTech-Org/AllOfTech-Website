@@ -1,0 +1,212 @@
+/* Home: the row of client logos under the hero.
+   Six white marks in hairline cells. A slow light passes along the row,
+   brightening one logo at a time; hovering a logo spotlights it. */
+
+.aot-clients {
+  position: relative;
+  padding: clamp(1.6rem, 3vw, 2.3rem) 1.25rem clamp(1.7rem, 3.2vw, 2.5rem);
+  border-block: 1px solid rgba(229, 231, 235, 0.08);
+  background:
+    radial-gradient(55% 140% at 50% 0%, rgba(0, 255, 255, 0.055), transparent 70%),
+    #0c1220;
+  overflow: hidden;
+}
+
+.aot-clients__inner {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.aot-clients__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  max-width: none;
+  margin: 0 0 clamp(1rem, 2vw, 1.5rem);
+  color: #8f96a8;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.aot-clients__title::before,
+.aot-clients__title::after {
+  content: "";
+  flex: 0 1 4.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.55));
+}
+
+.aot-clients__title::after {
+  background: linear-gradient(270deg, transparent, rgba(0, 255, 255, 0.55));
+}
+
+.aot-clients__row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aot-clients__item {
+  --logo-scale: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(78px, 7vw, 96px);
+  padding-inline: clamp(0.75rem, 1.6vw, 1.5rem);
+}
+
+/* Hairline between cells, fading out at both ends. */
+.aot-clients__item + .aot-clients__item::before {
+  content: "";
+  position: absolute;
+  top: 16%;
+  bottom: 16%;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+}
+
+/* A short cyan line under the logo that is lit. */
+.aot-clients__item::after {
+  content: "";
+  position: absolute;
+  right: 30%;
+  bottom: 0;
+  left: 30%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary-cyan), transparent);
+  opacity: 0;
+  transform: scaleX(0.3);
+  transition:
+    opacity 0.35s ease,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.aot-clients__item img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: calc(var(--logo-h, 36px) * var(--logo-scale));
+  object-fit: contain;
+  opacity: 0.5;
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.35s ease;
+}
+
+/* The passing light: each logo brightens in turn, then the row rests. */
+@media (prefers-reduced-motion: no-preference) {
+  .aot-clients__item img,
+  .aot-clients__item::after {
+    animation: 9s ease-in-out calc(1.2s + var(--i, 0) * 0.32s) infinite both;
+  }
+
+  .aot-clients__item img {
+    animation-name: aotClientGlow;
+  }
+
+  .aot-clients__item::after {
+    animation-name: aotClientLine;
+  }
+
+  .aot-clients.is-aot-paused .aot-clients__item img,
+  .aot-clients.is-aot-paused .aot-clients__item::after {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes aotClientGlow {
+  0%,
+  13%,
+  100% {
+    opacity: 0.5;
+    filter: none;
+  }
+
+  6% {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.4));
+  }
+}
+
+@keyframes aotClientLine {
+  0%,
+  13%,
+  100% {
+    opacity: 0;
+    transform: scaleX(0.3);
+  }
+
+  6% {
+    opacity: 0.9;
+    transform: none;
+  }
+}
+
+/* Mouse: the hovered logo takes the light, the rest step back. */
+@media (hover: hover) and (pointer: fine) {
+  .aot-clients__row:hover .aot-clients__item img,
+  .aot-clients__row:hover .aot-clients__item::after {
+    animation: none;
+  }
+
+  .aot-clients__row:hover .aot-clients__item img {
+    opacity: 0.28;
+  }
+
+  .aot-clients__row .aot-clients__item:hover img {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px rgba(0, 255, 255, 0.45));
+    transform: translateY(-2px);
+  }
+
+  .aot-clients__row .aot-clients__item:hover::after {
+    opacity: 0.9;
+    transform: none;
+  }
+}
+
+/* Tablets: slightly smaller marks so six still fit. */
+@media (max-width: 1024px) {
+  .aot-clients__item {
+    --logo-scale: 0.85;
+  }
+}
+
+/* Phones: two rows of three, divided by the same hairlines. */
+@media (max-width: 720px) {
+  .aot-clients {
+    padding-inline: 0.75rem;
+  }
+
+  .aot-clients__row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .aot-clients__item {
+    --logo-scale: 0.78;
+    height: 76px;
+  }
+
+  .aot-clients__item:nth-child(3n + 1)::before {
+    display: none;
+  }
+
+  .aot-clients__item:nth-child(n + 4) {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+}
+
+@media (max-width: 380px) {
+  .aot-clients__item {
+    --logo-scale: 0.68;
+  }
+}
