@@ -137,11 +137,9 @@ nav.aot-site-nav .aot-nav-trigger:focus-visible {
   border: 1px solid rgba(0, 255, 255, 0.16);
   border-radius: 1.35rem;
   background:
-    radial-gradient(34rem 18rem at 100% 0%, rgba(124, 58, 237, 0.16), transparent 70%),
     rgba(12, 7, 24, 0.97);
   box-shadow:
     0 34px 90px rgba(0, 0, 0, 0.6),
-    0 0 70px -26px rgba(0, 255, 255, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
@@ -164,7 +162,7 @@ nav.aot-site-nav .aot-nav-trigger:focus-visible {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: radial-gradient(18rem circle at var(--mx, 50%) var(--my, -20%), rgba(0, 255, 255, 0.09), transparent 65%);
+  background: none;
   pointer-events: none;
 }
 
@@ -518,7 +516,7 @@ nav.aot-site-nav .aot-nav-trigger:focus-visible {
   overflow: hidden;
   border: 1px solid rgba(0, 255, 255, 0.18);
   border-radius: 1.05rem;
-  background: radial-gradient(14rem 12rem at 70% 20%, rgba(0, 255, 255, 0.16), transparent 70%), #0a0916;
+  background: #0a0916;
   color: #f4f6fb;
 }
 
@@ -571,7 +569,7 @@ nav.aot-site-nav .aot-nav-trigger:focus-visible {
 }
 
 .aot-mega__promo:hover .aot-mega__promo-cta {
-  box-shadow: 0 0 24px rgba(0, 255, 255, 0.4);
+  box-shadow: none;
 }
 
 .aot-mega__promo:hover .aot-mega__promo-cta svg {

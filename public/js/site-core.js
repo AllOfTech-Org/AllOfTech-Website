@@ -758,6 +758,24 @@
             }
             const stacked = window.matchMedia('(max-width: 1199px)');
 
+            // Stacked under each other, the problems open and close like a list.
+            // Side by side on a desktop, one answer always stays open.
+            function markExpanded() {
+                tabs.forEach((tab) => {
+                    if (stacked.matches) tab.setAttribute('aria-expanded', tab.getAttribute('aria-selected'));
+                    else tab.removeAttribute('aria-expanded');
+                });
+            }
+
+            function closeAll() {
+                tabs.forEach((tab) => {
+                    tab.setAttribute('aria-selected', 'false');
+                    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+                    if (panel) panel.hidden = true;
+                });
+                markExpanded();
+            }
+
             function select(tab, focus) {
                 tabs.forEach((other) => {
                     const on = other === tab;
@@ -766,6 +784,7 @@
                     const panel = document.getElementById(other.getAttribute('aria-controls'));
                     if (panel) panel.hidden = !on;
                 });
+                markExpanded();
                 if (focus) tab.focus();
                 // When answers open under their problem, the page above can shrink;
                 // keep the tapped problem on screen.
@@ -776,7 +795,10 @@
             }
 
             tabs.forEach((tab, index) => {
-                tab.addEventListener('click', () => select(tab, false));
+                tab.addEventListener('click', () => {
+                    if (stacked.matches && tab.getAttribute('aria-selected') === 'true') closeAll();
+                    else select(tab, false);
+                });
                 tab.addEventListener('keydown', (e) => {
                     let next = null;
                     if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = tabs[(index + 1) % tabs.length];
@@ -787,6 +809,13 @@
                     e.preventDefault();
                     select(next, true);
                 });
+            });
+
+            // Small screens start with every problem closed, so the list is short.
+            if (stacked.matches) closeAll();
+            stacked.addEventListener('change', () => {
+                if (!stacked.matches && !tabs.some((tab) => tab.getAttribute('aria-selected') === 'true')) select(tabs[0], false);
+                markExpanded();
             });
         });
     }
@@ -1143,6 +1172,7 @@
         function visibleCountForWidth(width) {
             if (width < 700) return 1;
             if (width < 1100) return 2;
+            if (width < 1280) return 3;
             return 4;
         }
 

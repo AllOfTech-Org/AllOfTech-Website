@@ -74,6 +74,8 @@ export type ServicePageContent = ServiceContent & {
   heroImage?: string;
   heroImageAlt?: string;
   cardSummary: string;
+  /** Shorter wording for the homepage card on phones. */
+  cardSummaryPhone?: string;
   accent: ServiceAccent;
   icon: ServiceIconName;
   eyebrow: string;
@@ -155,6 +157,7 @@ export const SERVICES: ServicePageContent[] = [
     heroImageAlt: "AllOfTech AI banner: a mechanical eye with AI in the iris",
     cardSummary:
       "Give customers accurate answers before they leave and automate routine questions—then hand complex conversations to a person with context.",
+    cardSummaryPhone: "Answers customers day and night.",
     accent: "cyan",
     icon: "brain",
     eyebrow: "AI chatbot",
@@ -277,6 +280,7 @@ export const SERVICES: ServicePageContent[] = [
       "AllOfTech web development banner: laptop and phone showing a conversion-focused site",
     cardSummary:
       "Build a website or web application around the way your business sells, serves customers, and manages day-to-day work.",
+    cardSummaryPhone: "Websites built around your sales.",
     accent: "purple",
     icon: "globe",
     eyebrow: "Web agency",
@@ -381,6 +385,7 @@ export const SERVICES: ServicePageContent[] = [
     heroImageAlt: "AllOfTech animation banner: DualSense-style controllers, product animation",
     cardSummary:
       "Show materials, movement, scale, assembly, features, and use with polished 3D visuals that make complex products easy to understand.",
+    cardSummaryPhone: "3D visuals that explain your product.",
     accent: "pink",
     icon: "clapperboard",
     eyebrow: "3D product animation studio",
@@ -511,6 +516,7 @@ export const SERVICES: ServicePageContent[] = [
     heroImageAlt: "AllOfTech branding banner: a blue figure standing out from the crowd",
     cardSummary:
       "Make your business unforgettable with professional logos, consistent branding, and eye-catching marketing materials. Stand out from competitors and build a memorable brand.",
+    cardSummaryPhone: "A brand people remember.",
     accent: "cyan",
     icon: "palette",
     eyebrow: "Brand agency",

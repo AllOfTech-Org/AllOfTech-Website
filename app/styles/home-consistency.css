@@ -481,6 +481,11 @@ html .aot-home main > section.pain-points.section-major:not(.hero):not(.hero-tic
     display: contents;
   }
 
+  /* Keep every answer closed while the script is still loading. */
+  .aot-home .aot-picker:not([data-aot-bound]) .aot-picker__panel {
+    display: none;
+  }
+
   .aot-home .aot-picker__tab { flex: 0 0 auto; padding: 1rem 1.05rem; }
   .aot-home .aot-picker__tab:nth-child(1) { order: 1; }
   .aot-home .aot-picker__tab:nth-child(2) { order: 3; }

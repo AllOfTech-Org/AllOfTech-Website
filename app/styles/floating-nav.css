@@ -169,7 +169,7 @@ nav:has(> .nav-container) .logo .logo-wordmark,
   object-fit: contain;
   object-position: center;
   mix-blend-mode: lighten;
-  filter: drop-shadow(0 0 6px rgba(0, 255, 255, 0.12));
+  filter: none;
 }
 
 nav.aot-site-nav .nav-links,
@@ -254,7 +254,7 @@ nav:has(> .nav-container) .continuous-tabs-pill {
   border: 0;
   border-radius: var(--aot-nav-item-radius);
   background: var(--aot-nav-cta);
-  box-shadow: 0 0 18px rgba(0, 255, 255, 0.22);
+  box-shadow: none;
   transform: none;
 }
 
@@ -262,7 +262,7 @@ nav:has(> .nav-container) .continuous-tabs-pill {
   nav.aot-site-nav .nav-links:has(.is-tab-active:hover) .continuous-tabs-pill,
   nav:has(> .nav-container) .nav-links:has(.is-tab-active:hover) .continuous-tabs-pill {
     background: var(--aot-nav-cta-hover);
-    box-shadow: 0 0 26px rgba(0, 255, 255, 0.35);
+    box-shadow: none;
   }
 }
 
@@ -332,7 +332,7 @@ nav:has(> .nav-container) .nav-bottom .cyber-button {
   line-height: 1;
   text-transform: none;
   text-decoration: none;
-  box-shadow: 0 0 18px rgba(0, 255, 255, 0.22);
+  box-shadow: none;
 }
 
 nav.aot-site-nav .nav-bottom .cyber-button:hover,
@@ -340,7 +340,7 @@ nav:has(> .nav-container) .nav-bottom .cyber-button:hover {
   background: var(--aot-nav-cta-hover);
   color: var(--darker-bg);
   transform: none;
-  box-shadow: 0 0 26px rgba(0, 255, 255, 0.35);
+  box-shadow: none;
 }
 
 nav.aot-site-nav .mobile-menu-button,

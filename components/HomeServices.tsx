@@ -40,6 +40,7 @@ export default function HomeServices() {
     readTime: service.listingMeta,
     title: service.listingTitle,
     excerpt: service.cardSummary,
+    excerptPhone: service.cardSummaryPhone,
     href: service.route,
     accent: BLOG_ACCENTS[index % BLOG_ACCENTS.length],
     imageSrc: service.listingImage,

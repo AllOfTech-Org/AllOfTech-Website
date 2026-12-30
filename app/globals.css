@@ -25,6 +25,8 @@
 @import "./styles/clients.css";
 @import "./styles/terms.css";
 @import "./styles/resources-hub.css";
+@import "./styles/standard-cards.css";
+@import "./styles/small-screens.css";
 
 #sitePreloader,
 .site-preloader {

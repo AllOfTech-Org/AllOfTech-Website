@@ -22,6 +22,7 @@ export interface ServiceArticle {
   readTime: string;
   title: string;
   excerpt?: string;
+  excerptPhone?: string;
   href?: string;
   accent: CardAccent;
   imageSrc?: string;
@@ -235,7 +236,7 @@ export function ServiceArticleCard({
 
   const card = (
     <Card className="group border-border bg-card flex h-full flex-col overflow-hidden rounded-2xl pt-0 pb-4 shadow-sm transition-all hover:shadow-md">
-      <div className="relative h-60 overflow-hidden sm:h-64 dark:mask-b-from-50%">
+      <div className="relative h-60 overflow-hidden sm:h-64">
         {article.imageSrc ? (
           article.imageSrc.startsWith("/") ? (
             <Image
@@ -293,7 +294,14 @@ export function ServiceArticleCard({
 
         {article.excerpt ? (
           <p className="text-muted-foreground mb-4 text-sm leading-relaxed">
-            {article.excerpt}
+            {article.excerptPhone ? (
+              <>
+                <span className="aot-card-text-wide">{article.excerpt}</span>
+                <span className="aot-card-text-phone">{article.excerptPhone}</span>
+              </>
+            ) : (
+              article.excerpt
+            )}
           </p>
         ) : null}
 

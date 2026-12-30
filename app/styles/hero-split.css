@@ -74,7 +74,7 @@
     margin-left: 0;
     word-break: normal;
     animation: none;
-    filter: drop-shadow(0 0 22px rgba(255, 0, 255, 0.35));
+    filter: none;
 }
 
 /* The wordmark hover treatment belonged to the old ALLOF|TECH lockup. */
@@ -220,9 +220,7 @@
     inset: -4%;
     border-radius: 50%;
     background:
-        radial-gradient(circle at 38% 34%, rgba(0, 255, 255, 0.16), transparent 52%),
-        radial-gradient(circle at 66% 70%, rgba(255, 0, 255, 0.13), transparent 54%),
-        radial-gradient(circle at 50% 50%, rgba(124, 58, 237, 0.12), transparent 62%);
+        none;
     filter: blur(30px);
     transform: translateZ(-150px);
     animation: heroHaloBreathe calc(7s * var(--hero-3d-time, 1)) ease-in-out infinite;
@@ -235,8 +233,7 @@
     border-radius: 50%;
     border: 1px solid rgba(0, 255, 255, 0.42);
     box-shadow:
-        0 0 22px rgba(0, 255, 255, 0.18),
-        inset 0 0 12px rgba(0, 255, 255, 0.16);
+        none;
 }
 
 .hero-core__ring--a {
@@ -252,8 +249,7 @@
     inset: 11%;
     border-color: rgba(255, 0, 255, 0.4);
     box-shadow:
-        0 0 22px rgba(255, 0, 255, 0.18),
-        inset 0 0 12px rgba(255, 0, 255, 0.16);
+        none;
     animation: heroRingSpinB calc(34s * var(--hero-3d-time, 1)) linear infinite;
     animation-delay: calc(-11s * var(--hero-3d-time, 1));
 }
@@ -264,8 +260,7 @@
     inset: 20%;
     border-color: rgba(124, 58, 237, 0.48);
     box-shadow:
-        0 0 22px rgba(124, 58, 237, 0.2),
-        inset 0 0 12px rgba(124, 58, 237, 0.18);
+        none;
     animation: heroRingSpinC calc(20s * var(--hero-3d-time, 1)) linear infinite reverse;
     animation-delay: calc(-6s * var(--hero-3d-time, 1));
 }
@@ -276,8 +271,7 @@
     inset: 15.5%;
     border-color: rgba(34, 211, 238, 0.42);
     box-shadow:
-        0 0 18px rgba(34, 211, 238, 0.16),
-        inset 0 0 10px rgba(34, 211, 238, 0.12);
+        none;
     animation: heroRingSpinD calc(37s * var(--hero-3d-time, 1)) linear infinite reverse;
     animation-delay: calc(-19s * var(--hero-3d-time, 1));
 }
@@ -288,8 +282,7 @@
     inset: 26%;
     border-color: rgba(251, 191, 36, 0.42);
     box-shadow:
-        0 0 16px rgba(251, 191, 36, 0.14),
-        inset 0 0 10px rgba(251, 191, 36, 0.1);
+        none;
     animation: heroRingSpinE calc(17s * var(--hero-3d-time, 1)) linear infinite;
     animation-delay: calc(-3.5s * var(--hero-3d-time, 1));
 }
@@ -299,8 +292,7 @@
     width: 86%;
     height: 86%;
     filter:
-        drop-shadow(0 0 16px rgba(0, 255, 255, 0.45))
-        drop-shadow(0 0 34px rgba(124, 58, 237, 0.25));
+        none;
     transform: translateZ(20px);
 }
 
@@ -322,9 +314,7 @@
     );
     box-shadow:
         inset 0 -6px 16px rgba(6, 8, 18, 0.5),
-        inset 0 3px 8px rgba(255, 255, 255, 0.45),
-        0 0 34px rgba(0, 255, 255, 0.55),
-        0 0 70px rgba(255, 0, 255, 0.3);
+        inset 0 3px 8px rgba(255, 255, 255, 0.45);
     transform: translateZ(46px);
     animation: heroNucleusPulse calc(4.5s * var(--hero-3d-time, 1)) ease-in-out infinite;
 }
@@ -355,7 +345,7 @@
     height: calc(6px * var(--hero-3d-scale, 1));
     border-radius: 50%;
     background: var(--primary-cyan);
-    box-shadow: 0 0 12px var(--primary-cyan);
+    box-shadow: none;
     animation: heroSparkFloat calc(6s * var(--hero-3d-time, 1)) ease-in-out infinite;
 }
 
@@ -369,7 +359,7 @@
     top: 30%;
     right: 15%;
     background: var(--primary-pink);
-    box-shadow: 0 0 12px var(--primary-pink);
+    box-shadow: none;
     transform: translate3d(0, 0, 64px);
     animation-delay: calc(-1.6s * var(--hero-3d-time, 1));
 }
@@ -548,8 +538,7 @@
     border: 1px solid color-mix(in srgb, var(--sat-accent) 80%, white);
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.55),
-        inset 0 -8px 14px rgba(0, 0, 0, 0.4),
-        0 0 16px color-mix(in srgb, var(--sat-accent) 55%, transparent);
+        inset 0 -8px 14px rgba(0, 0, 0, 0.4);
 }
 
 .hero-sat__face--front::before {
@@ -643,8 +632,7 @@
             #1e1038 100%);
     box-shadow:
         inset -6px -8px 12px rgba(6, 8, 18, 0.55),
-        inset 3px 4px 8px rgba(255, 255, 255, 0.35),
-        0 0 16px rgba(124, 58, 237, 0.55);
+        inset 3px 4px 8px rgba(255, 255, 255, 0.35);
 }
 
 .hero-sat__meridian,
@@ -685,7 +673,7 @@
     inset: 22% 18% 22% 32%;
     clip-path: polygon(0 0, 0 100%, 100% 50%);
     background: linear-gradient(180deg, #ffffff, var(--primary-pink));
-    box-shadow: 0 0 8px var(--primary-pink);
+    box-shadow: none;
 }
 
 .hero-sat--mobile {

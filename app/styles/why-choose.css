@@ -6,8 +6,6 @@
     overflow: hidden;
     padding: var(--space-section-y) var(--space-container-x);
     background:
-        radial-gradient(ellipse 60% 75% at 88% 18%, rgba(0, 255, 255, 0.07), transparent 58%),
-        radial-gradient(ellipse 50% 70% at 8% 82%, rgba(124, 58, 237, 0.12), transparent 62%),
         rgba(0, 255, 255, 0.02);
 }
 

@@ -1,0 +1,67 @@
+/* Service cards: one plain, solid look. A clear surface and border, full
+   pictures, readable text, one accent colour, and a small lift on hover. */
+
+.aot-home .aot-home-services__blog .aot-service-grid [data-slot="card"],
+.aot-services .aot-services-card[data-slot="card"],
+.aot-services .aot-services-feature {
+  background: #17132a;
+  border: 1px solid rgba(229, 231, 235, 0.14);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+}
+
+.aot-home .aot-home-services__blog .aot-service-grid [data-slot="card"],
+.aot-services .aot-services-card[data-slot="card"] {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .aot-home .aot-home-services__blog .aot-service-grid a:hover [data-slot="card"],
+  .aot-services .aot-services-card-link:hover .aot-services-card[data-slot="card"],
+  .aot-services .aot-services-card[data-slot="card"]:hover {
+    transform: translateY(-4px);
+    border-color: rgba(229, 231, 235, 0.34);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+  }
+}
+
+/* A clean edge under each picture, with no coloured sweep over it. */
+.aot-home .aot-home-services__blog .aot-service-grid [data-slot="card"] > div:first-child {
+  border-bottom: 1px solid rgba(229, 231, 235, 0.12);
+}
+
+.aot-services .aot-services-card__frame::before {
+  display: none;
+}
+
+.aot-home .aot-home-services__blog .aot-service-grid [data-slot="card-content"] p {
+  color: #c6c8d6;
+}
+
+.aot-home .aot-home-services__blog .aot-service-grid [data-slot="card-content"] > div:first-child span.rounded-full {
+  background: var(--primary-cyan);
+}
+
+.aot-home .aot-home-services__blog .aot-service-grid [data-slot="card-content"] .mt-auto > span {
+  color: var(--primary-cyan);
+  font-weight: 600;
+}
+
+/* "What you get": each point gets a check mark, the usual way to list them. */
+.aot-services .aot-services-feature {
+  position: relative;
+  padding-left: 4.25rem;
+}
+
+.aot-services .aot-services-feature::before {
+  content: "";
+  position: absolute;
+  top: 1.15rem;
+  left: 1.15rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 1px solid rgba(0, 255, 255, 0.28);
+  border-radius: 0.6rem;
+  background: rgba(0, 255, 255, 0.08)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2367e8f9' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+    center / 1.15rem no-repeat;
+}

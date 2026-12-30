@@ -16,8 +16,7 @@
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(ellipse at 30% 40%, rgba(0, 255, 255, 0.06), transparent 58%),
-    radial-gradient(ellipse at 72% 48%, rgba(124, 58, 237, 0.08), transparent 55%);
+    none;
 }
 
 .aot-team p,

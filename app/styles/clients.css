@@ -7,7 +7,6 @@
   padding: clamp(1.6rem, 3vw, 2.3rem) 1.25rem clamp(1.7rem, 3.2vw, 2.5rem);
   border-block: 1px solid rgba(229, 231, 235, 0.08);
   background:
-    radial-gradient(55% 140% at 50% 0%, rgba(0, 255, 255, 0.055), transparent 70%),
     #0c1220;
   overflow: hidden;
 }
@@ -133,7 +132,7 @@
 
   6% {
     opacity: 1;
-    filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.4));
+    filter: none;
   }
 }
 
@@ -164,7 +163,7 @@
 
   .aot-clients__row .aot-clients__item:hover img {
     opacity: 1;
-    filter: drop-shadow(0 0 12px rgba(0, 255, 255, 0.45));
+    filter: none;
     transform: translateY(-2px);
   }
 

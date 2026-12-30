@@ -167,12 +167,7 @@ html.aot-motion .aot-spot {
     border-radius: inherit;
     pointer-events: none;
     opacity: 0;
-    background: radial-gradient(
-        circle at var(--aot-mx, 50%) var(--aot-my, 50%),
-        rgba(0, 255, 255, 0.16),
-        rgba(168, 85, 247, 0.08) 38%,
-        transparent 62%
-    );
+    background: none;
     transition: opacity 0.5s var(--aot-soft);
 }
 

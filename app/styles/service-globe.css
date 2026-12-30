@@ -43,7 +43,7 @@ service-globe[data-ready] .earth-poster { visibility: hidden; }
     border-radius: 50%;
 }
 .satellite svg { width: clamp(15px, 1.35vw, 22px); height: auto; overflow: visible; }
-.satellite:is(:hover,:focus-visible,[aria-pressed="true"]) svg { filter: drop-shadow(0 0 3px #83e6ff); }
+.satellite:is(:hover,:focus-visible,[aria-pressed="true"]) svg { filter: none; }
 .earth-stage .satellite[hidden] { display: none; }
 .earth-stage .satellite { transition: opacity 180ms ease; }
 service-globe[data-selected] .satellite:not([aria-pressed="true"]) { opacity: .48; }
@@ -77,7 +77,7 @@ service-globe[data-selected] .satellite:not([aria-pressed="true"]) { opacity: .4
     stroke-linecap: round;
     stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
-    filter: drop-shadow(0 0 4px rgba(58, 203, 230, .55));
+    filter: none;
 }
 .earth-hud__reticle,
 .earth-hud__reticle-core {
@@ -96,7 +96,7 @@ service-globe[data-selected] .satellite:not([aria-pressed="true"]) { opacity: .4
     border: 1px solid rgba(109, 205, 229, .46);
     border-radius: .85rem;
     background: linear-gradient(155deg, rgba(16, 36, 56, .97), rgba(11, 15, 34, .97));
-    box-shadow: 0 14px 35px rgba(0, 4, 19, .34), 0 0 20px rgba(34, 173, 213, .1), inset 0 1px rgba(183, 241, 255, .08);
+    box-shadow: 0 14px 35px rgba(0, 4, 19, .34), inset 0 1px rgba(183, 241, 255, .08);
     color: #e9f5fa;
     text-align: left;
     pointer-events: auto;

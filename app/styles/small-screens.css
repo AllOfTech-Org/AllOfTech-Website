@@ -1,0 +1,1086 @@
+/* Phones and tablets, for every page. Loaded last.
+
+   From 1024px up, only two things here apply: bigger tap areas and form text on
+   touch screens, and one cap for very large monitors. Everything else about the
+   desktop design lives in the other files.
+
+     phones        up to 639px   two cards per row, one set of text sizes
+     small phones  up to 349px   one card per row
+     tablets       640 to 1023px  own column counts, sizes that grow into desktop
+     landscape     short screens  shorter banners, chat and menu that fit */
+
+:root {
+  --m-h1: clamp(1.75rem, 1.5rem + 1.6vw, 2.125rem);     /* page titles        28-34px */
+  --m-h2: clamp(1.4375rem, 1.34rem + 0.55vw, 1.5625rem); /* section headings   23-25px */
+  --m-h3: 1.0625rem;                                     /* full-width cards      17px */
+  --m-h3-pair: 1rem;                                     /* two-per-row cards     16px */
+  --m-body: 1rem;                                        /* paragraphs            16px */
+  --m-copy: 0.9375rem;                                   /* words inside cards    15px */
+  --m-label: 0.8125rem;                                  /* small labels          13px */
+  --m-gap: 0.7rem;                                       /* between cards              */
+  --m-pad: 0.85rem;                                      /* inside a paired card       */
+  --m-stack: 2.5rem;                                     /* between blocks on a page   */
+}
+
+/* ===================================================== phones and tablets */
+
+@media (max-width: 1023.98px) {
+  :root {
+    --space-section-y: clamp(2.625rem, 1.5rem + 4.4vw, 3.75rem);
+  }
+
+  /* Button words were left-aligned whenever the button was wider than them. */
+  .btn-primary,
+  .btn-secondary {
+    text-align: center;
+  }
+
+  /* The reviews heading sat further left than every other heading. */
+  .aot-home .reviews-container {
+    padding-inline: var(--space-container-x);
+  }
+
+  .aot-home .reviews-marquee-hint {
+    padding-inline: 0;
+  }
+
+  /* ---- service pages */
+  .aot-services {
+    padding-top: 6.5rem;
+    padding-bottom: var(--space-section-y);
+  }
+
+  .aot-services__badge {
+    align-self: flex-start;
+  }
+
+  .aot-services__title .hero-flow {
+    margin-left: 0;
+  }
+
+  .aot-services-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* An odd last card fills its row instead of leaving a hole. */
+  .aot-services-features > :last-child:nth-child(odd),
+  .aot-services__grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* ---- free audit */
+  .aot-audit {
+    padding-top: 6.5rem;
+    padding-bottom: var(--space-section-y);
+  }
+
+  .aot-audit :is(.aot-audit__form-kicker, .aot-audit__done-kicker, .aot-audit__faq > .aot-audit__label) {
+    color: var(--aot-audit-cyan);
+    font-size: var(--m-label);
+    line-height: 1.4;
+  }
+}
+
+/* ============================================================ touch screens */
+
+/* Also covers tablets wide enough to get the desktop layout, such as an iPad
+   held sideways. A mouse-driven desktop never matches. */
+@media (max-width: 1023.98px), (pointer: coarse) {
+  /* 16px is the smallest size iPhones and iPads leave alone when a field is tapped. */
+  .aot-home .aot-contact :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"]),
+  .aot-audit :is([data-slot="input"], [data-slot="textarea"]),
+  .review-form :is(input, textarea, select) {
+    font-size: 1rem;
+  }
+
+  .chatbot-input {
+    font-size: 16px !important;
+  }
+
+  /* ---- tap targets */
+  .mobile-menu-close {
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.45rem;
+  }
+
+  .aot-footer__link,
+  .aot-footer__legal a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding-block: 0;
+  }
+
+  .aot-footer__list {
+    gap: 0;
+  }
+
+  .aot-footer__social {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .aot-footer__brand-link {
+    min-height: 2.5rem;
+  }
+
+  .aot-home .aot-team .aot-crew__link {
+    min-height: 2.75rem;
+  }
+
+  .aot-home .aot-team .aot-crew__links {
+    margin-top: 0.5rem;
+  }
+
+  .csx-crumbs a,
+  .csx-link {
+    padding-block: 0.6rem;
+  }
+
+  .csx-crumbs {
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .rh-page .rh-shelf__more {
+    min-height: 2.75rem;
+  }
+
+  .tc-index__summary {
+    min-height: 2.75rem;
+  }
+
+  .tc-index__link {
+    min-height: 2.6rem;
+  }
+}
+
+/* ================================================================ tablets */
+
+@media (min-width: 640.02px) and (max-width: 1023.98px) {
+  /* Headings grow steadily from the phone size at 640px to the desktop size at 1024px. */
+  .aot-home {
+    --text-heading: 3.9vw;
+  }
+
+  .aot-home #about .aot-about__title {
+    font-size: var(--text-heading);
+  }
+
+  .csx-hero h1 { font-size: calc(10.35vw - 2rem); }
+  .csx-title { font-size: calc(6.25vw - 0.95rem); }
+  .csx-cta h2 { font-size: calc(10.5vw - 2.6rem); }
+  .csx-intro h1 { font-size: calc(6vw - 0.27rem); }
+  .blog-post h1 { font-size: calc(1.56vw + 1.5rem); }
+
+  .aot-home .section-header,
+  .aot-home .aot-home-services__blog .container > .grid:first-child {
+    margin-bottom: 1.75rem;
+  }
+
+  .aot-home .aot-home-services__blog .container > .grid:first-child {
+    gap: 0;
+  }
+
+  .aot-home .aot-home-services__blog .aot-service-grid {
+    margin-top: 0;
+  }
+
+  .aot-services-cta .hero-buttons {
+    flex-direction: row;
+  }
+
+  .aot-services-cta .hero-buttons > a {
+    width: auto;
+  }
+
+  /* Card words: 15px, the same as on phones. */
+  .aot-home .aot-service-grid [data-slot="card-content"] p,
+  .rh-card__text,
+  .rh-card--mini .rh-card__text {
+    font-size: var(--m-copy);
+    line-height: 1.55;
+  }
+
+  /* Why choose us: three across, like the desktop. */
+  .aot-home #why-choose-us :is(.aot-why__benefits, .aot-why__steps) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .aot-home #why-choose-us .aot-why__card {
+    flex-direction: column;
+    gap: 0;
+    padding: 1.15rem;
+  }
+
+  .aot-home #why-choose-us .aot-why__icon-wrap {
+    margin-bottom: 1rem;
+  }
+
+  .aot-home #why-choose-us .aot-why__step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+
+  /* Name and email share a line. */
+  .aot-home .aot-contact #contact-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aot-home .aot-contact #contact-form > * {
+    grid-column: 1 / -1;
+  }
+
+  .aot-home .aot-contact #contact-form > div:nth-of-type(2) { grid-column: 1; }
+  .aot-home .aot-contact #contact-form > div:nth-of-type(3) { grid-column: 2; }
+
+  .aot-services__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aot-services-card__frame {
+    height: clamp(13rem, 30vw, 19.5rem);
+  }
+
+  .aot-services-hero,
+  .aot-services-hero__copy {
+    min-height: clamp(20rem, 50svh, 30rem);
+  }
+
+  /* Case studies */
+  .csx-project { padding-block: clamp(3.5rem, 7vw, 5.75rem); }
+  .csx-cta { min-height: min(60svh, 38rem); }
+
+  .csx-index {
+    display: grid;
+    overflow: visible;
+  }
+
+  .csx-index__card { aspect-ratio: 16 / 11; }
+  .csx-index__card span { padding: 1.6rem 0.7rem 0.6rem; }
+
+  .csx-scenes {
+    display: grid;
+    gap: 0.5rem;
+    overflow: visible;
+  }
+
+  .csx-scene { font-size: 0.8125rem; }
+  .csx-scene span { padding: 1.2rem 0.45rem 0.35rem; }
+
+  .csx--detail .csx-others .csx-index {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .csx-facts dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Blog and resources: the pictures stay beside the words. */
+  .rh-hero {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  }
+
+  .rh-hero__title { font-size: clamp(2.125rem, 4.9vw, 3.2rem); }
+
+  .rh-spot__link,
+  .rh-card--feature .rh-card__link {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+
+  .rh-spot__media,
+  .rh-card--feature .rh-card__media {
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+
+  #client-proof .rh-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #client-proof .rh-card__body {
+    padding: 1rem;
+  }
+
+  nav.aot-site-nav .nav-social a,
+  nav:has(> .nav-container) .nav-social a {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  /* The footer went back to one long column between 640 and 720px. */
+  .aot-footer__cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .aot-footer__intro,
+  .aot-footer__bar {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .aot-footer__meta {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+@media (min-width: 640.02px) and (max-width: 979.98px) {
+  /* Free audit: three across, number above the words. */
+  .aot-audit :is(.aot-audit__points, .aot-audit__steps, .aot-audit__faq-grid) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .aot-audit :is(.aot-audit__points, .aot-audit__steps) li {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.4rem;
+    padding: 1.05rem;
+  }
+}
+
+@media (min-width: 640.02px) and (max-width: 899.98px) {
+  .csx-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+
+  .csx-stats > div {
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+  }
+
+  .csx-stats p { grid-column: 1 / -1; }
+}
+
+/* The banner's two buttons sat one above the other at different widths. */
+@media (min-width: 481px) and (max-width: 768px) {
+  .hero--split .hero-buttons {
+    flex-flow: row wrap;
+    justify-content: flex-start;
+  }
+
+  .hero--split .hero-buttons > a {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: 20rem;
+  }
+}
+
+/* Packages: two by two until there is room for three and a strip. */
+@media (min-width: 640.02px) and (max-width: 1080px) {
+  .aot-home .pricing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aot-home #packages .pricing-card--strip {
+    grid-column: auto;
+  }
+
+  .aot-home #packages .plan-features,
+  .aot-home #packages .pricing-card--strip .plan-features {
+    display: block;
+  }
+
+  .aot-home #packages .plan-features li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .aot-home #packages .plan-features li:last-child {
+    border-bottom: 0;
+  }
+
+  .aot-home #packages .pricing-card > a,
+  .aot-home #packages .pricing-card--strip > a {
+    width: 100%;
+    max-width: none;
+    margin-top: auto;
+  }
+}
+
+/* ================================================================= phones */
+
+@media (max-width: 640px) {
+  /* ---- home: the section styles read these, so one block resets them all */
+  .aot-home {
+    --text-label: var(--m-label);
+    --text-small: var(--m-copy);
+    --text-body: var(--m-body);
+    --text-title: var(--m-h3);
+    --text-feature: 1.125rem;
+    --text-number: 1.75rem;
+    --text-heading: var(--m-h2);
+    --card-radius: 14px;
+  }
+
+  .aot-home .section-header { margin-bottom: 1.35rem; }
+
+  .aot-home :is(.pain-points__intro, .section-subtitle, .aot-about__intro, .aot-crew__intro, .faq-unique-subtitle, .aot-contact__copy, .aot-why__intro) {
+    line-height: 1.6;
+  }
+
+  .aot-home .pain-points__intro,
+  .aot-home .section-subtitle,
+  .aot-home #about .aot-about__intro,
+  .aot-home .aot-team .aot-crew__intro,
+  .aot-home #faq .faq-unique-subtitle {
+    margin-top: 0.7rem;
+  }
+
+  .aot-home .pain-points__intro { margin-bottom: 1.35rem; }
+
+  .aot-home :is(.aot-picker__actions, .aot-about__actions, .aot-why__actions, .aot-crew__foot) :is(.btn-primary, .btn-secondary) {
+    min-height: 3rem;
+  }
+
+  .aot-home #about .aot-about__media { margin-bottom: 1.25rem; }
+  .aot-home #about .aot-about__body { margin-top: 1.35rem; }
+  .aot-home #about .aot-about__row { gap: 0.85rem; padding: 0.85rem 0; }
+  .aot-home #about .aot-about__row-copy { line-height: 1.55; }
+  .aot-home #about .aot-about__note { margin-top: 1.1rem; padding: 0.8rem 0.9rem; }
+  .aot-home #about .aot-about__foot { margin-top: 1.25rem; }
+
+  /* ---- home: services, already two per row */
+  .aot-home .aot-home-services__blog .container > .grid:first-child { gap: 0; }
+  .aot-home .aot-home-services__blog .container > .grid:first-child p { margin-top: 0.7rem; line-height: 1.6; }
+  .aot-home .aot-home-services__blog .aot-service-grid { gap: var(--m-gap); margin-top: 1.35rem; }
+  .aot-home .aot-home-services__blog .aot-service-grid [data-slot="card-content"] { padding-inline: 0.75rem; }
+  .aot-home .aot-home-services__blog .aot-service-grid [data-slot="card-content"] > div .text-sm { font-size: 0.75rem; }
+
+  .aot-home .aot-home-services__blog .aot-service-grid [data-slot="card-content"] h3 {
+    margin-block: 0.4rem;
+    font-size: var(--m-h3-pair);
+    line-height: 1.3;
+  }
+
+  .aot-home .aot-home-services__blog .aot-service-grid [data-slot="card-content"] p {
+    font-size: var(--m-copy);
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+  }
+
+  .aot-home .aot-service-grid .mt-auto { font-size: var(--m-copy); }
+
+  /* Short cards: brief wording, a lower picture and no second label. */
+  .aot-home .aot-home-services__blog .aot-service-grid .aot-card-text-wide { display: none; }
+  .aot-home .aot-home-services__blog .aot-service-grid .aot-card-text-phone { display: inline; }
+  .aot-home .aot-home-services__blog .aot-service-grid [data-slot="card"] { gap: 0.6rem; padding-bottom: 0.75rem; }
+  .aot-home .aot-home-services__blog .aot-service-grid [data-slot="card"] > div:first-child { height: 6.5rem; }
+  .aot-home .aot-home-services__blog .aot-service-grid [data-slot="card"] > div:first-child > .absolute { display: none; }
+  .aot-home .aot-home-services__blog .aot-service-grid [data-slot="card-content"] > div:first-child { display: none; }
+  .aot-home .aot-home-services__blog .aot-service-grid [data-slot="card-content"] h3 { margin-top: 0; }
+  .aot-home .aot-home-services__blog .aot-service-grid [data-slot="card-content"] p { margin-bottom: 0.5rem; }
+
+  /* ---- home: why choose us. Two benefits side by side, the third across. */
+  .aot-home #why-choose-us .aot-why__head { gap: 0.7rem; margin-bottom: 1.5rem; }
+  .aot-home #why-choose-us .aot-why__label { margin-bottom: 0.7rem; }
+
+  .aot-home #why-choose-us .aot-why__benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--m-gap);
+    margin-bottom: 1.75rem;
+  }
+
+  .aot-home #why-choose-us .aot-why__card { padding: var(--m-pad); }
+  .aot-home #why-choose-us .aot-why__benefits > :last-child { grid-column: 1 / -1; }
+
+  .aot-home #why-choose-us .aot-why__icon-wrap {
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-bottom: 0.7rem;
+    border-radius: 10px;
+  }
+
+  .aot-home #why-choose-us .aot-why__icon { width: 1.15rem; height: 1.15rem; }
+  .aot-home #why-choose-us .aot-why__card-title { margin-bottom: 0.3rem; font-size: var(--m-h3-pair); }
+
+  .aot-home #why-choose-us :is(.aot-why__card-copy, .aot-why__proof, .aot-why__step-copy) {
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+
+  .aot-home #why-choose-us .aot-why__card-copy { margin-bottom: 0.75rem; }
+  .aot-home #why-choose-us .aot-why__proof { padding-top: 0.7rem; }
+  .aot-home #why-choose-us .aot-why__steps { gap: 0.9rem; }
+  .aot-home #why-choose-us .aot-why__step { grid-template-columns: 2.1rem minmax(0, 1fr); }
+  .aot-home #why-choose-us .aot-why__step-title { margin-bottom: 0.2rem; }
+  .aot-home #why-choose-us .aot-why__foot { gap: 0.9rem; margin-top: 1.5rem; padding-top: 1.35rem; }
+
+  /* ---- home: packages. A swipeable row; the next card always peeks in. */
+  .aot-home .pricing-grid {
+    grid-template-columns: none;
+    grid-auto-columns: min(83%, 21rem);
+    grid-auto-flow: column;
+    gap: 0.75rem;
+    width: auto;
+    margin-inline: calc(-1 * var(--space-container-x));
+    padding: 0.25rem var(--space-container-x);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--space-container-x);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .aot-home .pricing-grid::-webkit-scrollbar { display: none; }
+
+  .aot-home #packages .pricing-card,
+  .aot-home #packages .pricing-card--strip {
+    grid-column: auto;
+    padding: 1.15rem;
+    scroll-snap-align: start;
+  }
+
+  /* The peeking card has to be visible before it is swiped to. */
+  html.aot-motion .aot-home #packages .pricing-card[data-aot-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .aot-home #packages .plan-name { margin-bottom: 0.45rem; }
+
+  .aot-home #packages .packages-showcase-headline,
+  .aot-home #packages .pricing-card--strip .packages-showcase-headline {
+    margin-bottom: 0.75rem;
+  }
+
+  .aot-home #packages .package-outcome-title { margin-bottom: 0.35rem; line-height: 1.25; }
+  .aot-home #packages .package-outcome-subtitle { line-height: 1.5; }
+
+  .aot-home #packages .plan-features,
+  .aot-home #packages .pricing-card--strip .plan-features {
+    margin-bottom: 1.1rem;
+  }
+
+  .aot-home #packages .plan-features li {
+    padding: 0.5rem 0 0.5rem 1.1rem;
+    line-height: 1.45;
+  }
+
+  .aot-home #packages .plan-features li::before { top: 1.05rem; }
+
+  /* ---- home: reviews */
+  .aot-home .reviews-head-extra { margin-top: 0.9rem; }
+  .aot-home .reviews-marquee { margin-top: 0; }
+  .aot-home .reviews-marquee-viewport { padding-block: 0.25rem; }
+  .aot-home .reviews-marquee .review-card { gap: 0.6rem; padding: 1.05rem; }
+  .aot-home .review-stars { margin-top: 0.3rem; }
+  .aot-home .review-quote-mark { height: 0.9rem; font-size: 1.75rem; }
+  .aot-home .review-text { line-height: 1.6; }
+  .aot-home .reviews-marquee-hint { margin-top: 0.75rem; padding-inline: 0; }
+  .aot-home .review-form-wrapper { margin-top: 1rem; }
+
+  /* ---- home: team */
+  .aot-home .aot-team .aot-crew__head { margin-bottom: 1.35rem; }
+  .aot-home .aot-team .aot-crew__leads { gap: var(--m-gap); }
+  .aot-home .aot-team .aot-crew__focus { line-height: 1.5; }
+  .aot-home .aot-team .aot-crew__team { margin-top: 1.75rem; }
+  .aot-home .aot-team .aot-crew__foot { margin-top: 1.5rem; padding-top: 1.35rem; }
+
+  /* ---- home: questions */
+  .aot-home #faq .faq-unique-layout { gap: 1.35rem; }
+  .aot-home #faq .faq-unique-ask { margin-top: 0.7rem; }
+  .aot-home #faq .faq-accordion { gap: 0.55rem; }
+  .aot-home #faq .faq-question { padding: 0.85rem 1rem; line-height: 1.4; }
+  .aot-home #faq .faq-answer { padding: 0.75rem 1rem 1rem; }
+  .aot-home #faq .faq-answer :is(p, li) { line-height: 1.6; }
+
+  /* ---- home: contact */
+  .aot-home .aot-contact .aot-contact__layout { gap: 1.5rem; }
+  .aot-home .aot-contact .aot-contact__layout > :first-child { gap: 0.9rem; }
+  .aot-home .aot-contact .aot-contact__badge { margin-bottom: -0.4rem; }
+  .aot-home .aot-contact .aot-contact__rule { display: none; }
+  .aot-home .aot-contact .aot-contact__chips { gap: 0.55rem; }
+  .aot-home .aot-contact .aot-contact__chip-value { font-size: var(--m-copy); }
+  .aot-home .aot-contact .aot-contact__card { padding-block: 0; border-radius: 1.15rem; }
+  .aot-home .aot-contact .aot-contact__card [data-slot="card-content"] { padding: 1.05rem; }
+  .aot-home .aot-contact #contact-form { gap: 0.9rem; }
+
+  /* ---- service pages */
+  .aot-services { padding-top: 5.9rem; }
+
+  .aot-services-hero {
+    margin-bottom: 2rem;
+    border-radius: 1.1rem;
+  }
+
+  .aot-services-hero,
+  .aot-services-hero__copy {
+    min-height: clamp(18.5rem, 46svh, 23rem);
+  }
+
+  .aot-services-hero__copy { padding: 1.15rem; }
+  .aot-services__badge { margin-bottom: 0.8rem; padding: 0.4rem 0.8rem; }
+  .aot-services__title { margin-bottom: 0; font-size: var(--m-h1); line-height: 1.12; }
+  .aot-services-hero__get { margin-top: 0.6rem; font-size: var(--m-body); line-height: 1.5; }
+
+  .aot-services-section { margin-block: var(--m-stack); }
+  .aot-services-section__label { margin-bottom: 0.5rem; font-size: var(--m-label); }
+  .aot-services-section h2 { margin-bottom: 0.6rem; font-size: var(--m-h2); }
+  .aot-services-section > p:not(.aot-services-section__label) { font-size: var(--m-body); line-height: 1.6; }
+
+  .aot-services-features { gap: var(--m-gap); margin-top: 1.1rem; }
+  .aot-services-feature { padding: var(--m-pad); border-radius: 0.9rem; }
+  .aot-services .aot-services-feature { padding: 3.1rem var(--m-pad) var(--m-pad); }
+  .aot-services .aot-services-feature::before { top: var(--m-pad); left: var(--m-pad); width: 1.7rem; height: 1.7rem; border-radius: 0.5rem; background-size: 0.95rem; }
+  .aot-services-feature h3 { margin-bottom: 0.4rem; font-size: var(--m-h3-pair); line-height: 1.3; }
+
+  .aot-services-feature :is(p, li) {
+    font-size: var(--m-copy);
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+
+  .aot-services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--m-gap); }
+  .aot-services__grid--related { margin-top: 0.9rem; }
+  .aot-services-card[data-slot="card"] { gap: 0.7rem; padding-bottom: 0.8rem; border-radius: 0.9rem; }
+  .aot-services-card__frame { height: auto; aspect-ratio: 4 / 3; }
+  .aot-services__grid > :only-child .aot-services-card__frame,
+  .aot-services__grid > :last-child:nth-child(odd) .aot-services-card__frame { aspect-ratio: 16 / 9; }
+  .aot-services-card__orb { top: 0.5rem; right: 0.5rem; width: 2rem; height: 2rem; }
+  .aot-services-card__orb svg { width: 1rem; height: 1rem; }
+  .aot-services-card__soon { padding: 0.6rem; font-size: 0.75rem; }
+  .aot-services-card__soon span { padding: 0.3rem 0.6rem; }
+  .aot-services-card [data-slot="card-content"] { padding-inline: 0.75rem; }
+  .aot-services-card [data-slot="card-content"] > div:first-child { flex-wrap: wrap; row-gap: 0.1rem; }
+  .aot-services-card [data-slot="card-content"] .text-sm { font-size: 0.75rem; line-height: 1.4; }
+  .aot-services-card [data-slot="card-content"] h3 { margin-block: 0.35rem; font-size: var(--m-h3-pair); line-height: 1.3; }
+  .aot-services-card__cta { font-size: var(--m-copy); }
+
+  .aot-services-cta { margin-top: var(--m-stack); padding: 1.35rem 1.1rem; border-radius: 1.1rem; }
+  .aot-services-cta h2 { font-size: var(--m-h2); }
+  .aot-services-cta p { margin-bottom: 0.7rem; font-size: var(--m-copy); line-height: 1.6; }
+  .aot-services-cta .hero-buttons { gap: 0.7rem; margin-top: 1rem; }
+
+  /* ---- case studies */
+  .csx-hero { gap: 1.5rem; padding: 6.5rem 0 1.25rem; }
+  .csx-hero h1,
+  .csx-intro h1 { font-size: var(--m-h1); line-height: 1.1; letter-spacing: -0.03em; }
+  .csx-hero__copy > p { margin-top: 0.8rem; font-size: var(--m-body); }
+  .csx-actions { gap: 0.7rem; margin-top: 1.25rem; }
+  .csx-kind { margin-bottom: 0.5rem; font-size: 0.875rem; }
+  .csx-project { padding-block: 2.75rem; }
+  .csx-head { gap: 0.8rem; margin-bottom: 1.35rem; }
+  .csx-title,
+  .csx-cta h2 { font-size: var(--m-h2); line-height: 1.15; letter-spacing: -0.025em; }
+  .csx-head__side p { margin-bottom: 0.2rem; font-size: var(--m-body); }
+  .csx-link { font-size: var(--m-copy); line-height: 1.45; }
+  .csx-more { margin-top: 0 !important; }
+
+  .csx-browser { border-radius: 14px; }
+  .csx-browser__bar { height: 2.2rem; }
+  .csx-phone { width: min(54vw, 220px); border-width: 7px; border-radius: 30px; }
+
+  /* All six scenes in view, three per row. */
+  .csx-scenes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    overflow: visible;
+  }
+
+  .csx-scene { border-radius: 10px; font-size: 0.8125rem; }
+  .csx-scene span { padding: 1.2rem 0.5rem 0.35rem; }
+  .csx-reel__screen { border-radius: 14px; }
+
+  .csx-ai { gap: 1.35rem; }
+  .csx-chat { height: 27rem; border-radius: 18px; }
+  .csx-chat__top { padding: 0.75rem 0.9rem; }
+  .csx-chat__top strong { font-size: var(--m-body); }
+  .csx-chat__log { gap: 0.7rem; padding: 0.9rem; }
+  .csx-msg { max-width: 86%; padding: 0.7rem 0.95rem; border-radius: 18px 18px 18px 5px; font-size: var(--m-copy); }
+  .csx-msg--user { border-radius: 18px 18px 5px 18px; }
+  .csx-note,
+  .csx-track { font-size: var(--m-label); }
+  .csx-note { max-width: 100%; border-radius: 999px; }
+  .csx-typing { padding: 0.9rem 1rem; }
+
+  /* Posters: the row of four becomes two and two, rows of three stay together. */
+  .csx-wall__row { flex-wrap: nowrap; gap: 0.5rem; }
+  .csx-wall { gap: 0.5rem; }
+  .csx-wall__row:has(> :nth-child(4)) { flex-wrap: wrap; }
+  .csx-poster { flex-basis: 0; border-radius: 10px; }
+  .csx-wall__row:has(> :nth-child(4)) > .csx-poster { flex-basis: calc(var(--ar) * 42%); }
+
+  .csx-stats dd { font-size: clamp(2.6rem, 14vw, 3.5rem); }
+  .csx-stats dt { margin-top: 0.3rem; font-size: var(--m-body); }
+  .csx-stats > div { margin-bottom: 0.6rem; }
+  .csx-stats p { font-size: 0.875rem; }
+
+  .csx-cta { min-height: min(56svh, 27rem); padding-block: 3rem; }
+  .csx-cta p { margin-top: 0.8rem; font-size: var(--m-body); }
+
+  .csx-intro { padding-top: 6rem; }
+  .csx-intro > p { margin-top: 0.8rem; font-size: var(--m-body); }
+  .csx--detail > .csx-project { padding-block: 2.25rem; }
+  .csx-facts,
+  .csx-others { padding-bottom: 2.5rem; }
+  .csx-facts h2,
+  .csx-others h2 { margin-bottom: 0.9rem; font-size: var(--m-h2); }
+  .csx-facts dl { gap: 0.9rem; margin-bottom: 0.9rem; }
+  .csx-facts dl > div { padding-top: 0.75rem; }
+  .csx-facts dt { font-size: var(--m-body); }
+  .csx-facts dd { margin-top: 0.2rem; font-size: var(--m-copy); }
+  .csx-quote blockquote { font-size: var(--m-h3); }
+  .csx-quote figcaption { font-size: var(--m-copy); }
+
+  .csx--detail .csx-others .csx-index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--m-gap); overflow: visible; }
+  .csx--detail .csx-others .csx-index__card { aspect-ratio: 4 / 3; }
+  .csx--detail .csx-others .csx-index__card:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 16 / 7; }
+  .csx-index__card strong { font-size: var(--m-copy); }
+
+  /* ---- blog and resources */
+  .rh-page { padding: 6.25rem 1rem 2.75rem; }
+  .rh-eyebrow { margin-bottom: 0.7rem; }
+  .rh-hero { gap: 1.25rem; margin-bottom: 2rem; }
+  .rh-hero__title { font-size: var(--m-h1); line-height: 1.12; }
+  .rh-hero__lead { margin-top: 0.8rem; line-height: 1.6; }
+  .rh-hero__chips { margin-top: 1rem; }
+  .rh-page .rh-hero__chips a { align-items: center; min-height: 2.5rem; padding-block: 0; }
+  .rh-stack { max-width: 220px; }
+
+  .rh-shelf { margin-top: var(--m-stack); }
+  .rh-shelf__head { gap: 0 0.8rem; margin-bottom: 1rem; padding-bottom: 0.4rem; }
+  .rh-shelf__num { font-size: 2.2rem; }
+  .rh-shelf__copy h2 { font-size: var(--m-h2); line-height: 1.2; }
+  .rh-shelf__copy p { font-size: var(--m-copy); line-height: 1.5; }
+
+  .rh-card__link { border-radius: 14px; }
+  .rh-card__body { gap: 0.45rem; padding: var(--m-pad); }
+  .rh-card__title { font-size: var(--m-h3); line-height: 1.3; }
+  .rh-card__text { font-size: var(--m-copy); line-height: 1.5; letter-spacing: -0.01em; }
+  .rh-card__cta { font-size: var(--m-copy); }
+
+  /* Articles carry a full paragraph: thumbnail and title share a line, then the words. */
+  .rh-grid--2 .rh-card__link {
+    display: grid;
+    grid-template-columns: 6.75rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 0.85rem;
+    row-gap: 0.35rem;
+    padding: var(--m-pad);
+  }
+
+  .rh-grid--2 .rh-card__body { display: contents; }
+
+  .rh-grid--2 .rh-card__media {
+    grid-row: 1 / 3;
+    align-self: start;
+    aspect-ratio: 1.2;
+    border-radius: 10px;
+  }
+
+  .rh-grid--2 .rh-card__tag { justify-self: start; align-self: end; }
+  .rh-grid--2 .rh-card__title { align-self: start; font-size: var(--m-h3-pair); }
+  .rh-grid--2 :is(.rh-card__text, .rh-card__meta, .rh-card__cta) { grid-column: 1 / -1; }
+  .rh-grid--2 .rh-card__text { margin-top: 0.3rem; }
+
+  /* Proof: two projects side by side, the rating across. */
+  .rh-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--m-gap); }
+  .rh-grid--3 .rh-card__title { font-size: var(--m-h3-pair); }
+  .rh-grid--3 .rh-card__media { aspect-ratio: 4 / 3; }
+  .rh-grid--3 .rh-card__tag { padding: 0; border: 0; line-height: 1.4; letter-spacing: 0.02em; }
+  .rh-grid--3 .rh-card__cta { display: block; }
+  .rh-grid--3 .rh-card__cta .rh-arrow { display: inline-block; vertical-align: -0.15em; }
+  .rh-grid--3 .rh-card--rating { grid-column: 1 / -1; }
+  .rh-rating { margin: 0.2rem 0; }
+  .rh-rating b { font-size: 2.6rem; }
+
+  /* Service guides: six small tiles. */
+  .rh-card--mini .rh-card__link { flex-direction: column; align-items: flex-start; gap: 0.65rem; padding: 0.75rem; }
+  .rh-grid--3 .rh-card--mini .rh-card__media { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 9px; }
+  .rh-card--mini .rh-card__body { flex: 1 1 auto; }
+  .rh-card--mini .rh-card__text { font-size: var(--m-copy); }
+  .rh-card--mini .rh-card__cta { margin-top: auto; padding-top: 0.2rem; font-size: var(--m-copy); }
+
+  .rh-card--feature .rh-card__body { gap: 0.5rem; padding: 1.05rem; }
+  .rh-card--feature .rh-card__title,
+  .rh-spot__title,
+  .rh-cta h2 { font-size: var(--m-h2); line-height: 1.2; }
+  .rh-card--feature .rh-card__text,
+  .rh-spot__text,
+  .rh-cta__copy > p:last-child { font-size: var(--m-body); line-height: 1.55; }
+  .rh-card--feature .rh-card__cta { margin-top: 0; }
+
+  .rh-spot__link { border-radius: 16px; }
+  .rh-spot__media { aspect-ratio: 16 / 8; }
+  .rh-spot__body { gap: 0.65rem; padding: 1.05rem; }
+  .rh-spot__body .rh-btn { justify-content: center; width: 100%; }
+  .rh-btn { min-height: 3rem; }
+  .rh-cta { gap: 1.1rem; margin-top: var(--m-stack); padding: 1.15rem; border-radius: 16px; }
+
+  .blog-post { padding: 6.25rem 1rem 2.75rem; }
+  .blog-post h1 { font-size: var(--m-h1); line-height: 1.15; }
+  .blog-post h2 { margin-top: 1.75rem; margin-bottom: 0.6rem; font-size: 1.3125rem; }
+  .blog-post h3 { font-size: 1.125rem; }
+  .blog-post p { margin-bottom: 1.1rem; line-height: 1.7; }
+  .blog-post .meta { margin-bottom: 1.25rem; font-size: var(--m-copy); }
+  .blog-post ul { margin-left: 1.1rem; }
+  .blog-post .highlight-box { margin-block: 1.35rem; padding: 1.05rem; }
+
+  /* ---- free audit */
+  .aot-audit { padding-top: 6.1rem; }
+  .aot-audit__badge { margin-bottom: 0.9rem; }
+  .aot-audit__hero h1 { margin-bottom: 0.8rem; font-size: var(--m-h1); line-height: 1.12; }
+  .aot-audit__lede { font-size: var(--m-body); line-height: 1.6; }
+  .aot-audit__proof { gap: 0.45rem; margin-top: 1rem; }
+  .aot-audit__proof li { padding: 0.4rem 0.7rem; }
+  .aot-audit__layout { gap: var(--m-stack); margin-top: 1.5rem; }
+  .aot-audit__story { gap: var(--m-stack); }
+  .aot-audit__label { margin-bottom: 0.4rem; font-size: var(--m-label); }
+
+  .aot-audit__block h2,
+  .aot-audit__faq h2,
+  .aot-audit__form-head h2,
+  .aot-audit__done h2 { margin-bottom: 0.8rem; font-size: var(--m-h2); }
+  .aot-audit__form-head h2 { margin-bottom: 0.35rem; }
+
+  .aot-audit__card { padding: 1.05rem; border-radius: 1.15rem; }
+  .aot-audit__form { gap: 0.85rem; }
+  .aot-audit__pair { gap: 0.85rem; }
+
+  .aot-audit :is(.aot-audit__points, .aot-audit__steps) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--m-gap);
+  }
+
+  .aot-audit :is(.aot-audit__points, .aot-audit__steps) li {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.3rem;
+    padding: var(--m-pad);
+    border-radius: 0.9rem;
+  }
+
+  .aot-audit :is(.aot-audit__points, .aot-audit__steps) li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+  .aot-audit :is(.aot-audit__points, .aot-audit__steps, .aot-audit__faq) h3 { margin-bottom: 0.3rem; font-size: var(--m-h3-pair); }
+
+  .aot-audit :is(.aot-audit__points, .aot-audit__steps, .aot-audit__faq, .aot-audit__form-head) p:not([class]) {
+    font-size: var(--m-copy);
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+
+  .aot-audit__faq { margin-top: var(--m-stack); }
+  .aot-audit__faq-grid { gap: 0.9rem; }
+  .aot-audit__faq article { padding-top: 0.9rem; }
+
+  /* ---- terms */
+  .tc-page { padding: 6.25rem 1rem 2.75rem; }
+  .tc-hero__title { font-size: var(--m-h1); }
+  .tc-hero__lead { margin-top: 0.9rem; line-height: 1.6; }
+  .tc-hero__meta { margin-top: 1.2rem; }
+  .tc-hero__actions { gap: 0.6rem; margin-top: 1.3rem; }
+  .tc-hero__actions .tc-btn { min-height: 2.9rem; padding-inline: 1rem; }
+  .tc-glance,
+  .tc-layout { margin-top: 2rem; }
+  .tc-page .tc-glance__item a { padding: 0.8rem; }
+  .tc-glance__value { font-size: 1.5rem; }
+  .tc-clause__title { font-size: var(--m-h2); }
+  .tc-clause__item > p,
+  .tc-para { line-height: 1.6; }
+
+  /* Support numbers: one short line each. */
+  .tc-stats__list { gap: 0.5rem; }
+  .tc-stats__list li { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); align-items: center; gap: 0 0.75rem; padding: 0.7rem 0.85rem; }
+  .tc-stats__list b { font-size: 1.5rem; }
+  .tc-stats__unit { grid-column: 1; }
+  .tc-stats__label { grid-row: 1 / 3; grid-column: 2; margin-top: 0; }
+
+  /* ---- footer: two columns of links instead of one long list */
+  .aot-footer > div.relative { min-height: 0; padding-top: 2.5rem; }
+  .aot-footer__inner { padding-block: 1.6rem 1.25rem; }
+  .aot-footer__intro { gap: 0.35rem; margin-bottom: 1.35rem; padding-bottom: 0.9rem; }
+  .aot-footer__tagline { margin-top: 0.3rem; }
+  .aot-footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem 1.25rem; }
+  .aot-footer__col-title { margin-bottom: 0.5rem; padding-bottom: 0.6rem; font-size: 0.75rem; letter-spacing: 0.14em; }
+  .aot-footer__cols > :nth-child(3) { grid-column: 1 / -1; }
+  .aot-footer__cols > :nth-child(3) .aot-footer__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; }
+  .aot-footer__cols > :nth-child(3) li:first-child { grid-column: 1 / -1; }
+  .aot-footer__bar { gap: 0.5rem; margin-top: 1.35rem; padding-top: 0.9rem; }
+
+  /* ---- top bar and menu */
+  nav.aot-site-nav .nav-social a,
+  nav:has(> .nav-container) .nav-social a,
+  .mobile-menu-social a {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .mobile-menu .mobile-menu-header { padding: 0.9rem 1.25rem; }
+  .mobile-menu .mobile-menu-cta { padding: 1rem 1.25rem; }
+  .mobile-menu .mobile-menu-social { padding: 1rem 1.25rem; }
+
+  .mobile-menu .aot-acc__trigger,
+  .mobile-menu .mobile-menu-nav a.aot-acc__single {
+    padding: 0.95rem 1.25rem;
+    font-size: 1.0625rem;
+  }
+}
+
+/* Wider screens keep the full card wording. */
+.aot-card-text-phone { display: none; }
+
+/* ========================================= "Where is your business stuck?" */
+
+/* Phones and small tablets: the open answer is a compact block with a small
+   whole picture beside the words, instead of a full-width picture on top. */
+@media (max-width: 767.98px) {
+  .aot-home .aot-picker { gap: 0.5rem; }
+  .aot-home .aot-picker__tab { min-height: 3rem; padding: 0.7rem 0.9rem; }
+  .aot-home .aot-picker__q { font-size: var(--m-body); line-height: 1.35; }
+
+  .aot-home .aot-picker__panel:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 0.85rem;
+    margin-top: -0.5rem;
+    padding: 0.9rem;
+  }
+
+  .aot-home .aot-picker__body { display: contents; }
+
+  .aot-home .aot-picker__img {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: start;
+    border-radius: 10px;
+  }
+
+  .aot-home .aot-picker__service { grid-column: 2; margin: 0 0 0.3rem; font-size: 0.75rem; line-height: 1.35; }
+  .aot-home .aot-picker__answer { grid-column: 2; font-size: var(--m-copy); line-height: 1.45; }
+  .aot-home .aot-picker__points { grid-column: 1 / -1; gap: 0.3rem; margin-top: 0.8rem; }
+  .aot-home .aot-picker__points li { font-size: var(--m-copy); line-height: 1.45; }
+  .aot-home .aot-picker__actions { grid-column: 1 / -1; margin-top: 0.9rem; }
+}
+
+/* =========================================================== small phones */
+
+@media (max-width: 349.98px) {
+  .aot-services-features,
+  .aot-services__grid,
+  .rh-grid--3,
+  .aot-home .aot-home-services__blog .aot-service-grid,
+  .aot-home #why-choose-us .aot-why__benefits,
+  .aot-audit :is(.aot-audit__points, .aot-audit__steps) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aot-services-card__frame { aspect-ratio: 16 / 9; }
+
+  .rh-card--mini .rh-card__link { flex-direction: row; align-items: center; }
+  .rh-grid--3 .rh-card--mini .rh-card__media { width: 72px; height: 72px; aspect-ratio: 1; }
+
+  .aot-footer__link { font-size: 0.875rem; }
+}
+
+/* ============================================================== chat window */
+
+/* Phones and tablets: the open chat sits above the top bar, so its own title
+   and close button are never hidden behind it. */
+@media screen and (max-width: 1023.98px) {
+  .chatbot-container:has(.chatbot-window.active) {
+    z-index: 10040;
+  }
+
+  .chatbot-window {
+    max-height: calc(100dvh - 6rem) !important;
+    background: rgb(26, 11, 46);
+  }
+
+  .chatbot-close {
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+  }
+
+  .message-content,
+  .message-content.markdown-body {
+    font-size: 15px !important;
+  }
+}
+
+@media screen and (min-width: 481px) and (max-width: 768px) {
+  .chatbot-window {
+    right: 0 !important;
+    left: auto !important;
+    width: min(26rem, calc(100vw - 30px)) !important;
+    height: 38rem !important;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .chatbot-window {
+    top: 10px !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+}
+
+/* ================================================= phones held sideways */
+
+@media screen and (max-height: 500px) and (max-width: 1023.98px) {
+  /* The chat opens beside its button and uses the full height. */
+  .chatbot-window {
+    right: 4.25rem !important;
+    bottom: -0.3rem !important;
+    left: auto !important;
+    width: min(26rem, calc(100vw - 6.5rem)) !important;
+    height: calc(100dvh - 1.25rem) !important;
+    max-height: none !important;
+  }
+
+  .chatbot-header { padding: 0.4rem 0.9rem; }
+  .chatbot-messages { padding: 0.75rem; }
+  .chatbot-input-container { padding: 0.6rem; }
+  .chatbot-callout { display: none !important; }
+
+  .mobile-menu .mobile-menu-header { padding: 0.35rem 1.25rem; }
+  .mobile-menu .mobile-menu-cta { padding: 0.6rem 1.25rem; }
+  .mobile-menu .aot-acc__trigger,
+  .mobile-menu .mobile-menu-nav a.aot-acc__single { padding-block: 0.75rem; }
+
+  .aot-services-hero,
+  .aot-services-hero__copy { min-height: 15.5rem; }
+
+  .csx-cta { min-height: 0; padding-block: 3.5rem; }
+}
+
+/* ===================================================== very large monitors */
+
+/* Review cards stop widening once the row is as wide as a full HD screen. */
+@media (min-width: 1921px) {
+  .aot-home .reviews-marquee {
+    max-width: 1920px;
+    margin-inline: auto;
+  }
+}
+
+/* ============================================================ touch, motion */
+
+/* Swiping down over the reviews scrolls the page; swiping sideways moves them. */
+.reviews-marquee-viewport,
+.reviews-marquee-viewport a {
+  touch-action: pan-y;
+}
+
+/* These blocks start hidden and were never shown when the visitor's device asks
+   for less motion, leaving service pages and the contact form blank. */
+@media (prefers-reduced-motion: reduce) {
+  .aot-services [style*="opacity"],
+  .aot-contact [style*="opacity"] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
