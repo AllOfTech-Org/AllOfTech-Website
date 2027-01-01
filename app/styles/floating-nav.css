@@ -364,9 +364,18 @@ nav:has(> .nav-container) .mobile-menu-button.active .hamburger span {
   background: var(--primary-orange);
 }
 
+/* The drawer runs the full height of the screen, above the header, and the
+   dimmed backdrop covers the header too. Otherwise the header's menu button
+   (shown as an X while open) sits beside the drawer's own X and logo. */
 .mobile-menu {
-  top: 6.85rem;
-  height: calc(100vh - 6.85rem);
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 10020;
+}
+
+.mobile-menu-overlay {
+  z-index: 10010;
 }
 
 /* The link list in the drawer is a <nav>, so the global fixed-header rules in
